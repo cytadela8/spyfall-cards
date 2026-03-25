@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spyfall-cards"
+version = "0.1.0"
+description = "Asset preparation toolkit for a Polish Spyfall print deck."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[project.scripts]
+spyfall-cards = "spyfall_cards.cli:run"
+
+[dependency-groups]
+dev = [
+  "pytest==9.0.2",
+  "ruff==0.15.7",
+  "ty==0.0.25",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spyfall_cards"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ty.rules]
+unresolved-import = "error"
+possibly-unresolved-reference = "error"
