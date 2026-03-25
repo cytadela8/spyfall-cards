@@ -20,6 +20,14 @@ from spyfall_cards.manifest import (
     build_location_manifest,
     write_manifest_json,
 )
+from spyfall_cards.prompts import (
+    build_front_prompt,
+    build_location_prompts,
+    build_location_template,
+    build_spy_back_prompt,
+    write_json,
+    write_text,
+)
 
 
 def _snapshot_locale(args: argparse.Namespace) -> int:
@@ -53,6 +61,24 @@ def _build_card_manifest(args: argparse.Namespace) -> int:
     print(
         f"Card manifest saved: {args.output} "
         f"normal={len(manifest.normal_cards)} spies={len(manifest.spy_cards)}"
+    )
+    return 0
+
+
+def _build_prompts(args: argparse.Namespace) -> int:
+    locale = load_locale_fixture(args.input)
+    location_prompts = build_location_prompts(locale)
+    write_text(args.front_output, build_front_prompt())
+    write_text(args.spy_output, build_spy_back_prompt())
+    write_text(args.template_output, build_location_template())
+    write_json(args.location_output, location_prompts)
+    print(
+        "Prompt artifacts saved:",
+        args.front_output,
+        args.spy_output,
+        args.template_output,
+        args.location_output,
+        f"locations={len(location_prompts)}",
     )
     return 0
 
@@ -108,6 +134,37 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/generated/card_manifest.json"),
     )
     card_manifest_parser.set_defaults(handler=_build_card_manifest)
+
+    prompts_parser = subparsers.add_parser(
+        "build-prompts",
+        help="Build shared and per-location prompt artifacts for image generation.",
+    )
+    prompts_parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.json"),
+    )
+    prompts_parser.add_argument(
+        "--front-output",
+        type=Path,
+        default=Path("data/prompts/front.txt"),
+    )
+    prompts_parser.add_argument(
+        "--spy-output",
+        type=Path,
+        default=Path("data/prompts/spy_back.txt"),
+    )
+    prompts_parser.add_argument(
+        "--template-output",
+        type=Path,
+        default=Path("data/prompts/location_template.txt"),
+    )
+    prompts_parser.add_argument(
+        "--location-output",
+        type=Path,
+        default=Path("data/prompts/location_prompts.json"),
+    )
+    prompts_parser.set_defaults(handler=_build_prompts)
 
     return parser
 
