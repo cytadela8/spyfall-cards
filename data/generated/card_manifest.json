@@ -1,0 +1,3830 @@
+{
+  "normal_cards": [
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role1",
+      "role_name": "Pasażer pierwszej klasy",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role2",
+      "role_name": "Agent ochrony",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role3",
+      "role_name": "Mechanik",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role4",
+      "role_name": "Pasażer klasy ekonomicznej",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role5",
+      "role_name": "Stewardessa",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role6",
+      "role_name": "Pierwszy oficer",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "role_key": "role7",
+      "role_name": "Kapitan",
+      "illustration_filename": "airplane.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role1",
+      "role_name": "Operator karuzeli",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role2",
+      "role_name": "Rodzic",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role3",
+      "role_name": "Sprzedawca jedzenia",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role4",
+      "role_name": "Kasjer",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role5",
+      "role_name": "Szczęśliwe dziecko",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role6",
+      "role_name": "Wkurzające dziecko",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role7",
+      "role_name": "Nastolatek",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role8",
+      "role_name": "Woźny",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role9",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "role_key": "role10",
+      "role_name": "Rodzic",
+      "illustration_filename": "amusement_park.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role1",
+      "role_name": "Sprzedawca biletów",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role2",
+      "role_name": "Uczeń",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role3",
+      "role_name": "Gość",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role4",
+      "role_name": "Nauczyciel",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role5",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role6",
+      "role_name": "Malarz",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role7",
+      "role_name": "Kolekcjoner sztuki",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role8",
+      "role_name": "Krytyk",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role9",
+      "role_name": "Fotograf",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "role_key": "role10",
+      "role_name": "Turysta",
+      "illustration_filename": "art_museum.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role1",
+      "role_name": "Kierowca samochodu opancerzonego",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role2",
+      "role_name": "Menadżer",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role3",
+      "role_name": "Konsultant",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role4",
+      "role_name": "Klient",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role5",
+      "role_name": "Rabuś",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role6",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "role_key": "role7",
+      "role_name": "Kasjer",
+      "illustration_filename": "bank.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role1",
+      "role_name": "Kelnerka",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role2",
+      "role_name": "Kite Surfer",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role3",
+      "role_name": "Ratownik",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role4",
+      "role_name": "Złodziej",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role5",
+      "role_name": "Plażowicz",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role6",
+      "role_name": "Fotograf",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "role_key": "role7",
+      "role_name": "Kierowca furgonetki z lodami",
+      "illustration_filename": "beach.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role1",
+      "role_name": "Szatniarka",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role2",
+      "role_name": "Sufler",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role3",
+      "role_name": "Kasjer",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role4",
+      "role_name": "Gość",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role5",
+      "role_name": "Dyrektor",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role6",
+      "role_name": "Aktor",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "role_key": "role7",
+      "role_name": "Członek ekipy",
+      "illustration_filename": "broadway_theater.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role1",
+      "role_name": "Szalony Kapelusznik",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role2",
+      "role_name": "Szef wypieków",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role3",
+      "role_name": "Gość",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role4",
+      "role_name": "Koneser",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role5",
+      "role_name": "Producent trufli",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role6",
+      "role_name": "Koneser",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role7",
+      "role_name": "Pracownik zaopatrzeniowy",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role8",
+      "role_name": "Umpa Lumpa",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role9",
+      "role_name": "Inspektor",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "role_key": "role10",
+      "role_name": "Operator maszyny",
+      "illustration_filename": "candy_factory.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role1",
+      "role_name": "Barman",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role2",
+      "role_name": "Szef ochrony",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role3",
+      "role_name": "Bramkarz",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role4",
+      "role_name": "Menadżer",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role5",
+      "role_name": "Kanciarz",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role6",
+      "role_name": "Krupier",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "role_key": "role7",
+      "role_name": "Hazardzista",
+      "illustration_filename": "casino.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role1",
+      "role_name": "Jury",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role2",
+      "role_name": "Opiekun kotów",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role3",
+      "role_name": "Weterynarz",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role4",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role5",
+      "role_name": "Terner kotów",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role6",
+      "role_name": "Świrnięta kocia panna",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role7",
+      "role_name": "Wielbiciel zwierząt",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role8",
+      "role_name": "Właściciel kota",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role9",
+      "role_name": "Kot",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "role_key": "role10",
+      "role_name": "Kot",
+      "illustration_filename": "cat_show.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role1",
+      "role_name": "Ksiądz",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role2",
+      "role_name": "Żebrak",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role3",
+      "role_name": "Grzesznik",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role4",
+      "role_name": "Parafianin",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role5",
+      "role_name": "Turysta",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role6",
+      "role_name": "Sponsor",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "role_key": "role7",
+      "role_name": "Chórzysta",
+      "illustration_filename": "cathedral.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role1",
+      "role_name": "Ksiądz",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role2",
+      "role_name": "Gotka",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role3",
+      "role_name": "Hiena Cmentarna",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role4",
+      "role_name": "Poeta",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role5",
+      "role_name": "Osoba w żałobie",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role6",
+      "role_name": "Bramkarz",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role7",
+      "role_name": "Zmarły",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role8",
+      "role_name": "Krewny",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role9",
+      "role_name": "Sprzedawca Kwiatów",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "role_key": "role10",
+      "role_name": "Grabarz",
+      "illustration_filename": "cemetery.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role1",
+      "role_name": "Akrobata",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role2",
+      "role_name": "Treser zwierząt",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role3",
+      "role_name": "Magik",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role4",
+      "role_name": "Gość",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role5",
+      "role_name": "Połykacz ogni",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role6",
+      "role_name": "Klaun",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "role_key": "role7",
+      "role_name": "Żongler",
+      "illustration_filename": "circus_tent.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role1",
+      "role_name": "Inspektor BHP",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role2",
+      "role_name": "Górnik",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role3",
+      "role_name": "Nadzorca",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role4",
+      "role_name": "Operator ciężarówki",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role5",
+      "role_name": "Wiertacz",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role6",
+      "role_name": "Koordynator",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role7",
+      "role_name": "Inżynier wybuchów",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role8",
+      "role_name": "Górnik",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role9",
+      "role_name": "Inżynier odpadów stałych",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "role_key": "role10",
+      "role_name": "Pracownik",
+      "illustration_filename": "coal_mine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role1",
+      "role_name": "Dziecko bez nadzoru",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role2",
+      "role_name": "Kontraktor",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role3",
+      "role_name": "Operator dźwigu",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role4",
+      "role_name": "Intruz",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role5",
+      "role_name": "Oficer Bezpieczeństwa",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role6",
+      "role_name": "Elektryk",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role7",
+      "role_name": "Inżynier",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role8",
+      "role_name": "Architekt",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role9",
+      "role_name": "Pracownik Budowy",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "role_key": "role10",
+      "role_name": "Pracownik Budowy",
+      "illustration_filename": "construction_site.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role1",
+      "role_name": "Artysta",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role2",
+      "role_name": "Menadżer",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role3",
+      "role_name": "Niechciany gość",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role4",
+      "role_name": "Właściciel",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role5",
+      "role_name": "Sekretarka",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role6",
+      "role_name": "Księgowy",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "role_key": "role7",
+      "role_name": "Kurier",
+      "illustration_filename": "corporate_party.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role1",
+      "role_name": "Mnich",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role2",
+      "role_name": "Pojmany Arab",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role3",
+      "role_name": "Służący",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role4",
+      "role_name": "Biskup",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role5",
+      "role_name": "Giermek",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role6",
+      "role_name": "Łucznik",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "role_key": "role7",
+      "role_name": "Rycerz",
+      "illustration_filename": "crusader_army.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role1",
+      "role_name": "Klient",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role2",
+      "role_name": "Stylista",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role3",
+      "role_name": "Masażysta",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role4",
+      "role_name": "Manicurzysta",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role5",
+      "role_name": "Makijażysta",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role6",
+      "role_name": "Dermatolog",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "role_key": "role7",
+      "role_name": "Kosmetyczna",
+      "illustration_filename": "day_spa.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role1",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role2",
+      "role_name": "Sekretarka",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role3",
+      "role_name": "Ambasador",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role4",
+      "role_name": "Oficjel rządowy",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role5",
+      "role_name": "Turysta",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role6",
+      "role_name": "Uchodźca",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "role_key": "role7",
+      "role_name": "Dyplomata",
+      "illustration_filename": "embassy.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role1",
+      "role_name": "Blogger",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role2",
+      "role_name": "Cosplayer",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role3",
+      "role_name": "Gracz",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role4",
+      "role_name": "Wystawca",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role5",
+      "role_name": "Kolekcjoner",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role6",
+      "role_name": "Dziecko",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role7",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role8",
+      "role_name": "Geek",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role9",
+      "role_name": "Nieśmiały",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "role_key": "role10",
+      "role_name": "Znana osobowość",
+      "illustration_filename": "gaming_convention.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role1",
+      "role_name": "Maniak Samochodów",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role2",
+      "role_name": "Obsługa",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role3",
+      "role_name": "Sprzedawca",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role4",
+      "role_name": "Klient",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role5",
+      "role_name": "Pracownik myjni",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role6",
+      "role_name": "Kasjer",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role7",
+      "role_name": "Klient",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role8",
+      "role_name": "Aktywista Globalnego Ocieplenia",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role9",
+      "role_name": "Obsługa",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "role_key": "role10",
+      "role_name": "Menadżer",
+      "illustration_filename": "gas_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role1",
+      "role_name": "Pracownik załadunku/rozładunku",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role2",
+      "role_name": "Stary pirat",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role3",
+      "role_name": "Kapitan",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role4",
+      "role_name": "Marynarz",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role5",
+      "role_name": "Pracownik załadunku/rozładunku",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role6",
+      "role_name": "Wędkarz",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role7",
+      "role_name": "Exporter",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role8",
+      "role_name": "Nadzorca ładunku",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role9",
+      "role_name": "Kontroler ładunku",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "role_key": "role10",
+      "role_name": "Przemytnik",
+      "illustration_filename": "harbor_docks.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role1",
+      "role_name": "Pielęgniarka",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role2",
+      "role_name": "Doktor",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role3",
+      "role_name": "Anestezjolog",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role4",
+      "role_name": "Stażysta",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role5",
+      "role_name": "Pacjent",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role6",
+      "role_name": "Terapeuta",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "role_key": "role7",
+      "role_name": "Chirurg",
+      "illustration_filename": "hospital.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role1",
+      "role_name": "Portier",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role2",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role3",
+      "role_name": "Menadżer",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role4",
+      "role_name": "Sprzątaczka",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role5",
+      "role_name": "Klient",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role6",
+      "role_name": "Barman",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "role_key": "role7",
+      "role_name": "Goniec hotelowy",
+      "illustration_filename": "hotel.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role1",
+      "role_name": "Fan hokeja",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role2",
+      "role_name": "Sanitariusz",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role3",
+      "role_name": "Zawodnik hokeja",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role4",
+      "role_name": "Sprzedawca jedzenia",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role5",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role6",
+      "role_name": "Bramkarz",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role7",
+      "role_name": "Trener",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role8",
+      "role_name": "Sędzia",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role9",
+      "role_name": "Obserwator",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "role_key": "role10",
+      "role_name": "Zawodnik hokeja",
+      "illustration_filename": "ice_hockey_stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role1",
+      "role_name": "Niesłusznie oskarżona osoba",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role2",
+      "role_name": "Operator kamer ochrony",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role3",
+      "role_name": "Strażnik więzienny",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role4",
+      "role_name": "Gość",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role5",
+      "role_name": "Prawnik",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role6",
+      "role_name": "Woźny",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role7",
+      "role_name": "Dozorca",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role8",
+      "role_name": "Przestępca",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role9",
+      "role_name": "Funkcjonariusz służby więziennej",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "role_key": "role10",
+      "role_name": "Szaleniec",
+      "illustration_filename": "jail.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role1",
+      "role_name": "Bramkarz",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role2",
+      "role_name": "Perkusista",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role3",
+      "role_name": "Pianista",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role4",
+      "role_name": "Saksofonista",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role5",
+      "role_name": "Śpiewak",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role6",
+      "role_name": "Fanatyk jazzu",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role7",
+      "role_name": "Tancerz",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role8",
+      "role_name": "Barman",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role9",
+      "role_name": "VIP",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "role_key": "role10",
+      "role_name": "Kelner",
+      "illustration_filename": "jazz_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role1",
+      "role_name": "Staruszek",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role2",
+      "role_name": "Dziennikarz",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role3",
+      "role_name": "Pisarz",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role4",
+      "role_name": "Wolontariusz",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role5",
+      "role_name": "Mądrala",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role6",
+      "role_name": "Student",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role7",
+      "role_name": "Bibliotekarz",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role8",
+      "role_name": "Gaduła",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role9",
+      "role_name": "Fanatyk książek",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "role_key": "role10",
+      "role_name": "Kujon",
+      "illustration_filename": "library.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role1",
+      "role_name": "Dezerter",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role2",
+      "role_name": "Pułkownik",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role3",
+      "role_name": "Medyk",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role4",
+      "role_name": "Żołnierz",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role5",
+      "role_name": "Snajper",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role6",
+      "role_name": "Oficer",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "role_key": "role7",
+      "role_name": "Inżynier czołgowy",
+      "illustration_filename": "military_base.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role1",
+      "role_name": "Kaskader",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role2",
+      "role_name": "Dźwiękowiec",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role3",
+      "role_name": "Kamerzysta",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role4",
+      "role_name": "Reżyser",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role5",
+      "role_name": "Kostriumograf",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role6",
+      "role_name": "Aktor",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "role_key": "role7",
+      "role_name": "Producent",
+      "illustration_filename": "movie_studio.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role1",
+      "role_name": "Bywalec",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role2",
+      "role_name": "Barman",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role3",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role4",
+      "role_name": "Tancerka",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role5",
+      "role_name": "Podrywacz",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role6",
+      "role_name": "Imprezowiczka",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role7",
+      "role_name": "Modelka",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role8",
+      "role_name": "Kulturysta",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role9",
+      "role_name": "Pijany",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "role_key": "role10",
+      "role_name": "Nieśmiały",
+      "illustration_filename": "night_club.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role1",
+      "role_name": "Bogaty pasażer",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role2",
+      "role_name": "Kuk",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role3",
+      "role_name": "Kapitan",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role4",
+      "role_name": "Barman",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role5",
+      "role_name": "Muzyk",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role6",
+      "role_name": "Kelner",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "role_key": "role7",
+      "role_name": "Mechanik",
+      "illustration_filename": "ocean_liner.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role1",
+      "role_name": "Maszynista",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role2",
+      "role_name": "Straż Graniczna",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role3",
+      "role_name": "Konduktor",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role4",
+      "role_name": "Pasażer",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role5",
+      "role_name": "Szef kuchni",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role6",
+      "role_name": "Inżynier",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "role_key": "role7",
+      "role_name": "Palacz",
+      "illustration_filename": "passenger_train.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role1",
+      "role_name": "Kuk",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role2",
+      "role_name": "Marynarz",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role3",
+      "role_name": "Niewolnik",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role4",
+      "role_name": "Kanonier",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role5",
+      "role_name": "Związany jeniec",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role6",
+      "role_name": "Chłopiec kabinowy",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "role_key": "role7",
+      "role_name": "Odważny kapitan",
+      "illustration_filename": "pirate_ship.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role1",
+      "role_name": "Medyk",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role2",
+      "role_name": "Geolog",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role3",
+      "role_name": "Dowódca wyprawy",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role4",
+      "role_name": "Biolog",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role5",
+      "role_name": "Radiooperator",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role6",
+      "role_name": "Hydrolog",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "role_key": "role7",
+      "role_name": "Meteorolog",
+      "illustration_filename": "polar_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role1",
+      "role_name": "Detektyw",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role2",
+      "role_name": "Prawnik",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role3",
+      "role_name": "Dziennikarz",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role4",
+      "role_name": "Kryminalista",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role5",
+      "role_name": "Archiwista",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role6",
+      "role_name": "Funkcjonariusz patrolu",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "role_key": "role7",
+      "role_name": "Przestępca",
+      "illustration_filename": "police_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role1",
+      "role_name": "Właściciel zespołu",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role2",
+      "role_name": "Kierowca",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role3",
+      "role_name": "Inżynier",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role4",
+      "role_name": "Widz",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role5",
+      "role_name": "Sędzia",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role6",
+      "role_name": "Maszynista",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role7",
+      "role_name": "Sprzedawca jedzenia",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role8",
+      "role_name": "Komentator",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role9",
+      "role_name": "Bukmacher",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "role_key": "role10",
+      "role_name": "Widz",
+      "illustration_filename": "race_track.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role1",
+      "role_name": "Muzyk",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role2",
+      "role_name": "Klient",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role3",
+      "role_name": "Bramkarz",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role4",
+      "role_name": "Hostessa",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role5",
+      "role_name": "Szef kuchni",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role6",
+      "role_name": "Krytyk kulinarny",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "role_key": "role7",
+      "role_name": "Kelner",
+      "illustration_filename": "restaurant.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role1",
+      "role_name": "Krewny",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role2",
+      "role_name": "Karciarz",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role3",
+      "role_name": "Starsza osoba",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role4",
+      "role_name": "Pielęgniarka",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role5",
+      "role_name": "Woźny",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role6",
+      "role_name": "Kucharz",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role7",
+      "role_name": "Niewidomy",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role8",
+      "role_name": "Psycholog",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role9",
+      "role_name": "Starsza osoba",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "role_key": "role10",
+      "role_name": "Pielęgniarka",
+      "illustration_filename": "retirement_home.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role1",
+      "role_name": "Tancerz",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role2",
+      "role_name": "Wokalista",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role3",
+      "role_name": "Fan",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role4",
+      "role_name": "Gitarzysta",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role5",
+      "role_name": "Perkusista",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role6",
+      "role_name": "Obsługa techniczna",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role7",
+      "role_name": "Nurek scenowy",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role8",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role9",
+      "role_name": "Basista",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "role_key": "role10",
+      "role_name": "Obsługa techniczna",
+      "illustration_filename": "rock_concert.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role1",
+      "role_name": "Nauczyciel WF-u",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role2",
+      "role_name": "Uczeń",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role3",
+      "role_name": "Dyrektor",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role4",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role5",
+      "role_name": "Woźny",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role6",
+      "role_name": "Kucharka",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "role_key": "role7",
+      "role_name": "Pomoc techniczna",
+      "illustration_filename": "school.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role1",
+      "role_name": "Menadżer",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role2",
+      "role_name": "Wulkanizator",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role3",
+      "role_name": "Motocyklista",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role4",
+      "role_name": "Właściciel samochodu",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role5",
+      "role_name": "Operator myjni",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role6",
+      "role_name": "Elektryk",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "role_key": "role7",
+      "role_name": "Mechanik",
+      "illustration_filename": "service_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role1",
+      "role_name": "Staruszek",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role2",
+      "role_name": "Samotny turysta",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role3",
+      "role_name": "Kierowca",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role4",
+      "role_name": "Irytujący dzieciak",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role5",
+      "role_name": "Turysta",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role6",
+      "role_name": "Przewodnik",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role7",
+      "role_name": "Fotograf",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role8",
+      "role_name": "Turysta",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role9",
+      "role_name": "Zagubiona osoba",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "role_key": "role10",
+      "role_name": "Turysta",
+      "illustration_filename": "sightseeing_bus.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role1",
+      "role_name": "Inżynier",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role2",
+      "role_name": "Obcy",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role3",
+      "role_name": "Kosmiczny turysta",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role4",
+      "role_name": "Pilot",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role5",
+      "role_name": "Dowódca",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role6",
+      "role_name": "Naukowiec",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "role_key": "role7",
+      "role_name": "Doktor",
+      "illustration_filename": "space_station.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role1",
+      "role_name": "Sanitariusz",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role2",
+      "role_name": "Młociarz",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role3",
+      "role_name": "Atleta",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role4",
+      "role_name": "Komentator",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role5",
+      "role_name": "Widz",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role6",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role7",
+      "role_name": "Sędzia",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role8",
+      "role_name": "Sprzedawca jedzenia",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role9",
+      "role_name": "Tyczkarz",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "role_key": "role10",
+      "role_name": "Sprinter",
+      "illustration_filename": "stadium.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role1",
+      "role_name": "Kuk",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role2",
+      "role_name": "Dowódca",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role3",
+      "role_name": "Technik sonarowy",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role4",
+      "role_name": "Technik elektroniki",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role5",
+      "role_name": "Marynarz",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role6",
+      "role_name": "Radiooperator",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "role_key": "role7",
+      "role_name": "Nawigator",
+      "illustration_filename": "submarine.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role1",
+      "role_name": "Turysta",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role2",
+      "role_name": "Maszynista",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role3",
+      "role_name": "Kontroler biletów",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role4",
+      "role_name": "Ciężarna",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role5",
+      "role_name": "Kieszonkowiec",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role6",
+      "role_name": "Sprzątacz",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role7",
+      "role_name": "Biznesman",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role8",
+      "role_name": "Sprzedawca biletów",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role9",
+      "role_name": "Staruszka",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "role_key": "role10",
+      "role_name": "Niewidomy",
+      "illustration_filename": "subway.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role1",
+      "role_name": "Klient",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role2",
+      "role_name": "Kasjer",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role3",
+      "role_name": "Rzeźnik",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role4",
+      "role_name": "Woźny",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role5",
+      "role_name": "Ochroniarz",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role6",
+      "role_name": "Demonstator próbek jedzenia",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "role_key": "role7",
+      "role_name": "Układający na półkach",
+      "illustration_filename": "supermarket.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role1",
+      "role_name": "Dyplomata",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role2",
+      "role_name": "Tłumacz",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role3",
+      "role_name": "Ważniak",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role4",
+      "role_name": "Turysta",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role5",
+      "role_name": "Drzemiący delegat",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role6",
+      "role_name": "Dziennikarz",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role7",
+      "role_name": "Sekretarz stanu",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role8",
+      "role_name": "Mówca",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role9",
+      "role_name": "Sekretarz generalny",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "role_key": "role10",
+      "role_name": "Lobbysta",
+      "illustration_filename": "the_un.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role1",
+      "role_name": "Absolwent",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role2",
+      "role_name": "Profesor",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role3",
+      "role_name": "Dziekan",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role4",
+      "role_name": "Psycholog",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role5",
+      "role_name": "Obsługa techniczna",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role6",
+      "role_name": "Uczeń",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "role_key": "role7",
+      "role_name": "Woźny",
+      "illustration_filename": "university.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role1",
+      "role_name": "Ogrodnik",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role2",
+      "role_name": "Przewodnik kulinarny",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role3",
+      "role_name": "Winiarz",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role4",
+      "role_name": "Eksporter",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role5",
+      "role_name": "Kamerdyner",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role6",
+      "role_name": "Koneser",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role7",
+      "role_name": "Sommelier",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role8",
+      "role_name": "Bogacz",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role9",
+      "role_name": "Zarządca winnicy",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "role_key": "role10",
+      "role_name": "Enolog",
+      "illustration_filename": "vineyard.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role1",
+      "role_name": "Powiernik pierścienia",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role2",
+      "role_name": "Pan młody",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role3",
+      "role_name": "Panna młoda",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role4",
+      "role_name": "Urzędnik",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role5",
+      "role_name": "Fotograf",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role6",
+      "role_name": "Kwiaciarka",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role7",
+      "role_name": "Ojciec panny młodej",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role8",
+      "role_name": "Nieproszony gość",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role9",
+      "role_name": "Świadek",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "role_key": "role10",
+      "role_name": "Krewny",
+      "illustration_filename": "wedding.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role1",
+      "role_name": "Opiekun zwierząt",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role2",
+      "role_name": "Zwiedzający",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role3",
+      "role_name": "Fotograf",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role4",
+      "role_name": "Dziecko",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role5",
+      "role_name": "Weterynarz",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role6",
+      "role_name": "Turysta",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role7",
+      "role_name": "Sprzedawca jedzenia",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role8",
+      "role_name": "Kasjer",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role9",
+      "role_name": "Opiekun zwierząt",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "role_key": "role10",
+      "role_name": "Badacz zwierząt",
+      "illustration_filename": "zoo.png",
+      "front_filename": "front.png"
+    }
+  ],
+  "spy_cards": [
+    {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    }
+  ]
+}

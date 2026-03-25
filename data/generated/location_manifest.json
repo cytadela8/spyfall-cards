@@ -1,0 +1,857 @@
+[
+  {
+    "key": "airplane",
+    "location_name": "Samolot",
+    "roles": [
+      "Pasażer pierwszej klasy",
+      "Agent ochrony",
+      "Mechanik",
+      "Pasażer klasy ekonomicznej",
+      "Stewardessa",
+      "Pierwszy oficer",
+      "Kapitan"
+    ],
+    "role_count": 7,
+    "illustration_filename": "airplane.png"
+  },
+  {
+    "key": "amusement_park",
+    "location_name": "Park Rozrywki",
+    "roles": [
+      "Operator karuzeli",
+      "Rodzic",
+      "Sprzedawca jedzenia",
+      "Kasjer",
+      "Szczęśliwe dziecko",
+      "Wkurzające dziecko",
+      "Nastolatek",
+      "Woźny",
+      "Ochroniarz",
+      "Rodzic"
+    ],
+    "role_count": 10,
+    "illustration_filename": "amusement_park.png"
+  },
+  {
+    "key": "art_museum",
+    "location_name": "Muzeum sztuki",
+    "roles": [
+      "Sprzedawca biletów",
+      "Uczeń",
+      "Gość",
+      "Nauczyciel",
+      "Ochroniarz",
+      "Malarz",
+      "Kolekcjoner sztuki",
+      "Krytyk",
+      "Fotograf",
+      "Turysta"
+    ],
+    "role_count": 10,
+    "illustration_filename": "art_museum.png"
+  },
+  {
+    "key": "bank",
+    "location_name": "Bank",
+    "roles": [
+      "Kierowca samochodu opancerzonego",
+      "Menadżer",
+      "Konsultant",
+      "Klient",
+      "Rabuś",
+      "Ochroniarz",
+      "Kasjer"
+    ],
+    "role_count": 7,
+    "illustration_filename": "bank.png"
+  },
+  {
+    "key": "beach",
+    "location_name": "Plaża",
+    "roles": [
+      "Kelnerka",
+      "Kite Surfer",
+      "Ratownik",
+      "Złodziej",
+      "Plażowicz",
+      "Fotograf",
+      "Kierowca furgonetki z lodami"
+    ],
+    "role_count": 7,
+    "illustration_filename": "beach.png"
+  },
+  {
+    "key": "broadway_theater",
+    "location_name": "Teatr na Broadway",
+    "roles": [
+      "Szatniarka",
+      "Sufler",
+      "Kasjer",
+      "Gość",
+      "Dyrektor",
+      "Aktor",
+      "Członek ekipy"
+    ],
+    "role_count": 7,
+    "illustration_filename": "broadway_theater.png"
+  },
+  {
+    "key": "candy_factory",
+    "location_name": "Fabryka cukierków",
+    "roles": [
+      "Szalony Kapelusznik",
+      "Szef wypieków",
+      "Gość",
+      "Koneser",
+      "Producent trufli",
+      "Koneser",
+      "Pracownik zaopatrzeniowy",
+      "Umpa Lumpa",
+      "Inspektor",
+      "Operator maszyny"
+    ],
+    "role_count": 10,
+    "illustration_filename": "candy_factory.png"
+  },
+  {
+    "key": "casino",
+    "location_name": "Kasyno",
+    "roles": [
+      "Barman",
+      "Szef ochrony",
+      "Bramkarz",
+      "Menadżer",
+      "Kanciarz",
+      "Krupier",
+      "Hazardzista"
+    ],
+    "role_count": 7,
+    "illustration_filename": "casino.png"
+  },
+  {
+    "key": "cat_show",
+    "location_name": "Pokaz Kotów",
+    "roles": [
+      "Jury",
+      "Opiekun kotów",
+      "Weterynarz",
+      "Ochroniarz",
+      "Terner kotów",
+      "Świrnięta kocia panna",
+      "Wielbiciel zwierząt",
+      "Właściciel kota",
+      "Kot",
+      "Kot"
+    ],
+    "role_count": 10,
+    "illustration_filename": "cat_show.png"
+  },
+  {
+    "key": "cathedral",
+    "location_name": "Katedra",
+    "roles": [
+      "Ksiądz",
+      "Żebrak",
+      "Grzesznik",
+      "Parafianin",
+      "Turysta",
+      "Sponsor",
+      "Chórzysta"
+    ],
+    "role_count": 7,
+    "illustration_filename": "cathedral.png"
+  },
+  {
+    "key": "cemetery",
+    "location_name": "Cmentarz",
+    "roles": [
+      "Ksiądz",
+      "Gotka",
+      "Hiena Cmentarna",
+      "Poeta",
+      "Osoba w żałobie",
+      "Bramkarz",
+      "Zmarły",
+      "Krewny",
+      "Sprzedawca Kwiatów",
+      "Grabarz"
+    ],
+    "role_count": 10,
+    "illustration_filename": "cemetery.png"
+  },
+  {
+    "key": "circus_tent",
+    "location_name": "Namiot cyrkowy",
+    "roles": [
+      "Akrobata",
+      "Treser zwierząt",
+      "Magik",
+      "Gość",
+      "Połykacz ogni",
+      "Klaun",
+      "Żongler"
+    ],
+    "role_count": 7,
+    "illustration_filename": "circus_tent.png"
+  },
+  {
+    "key": "coal_mine",
+    "location_name": "Kopalnia Węgla",
+    "roles": [
+      "Inspektor BHP",
+      "Górnik",
+      "Nadzorca",
+      "Operator ciężarówki",
+      "Wiertacz",
+      "Koordynator",
+      "Inżynier wybuchów",
+      "Górnik",
+      "Inżynier odpadów stałych",
+      "Pracownik"
+    ],
+    "role_count": 10,
+    "illustration_filename": "coal_mine.png"
+  },
+  {
+    "key": "construction_site",
+    "location_name": "Plac Budowlany",
+    "roles": [
+      "Dziecko bez nadzoru",
+      "Kontraktor",
+      "Operator dźwigu",
+      "Intruz",
+      "Oficer Bezpieczeństwa",
+      "Elektryk",
+      "Inżynier",
+      "Architekt",
+      "Pracownik Budowy",
+      "Pracownik Budowy"
+    ],
+    "role_count": 10,
+    "illustration_filename": "construction_site.png"
+  },
+  {
+    "key": "corporate_party",
+    "location_name": "Impreza firmowa",
+    "roles": [
+      "Artysta",
+      "Menadżer",
+      "Niechciany gość",
+      "Właściciel",
+      "Sekretarka",
+      "Księgowy",
+      "Kurier"
+    ],
+    "role_count": 7,
+    "illustration_filename": "corporate_party.png"
+  },
+  {
+    "key": "crusader_army",
+    "location_name": "Armia krzyżowców",
+    "roles": [
+      "Mnich",
+      "Pojmany Arab",
+      "Służący",
+      "Biskup",
+      "Giermek",
+      "Łucznik",
+      "Rycerz"
+    ],
+    "role_count": 7,
+    "illustration_filename": "crusader_army.png"
+  },
+  {
+    "key": "day_spa",
+    "location_name": "Dzień w spa",
+    "roles": [
+      "Klient",
+      "Stylista",
+      "Masażysta",
+      "Manicurzysta",
+      "Makijażysta",
+      "Dermatolog",
+      "Kosmetyczna"
+    ],
+    "role_count": 7,
+    "illustration_filename": "day_spa.png"
+  },
+  {
+    "key": "embassy",
+    "location_name": "Ambasada",
+    "roles": [
+      "Ochroniarz",
+      "Sekretarka",
+      "Ambasador",
+      "Oficjel rządowy",
+      "Turysta",
+      "Uchodźca",
+      "Dyplomata"
+    ],
+    "role_count": 7,
+    "illustration_filename": "embassy.png"
+  },
+  {
+    "key": "gaming_convention",
+    "location_name": "Konwent Gier",
+    "roles": [
+      "Blogger",
+      "Cosplayer",
+      "Gracz",
+      "Wystawca",
+      "Kolekcjoner",
+      "Dziecko",
+      "Ochroniarz",
+      "Geek",
+      "Nieśmiały",
+      "Znana osobowość"
+    ],
+    "role_count": 10,
+    "illustration_filename": "gaming_convention.png"
+  },
+  {
+    "key": "gas_station",
+    "location_name": "Stacja paliw",
+    "roles": [
+      "Maniak Samochodów",
+      "Obsługa",
+      "Sprzedawca",
+      "Klient",
+      "Pracownik myjni",
+      "Kasjer",
+      "Klient",
+      "Aktywista Globalnego Ocieplenia",
+      "Obsługa",
+      "Menadżer"
+    ],
+    "role_count": 10,
+    "illustration_filename": "gas_station.png"
+  },
+  {
+    "key": "harbor_docks",
+    "location_name": "Przystań",
+    "roles": [
+      "Pracownik załadunku/rozładunku",
+      "Stary pirat",
+      "Kapitan",
+      "Marynarz",
+      "Pracownik załadunku/rozładunku",
+      "Wędkarz",
+      "Exporter",
+      "Nadzorca ładunku",
+      "Kontroler ładunku",
+      "Przemytnik"
+    ],
+    "role_count": 10,
+    "illustration_filename": "harbor_docks.png"
+  },
+  {
+    "key": "hospital",
+    "location_name": "Szpital",
+    "roles": [
+      "Pielęgniarka",
+      "Doktor",
+      "Anestezjolog",
+      "Stażysta",
+      "Pacjent",
+      "Terapeuta",
+      "Chirurg"
+    ],
+    "role_count": 7,
+    "illustration_filename": "hospital.png"
+  },
+  {
+    "key": "hotel",
+    "location_name": "Hotel",
+    "roles": [
+      "Portier",
+      "Ochroniarz",
+      "Menadżer",
+      "Sprzątaczka",
+      "Klient",
+      "Barman",
+      "Goniec hotelowy"
+    ],
+    "role_count": 7,
+    "illustration_filename": "hotel.png"
+  },
+  {
+    "key": "ice_hockey_stadium",
+    "location_name": "Stadion hokejowy",
+    "roles": [
+      "Fan hokeja",
+      "Sanitariusz",
+      "Zawodnik hokeja",
+      "Sprzedawca jedzenia",
+      "Ochroniarz",
+      "Bramkarz",
+      "Trener",
+      "Sędzia",
+      "Obserwator",
+      "Zawodnik hokeja"
+    ],
+    "role_count": 10,
+    "illustration_filename": "ice_hockey_stadium.png"
+  },
+  {
+    "key": "jail",
+    "location_name": "Więzienie",
+    "roles": [
+      "Niesłusznie oskarżona osoba",
+      "Operator kamer ochrony",
+      "Strażnik więzienny",
+      "Gość",
+      "Prawnik",
+      "Woźny",
+      "Dozorca",
+      "Przestępca",
+      "Funkcjonariusz służby więziennej",
+      "Szaleniec"
+    ],
+    "role_count": 10,
+    "illustration_filename": "jail.png"
+  },
+  {
+    "key": "jazz_club",
+    "location_name": "Klub Jazzowy",
+    "roles": [
+      "Bramkarz",
+      "Perkusista",
+      "Pianista",
+      "Saksofonista",
+      "Śpiewak",
+      "Fanatyk jazzu",
+      "Tancerz",
+      "Barman",
+      "VIP",
+      "Kelner"
+    ],
+    "role_count": 10,
+    "illustration_filename": "jazz_club.png"
+  },
+  {
+    "key": "library",
+    "location_name": "Biblioteka",
+    "roles": [
+      "Staruszek",
+      "Dziennikarz",
+      "Pisarz",
+      "Wolontariusz",
+      "Mądrala",
+      "Student",
+      "Bibliotekarz",
+      "Gaduła",
+      "Fanatyk książek",
+      "Kujon"
+    ],
+    "role_count": 10,
+    "illustration_filename": "library.png"
+  },
+  {
+    "key": "military_base",
+    "location_name": "Baza wojskowa",
+    "roles": [
+      "Dezerter",
+      "Pułkownik",
+      "Medyk",
+      "Żołnierz",
+      "Snajper",
+      "Oficer",
+      "Inżynier czołgowy"
+    ],
+    "role_count": 7,
+    "illustration_filename": "military_base.png"
+  },
+  {
+    "key": "movie_studio",
+    "location_name": "Studio filmowe",
+    "roles": [
+      "Kaskader",
+      "Dźwiękowiec",
+      "Kamerzysta",
+      "Reżyser",
+      "Kostriumograf",
+      "Aktor",
+      "Producent"
+    ],
+    "role_count": 7,
+    "illustration_filename": "movie_studio.png"
+  },
+  {
+    "key": "night_club",
+    "location_name": "Klub nocny",
+    "roles": [
+      "Bywalec",
+      "Barman",
+      "Ochroniarz",
+      "Tancerka",
+      "Podrywacz",
+      "Imprezowiczka",
+      "Modelka",
+      "Kulturysta",
+      "Pijany",
+      "Nieśmiały"
+    ],
+    "role_count": 10,
+    "illustration_filename": "night_club.png"
+  },
+  {
+    "key": "ocean_liner",
+    "location_name": "Statek rejsowy",
+    "roles": [
+      "Bogaty pasażer",
+      "Kuk",
+      "Kapitan",
+      "Barman",
+      "Muzyk",
+      "Kelner",
+      "Mechanik"
+    ],
+    "role_count": 7,
+    "illustration_filename": "ocean_liner.png"
+  },
+  {
+    "key": "passenger_train",
+    "location_name": "Pociąg pasażerski",
+    "roles": [
+      "Maszynista",
+      "Straż Graniczna",
+      "Konduktor",
+      "Pasażer",
+      "Szef kuchni",
+      "Inżynier",
+      "Palacz"
+    ],
+    "role_count": 7,
+    "illustration_filename": "passenger_train.png"
+  },
+  {
+    "key": "pirate_ship",
+    "location_name": "Statek piracki",
+    "roles": [
+      "Kuk",
+      "Marynarz",
+      "Niewolnik",
+      "Kanonier",
+      "Związany jeniec",
+      "Chłopiec kabinowy",
+      "Odważny kapitan"
+    ],
+    "role_count": 7,
+    "illustration_filename": "pirate_ship.png"
+  },
+  {
+    "key": "polar_station",
+    "location_name": "Stacja polarna",
+    "roles": [
+      "Medyk",
+      "Geolog",
+      "Dowódca wyprawy",
+      "Biolog",
+      "Radiooperator",
+      "Hydrolog",
+      "Meteorolog"
+    ],
+    "role_count": 7,
+    "illustration_filename": "polar_station.png"
+  },
+  {
+    "key": "police_station",
+    "location_name": "Posterunek policji",
+    "roles": [
+      "Detektyw",
+      "Prawnik",
+      "Dziennikarz",
+      "Kryminalista",
+      "Archiwista",
+      "Funkcjonariusz patrolu",
+      "Przestępca"
+    ],
+    "role_count": 7,
+    "illustration_filename": "police_station.png"
+  },
+  {
+    "key": "race_track",
+    "location_name": "Tor wyścigowy",
+    "roles": [
+      "Właściciel zespołu",
+      "Kierowca",
+      "Inżynier",
+      "Widz",
+      "Sędzia",
+      "Maszynista",
+      "Sprzedawca jedzenia",
+      "Komentator",
+      "Bukmacher",
+      "Widz"
+    ],
+    "role_count": 10,
+    "illustration_filename": "race_track.png"
+  },
+  {
+    "key": "restaurant",
+    "location_name": "Restauracja",
+    "roles": [
+      "Muzyk",
+      "Klient",
+      "Bramkarz",
+      "Hostessa",
+      "Szef kuchni",
+      "Krytyk kulinarny",
+      "Kelner"
+    ],
+    "role_count": 7,
+    "illustration_filename": "restaurant.png"
+  },
+  {
+    "key": "retirement_home",
+    "location_name": "Dom spokojnej starości",
+    "roles": [
+      "Krewny",
+      "Karciarz",
+      "Starsza osoba",
+      "Pielęgniarka",
+      "Woźny",
+      "Kucharz",
+      "Niewidomy",
+      "Psycholog",
+      "Starsza osoba",
+      "Pielęgniarka"
+    ],
+    "role_count": 10,
+    "illustration_filename": "retirement_home.png"
+  },
+  {
+    "key": "rock_concert",
+    "location_name": "Koncert rockowy",
+    "roles": [
+      "Tancerz",
+      "Wokalista",
+      "Fan",
+      "Gitarzysta",
+      "Perkusista",
+      "Obsługa techniczna",
+      "Nurek scenowy",
+      "Ochroniarz",
+      "Basista",
+      "Obsługa techniczna"
+    ],
+    "role_count": 10,
+    "illustration_filename": "rock_concert.png"
+  },
+  {
+    "key": "school",
+    "location_name": "Szkoła",
+    "roles": [
+      "Nauczyciel WF-u",
+      "Uczeń",
+      "Dyrektor",
+      "Ochroniarz",
+      "Woźny",
+      "Kucharka",
+      "Pomoc techniczna"
+    ],
+    "role_count": 7,
+    "illustration_filename": "school.png"
+  },
+  {
+    "key": "service_station",
+    "location_name": "Serwis samochodowy",
+    "roles": [
+      "Menadżer",
+      "Wulkanizator",
+      "Motocyklista",
+      "Właściciel samochodu",
+      "Operator myjni",
+      "Elektryk",
+      "Mechanik"
+    ],
+    "role_count": 7,
+    "illustration_filename": "service_station.png"
+  },
+  {
+    "key": "sightseeing_bus",
+    "location_name": "Autobus krajoznawczy",
+    "roles": [
+      "Staruszek",
+      "Samotny turysta",
+      "Kierowca",
+      "Irytujący dzieciak",
+      "Turysta",
+      "Przewodnik",
+      "Fotograf",
+      "Turysta",
+      "Zagubiona osoba",
+      "Turysta"
+    ],
+    "role_count": 10,
+    "illustration_filename": "sightseeing_bus.png"
+  },
+  {
+    "key": "space_station",
+    "location_name": "Stacja kosmiczna",
+    "roles": [
+      "Inżynier",
+      "Obcy",
+      "Kosmiczny turysta",
+      "Pilot",
+      "Dowódca",
+      "Naukowiec",
+      "Doktor"
+    ],
+    "role_count": 7,
+    "illustration_filename": "space_station.png"
+  },
+  {
+    "key": "stadium",
+    "location_name": "Stadion",
+    "roles": [
+      "Sanitariusz",
+      "Młociarz",
+      "Atleta",
+      "Komentator",
+      "Widz",
+      "Ochroniarz",
+      "Sędzia",
+      "Sprzedawca jedzenia",
+      "Tyczkarz",
+      "Sprinter"
+    ],
+    "role_count": 10,
+    "illustration_filename": "stadium.png"
+  },
+  {
+    "key": "submarine",
+    "location_name": "Łódź podwodna",
+    "roles": [
+      "Kuk",
+      "Dowódca",
+      "Technik sonarowy",
+      "Technik elektroniki",
+      "Marynarz",
+      "Radiooperator",
+      "Nawigator"
+    ],
+    "role_count": 7,
+    "illustration_filename": "submarine.png"
+  },
+  {
+    "key": "subway",
+    "location_name": "Metro",
+    "roles": [
+      "Turysta",
+      "Maszynista",
+      "Kontroler biletów",
+      "Ciężarna",
+      "Kieszonkowiec",
+      "Sprzątacz",
+      "Biznesman",
+      "Sprzedawca biletów",
+      "Staruszka",
+      "Niewidomy"
+    ],
+    "role_count": 10,
+    "illustration_filename": "subway.png"
+  },
+  {
+    "key": "supermarket",
+    "location_name": "Super market",
+    "roles": [
+      "Klient",
+      "Kasjer",
+      "Rzeźnik",
+      "Woźny",
+      "Ochroniarz",
+      "Demonstator próbek jedzenia",
+      "Układający na półkach"
+    ],
+    "role_count": 7,
+    "illustration_filename": "supermarket.png"
+  },
+  {
+    "key": "the_un",
+    "location_name": "O.N.Z.",
+    "roles": [
+      "Dyplomata",
+      "Tłumacz",
+      "Ważniak",
+      "Turysta",
+      "Drzemiący delegat",
+      "Dziennikarz",
+      "Sekretarz stanu",
+      "Mówca",
+      "Sekretarz generalny",
+      "Lobbysta"
+    ],
+    "role_count": 10,
+    "illustration_filename": "the_un.png"
+  },
+  {
+    "key": "university",
+    "location_name": "Uniwersytet",
+    "roles": [
+      "Absolwent",
+      "Profesor",
+      "Dziekan",
+      "Psycholog",
+      "Obsługa techniczna",
+      "Uczeń",
+      "Woźny"
+    ],
+    "role_count": 7,
+    "illustration_filename": "university.png"
+  },
+  {
+    "key": "vineyard",
+    "location_name": "Winnica",
+    "roles": [
+      "Ogrodnik",
+      "Przewodnik kulinarny",
+      "Winiarz",
+      "Eksporter",
+      "Kamerdyner",
+      "Koneser",
+      "Sommelier",
+      "Bogacz",
+      "Zarządca winnicy",
+      "Enolog"
+    ],
+    "role_count": 10,
+    "illustration_filename": "vineyard.png"
+  },
+  {
+    "key": "wedding",
+    "location_name": "Wesele",
+    "roles": [
+      "Powiernik pierścienia",
+      "Pan młody",
+      "Panna młoda",
+      "Urzędnik",
+      "Fotograf",
+      "Kwiaciarka",
+      "Ojciec panny młodej",
+      "Nieproszony gość",
+      "Świadek",
+      "Krewny"
+    ],
+    "role_count": 10,
+    "illustration_filename": "wedding.png"
+  },
+  {
+    "key": "zoo",
+    "location_name": "Zoo",
+    "roles": [
+      "Opiekun zwierząt",
+      "Zwiedzający",
+      "Fotograf",
+      "Dziecko",
+      "Weterynarz",
+      "Turysta",
+      "Sprzedawca jedzenia",
+      "Kasjer",
+      "Opiekun zwierząt",
+      "Badacz zwierząt"
+    ],
+    "role_count": 10,
+    "illustration_filename": "zoo.png"
+  }
+]
