@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-03-25T20:06:09.969914Z",
+  "error": null,
+  "id": "4c1jtj46yrfk584t02t5rgy1mj",
+  "output": {
+    "description": "I have transformed the playful design into a more sophisticated\n, retro board-game insignia. This version features a more composed spy silhouette and refined proportions for the key and compass emblem. I also incorporated flatter color areas and more\n detailed decorative borders to achieve an elegant, vintage print-art look while adhering to your constraints regarding text and realism.",
+    "images": [
+      "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmk9pkpzyac1bqg234vw5apz.png"
+    ],
+    "output_meta": {
+      "inputs": [
+        {
+          "extra": null,
+          "tokens": 1160,
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "extra": null,
+          "tokens": 1748,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1186,
+          "type": "text"
+        },
+        {
+          "count": 1,
+          "extra": null,
+          "height": 1182,
+          "resolution_mp": 0,
+          "steps": 0,
+          "type": "image",
+          "width": 886
+        }
+      ]
+    }
+  },
+  "session_id": null,
+  "status": 10,
+  "status_text": "completed",
+  "updated_at": "2026-03-25T20:06:09.987029Z"
+}

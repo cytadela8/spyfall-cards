@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Samolot",
+    "location": "Samolot",
+    "role": "Stewardessa",
+    "art_path": "docs/graphics/generated/pilot-location-squares/airplane-square.png"
+  },
+  {
+    "title": "Kasyno",
+    "location": "Kasyno",
+    "role": "Krupier",
+    "art_path": "docs/graphics/generated/pilot-location-squares/casino-square.png"
+  },
+  {
+    "title": "Szpital",
+    "location": "Szpital",
+    "role": "Doktor",
+    "art_path": "docs/graphics/generated/pilot-location-squares/hospital-square.png"
+  },
+  {
+    "title": "Zoo",
+    "location": "Zoo",
+    "role": "Opiekun zwierząt",
+    "art_path": "docs/graphics/generated/pilot-location-squares/zoo-square.png"
+  },
+  {
+    "title": "Plaża",
+    "location": "Plaża",
+    "role": "Ratownik",
+    "art_path": "docs/graphics/generated/test-batch-1/plaza.png"
+  },
+  {
+    "title": "Biblioteka",
+    "location": "Biblioteka",
+    "role": "Bibliotekarz",
+    "art_path": "docs/graphics/generated/test-batch-1/biblioteka.png"
+  },
+  {
+    "title": "Stacja kosmiczna",
+    "location": "Stacja kosmiczna",
+    "role": "Inżynier",
+    "art_path": "docs/graphics/generated/test-batch-1/stacja-kosmiczna.png"
+  },
+  {
+    "title": "Wesele",
+    "location": "Wesele",
+    "role": "Panna młoda",
+    "art_path": "docs/graphics/generated/test-batch-1/wesele.png"
+  }
+]

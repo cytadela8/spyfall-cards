@@ -8,8 +8,10 @@ from pathlib import Path
 from spyfall_cards.manifest import build_location_manifest
 
 STYLE_GUIDE = (
-    "bright cartoon board-game illustration, thick outlines, simplified shapes, "
-    "friendly high-contrast colors, clean focal point, print-friendly composition"
+    "bright cartoon board-game illustration, flat 2D print-first artwork, thick outlines, "
+    "simplified shapes, limited high-contrast palette, clean focal point, clear silhouette, "
+    "print-friendly composition, no gradients, no glossy effects, no faux-3D shading, "
+    "no beveled icon look"
 )
 
 
@@ -18,9 +20,12 @@ def build_front_prompt() -> str:
     return (
         "Create a shared Spyfall card front illustration. "
         f"Style: {STYLE_GUIDE}. "
-        "Centered spy-emblem or badge composition, playful secrecy mood, strong symmetry, "
-        "neutral abstract background. No location clues. No text, no letters, no numbers, "
-        "no typography. Leave generous clean space near the edges for later crop safety."
+        "Create original vector-like illustration art for offset printing, not a photographed card "
+        "and not a realistic object mockup. Centered spy-emblem composition, playful secrecy mood, "
+        "strong symmetry, bold simple shapes, very restrained background, and a design that reads "
+        "clearly when printed small. No location clues. No text, no letters, no numbers, no "
+        "typography. Do not simulate a physical card, table, shadow, paper sheet, or camera shot. "
+        "Leave generous clean space near the edges for later crop safety."
     )
 
 
@@ -29,22 +34,28 @@ def build_spy_back_prompt() -> str:
     return (
         "Create a shared Spyfall spy card back illustration. "
         f"Style: {STYLE_GUIDE}. "
-        "Show a playful spy character or spy symbol on a neutral abstract background. "
-        "No environmental location clues. No text, no letters, no numbers, no typography. "
-        "Keep the lower third calmer for later layout overlay."
+        "Create original illustration art for printing, not a photographed card and not a "
+        "realistic object. Show a playful spy character or spy symbol on a restrained abstract "
+        "background. "
+        "No environmental location clues. No text, no letters, no numbers, no typography. Keep the "
+        "lower third calmer for later layout overlay. Do not simulate a physical card, table, "
+        "drop shadow, paper sheet, or camera shot."
     )
 
 
 def build_location_template() -> str:
     """Build the reusable location prompt template."""
     return (
-        "Create a shared Spyfall location illustration for: {location_name}. "
+        "Create a standalone square Spyfall location scene for: {location_name}. "
         f"Style: {STYLE_GUIDE}. "
         "Show one readable environment with 2 to 4 cartoon figures and clear props that suggest "
         "the place without overcrowding it. This location has {role_count} roles in the deck, so "
-        "the scene should feel rich but still readable at card size. No text, no letters, no "
-        "numbers, no typography. Keep a calm area in the lower third for later Polish title, role, "
-        "and instruction overlay. Avoid busy edge detail."
+        "the scene should feel rich but still readable at card size. Use a true 1:1 square "
+        "composition and make the whole image continuous edge-to-edge artwork. No text, no "
+        "letters, no numbers, no typography. No frame, no border, no ornament, no label area, "
+        "no caption space, and no empty text box. Create clean original illustration art for "
+        "printing, not a physical card mockup or a realistic painted scene. Avoid busy edge "
+        "detail, glossy highlights, and pseudo-3D emblem styling."
     )
 
 

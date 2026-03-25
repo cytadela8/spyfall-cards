@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Bank",
+    "location": "Bank",
+    "role": "Kierowca samochodu opancerzonego",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvg89gm9vg0mnpyyajtvp.png"
+  },
+  {
+    "title": "Cmentarz",
+    "location": "Cmentarz",
+    "role": "Ksiądz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv3pcraj94n30sfaxg23d.png"
+  },
+  {
+    "title": "Hotel",
+    "location": "Hotel",
+    "role": "Portier",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv75xpeb3crc6bf6mzng5.png"
+  },
+  {
+    "title": "Klub Jazzowy",
+    "location": "Klub Jazzowy",
+    "role": "Bramkarz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvm8zfmdxtmc61qbmgrwd.png"
+  },
+  {
+    "title": "Statek piracki",
+    "location": "Statek piracki",
+    "role": "Kuk",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv77rf8w1gr1kw9w432nr.png"
+  },
+  {
+    "title": "Posterunek policji",
+    "location": "Posterunek policji",
+    "role": "Detektyw",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv5twhrmq05z22jj1vd5c.png"
+  },
+  {
+    "title": "Metro",
+    "location": "Metro",
+    "role": "Turysta",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvm9enfxhambb1h4hepzm.png"
+  },
+  {
+    "title": "Winnica",
+    "location": "Winnica",
+    "role": "Ogrodnik",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv6nvv6fdw1s7xqftpwzf.png"
+  }
+]

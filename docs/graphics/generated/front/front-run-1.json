@@ -1,0 +1,96 @@
+[1minference.sh[0m [2mv1.7.10[0m
+
+{
+  "created_at": "2026-03-25T19:37:31.828015Z",
+  "error": null,
+  "id": "43xengcd5zka130b3befx6f99d",
+  "output": {
+    "description": "",
+    "images": [
+      "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmk836nt2v3qx5vf2q1fm5hp.png",
+      "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmk836nx1jpjf74ekze8pzah.png",
+      "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmk836nzzcm864herhgtyadh.png"
+    ],
+    "output_meta": {
+      "inputs": [
+        {
+          "extra": null,
+          "tokens": 88,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 88,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 88,
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "extra": null,
+          "tokens": 595,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1120,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1009,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1120,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1610,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1120,
+          "type": "text"
+        },
+        {
+          "count": 1,
+          "extra": null,
+          "height": 1182,
+          "resolution_mp": 0,
+          "steps": 0,
+          "type": "image",
+          "width": 886
+        },
+        {
+          "count": 1,
+          "extra": null,
+          "height": 1182,
+          "resolution_mp": 0,
+          "steps": 0,
+          "type": "image",
+          "width": 886
+        },
+        {
+          "count": 1,
+          "extra": null,
+          "height": 1182,
+          "resolution_mp": 0,
+          "steps": 0,
+          "type": "image",
+          "width": 886
+        }
+      ]
+    }
+  },
+  "status": 10,
+  "status_text": "completed",
+  "updated_at": "2026-03-25T19:38:42.209319Z"
+}

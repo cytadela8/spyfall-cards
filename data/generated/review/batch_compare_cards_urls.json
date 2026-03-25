@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Samolot",
+    "location": "Samolot",
+    "role": "Stewardessa",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkc1mwmmk30j0bm5kr55bwc.png"
+  },
+  {
+    "title": "Kasyno",
+    "location": "Kasyno",
+    "role": "Krupier",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkc1xdqx2zs2920maddrbfm.png"
+  },
+  {
+    "title": "Szpital",
+    "location": "Szpital",
+    "role": "Doktor",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkc1rrjvy1551yqwt951cvr.png"
+  },
+  {
+    "title": "Zoo",
+    "location": "Zoo",
+    "role": "Opiekun zwierząt",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkc2s5rzb615zs5bqxn7ybe.png"
+  },
+  {
+    "title": "Plaża",
+    "location": "Plaża",
+    "role": "Ratownik",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkkmkk6c1ad8801q8898jjz.png"
+  },
+  {
+    "title": "Biblioteka",
+    "location": "Biblioteka",
+    "role": "Bibliotekarz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkkm6p5e3abp6fzfwx0cyyk.png"
+  },
+  {
+    "title": "Stacja kosmiczna",
+    "location": "Stacja kosmiczna",
+    "role": "Inżynier",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkkm9nv8k3ejrv1xpy29xyn.png"
+  },
+  {
+    "title": "Wesele",
+    "location": "Wesele",
+    "role": "Panna młoda",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkkkz814001xfhhf65kbg5m.png"
+  }
+]

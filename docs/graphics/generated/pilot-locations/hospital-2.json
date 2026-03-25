@@ -1,0 +1,46 @@
+[1minference.sh[0m [2mv1.7.10[0m
+
+
+  Running google/gemini-3-1-flash-image-preview@7f5j281b
+  Task ID: 4p90s34keshzgv8k7aend8s8m4
+
+
+  Output
+  {
+    "description": "",
+    "images": [
+      "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkc281hvv4dr1k6dy9kh6cm.png"
+    ],
+    "output_meta": {
+      "inputs": [
+        {
+          "extra": null,
+          "tokens": 137,
+          "type": "text"
+        }
+      ],
+      "outputs": [
+        {
+          "extra": null,
+          "tokens": 1648,
+          "type": "text"
+        },
+        {
+          "extra": null,
+          "tokens": 1680,
+          "type": "text"
+        },
+        {
+          "count": 1,
+          "extra": null,
+          "height": 2364,
+          "resolution_mp": 0,
+          "steps": 0,
+          "type": "image",
+          "width": 1773
+        }
+      ]
+    }
+  }
+
+  Task ID: 4p90s34keshzgv8k7aend8s8m4
