@@ -28,6 +28,12 @@ from spyfall_cards.prompts import (
     write_json,
     write_text,
 )
+from spyfall_cards.review_pages import (
+    build_front_review_html,
+    build_pilot_review_html,
+    build_spy_back_review_html,
+    write_review_page,
+)
 
 
 def _snapshot_locale(args: argparse.Namespace) -> int:
@@ -79,6 +85,33 @@ def _build_prompts(args: argparse.Namespace) -> int:
         args.template_output,
         args.location_output,
         f"locations={len(location_prompts)}",
+    )
+    return 0
+
+
+def _build_review_pages(args: argparse.Namespace) -> int:
+    front_html = build_front_review_html(
+        ["docs/graphics/front-a.png", "docs/graphics/front-b.png", "docs/graphics/front-c.png"]
+    )
+    spy_html = build_spy_back_review_html(
+        ["docs/graphics/spy-a.png", "docs/graphics/spy-b.png", "docs/graphics/spy-c.png"]
+    )
+    pilot_html = build_pilot_review_html(
+        {
+            "Samolot": ["docs/graphics/samolot-a.png", "docs/graphics/samolot-b.png"],
+            "Kasyno": ["docs/graphics/kasyno-a.png", "docs/graphics/kasyno-b.png"],
+            "Szpital": ["docs/graphics/szpital-a.png", "docs/graphics/szpital-b.png"],
+            "Zoo": ["docs/graphics/zoo-a.png", "docs/graphics/zoo-b.png"],
+        }
+    )
+    write_review_page(front_html, args.front_output)
+    write_review_page(spy_html, args.spy_output)
+    write_review_page(pilot_html, args.pilot_output)
+    print(
+        "Review pages saved:",
+        args.front_output,
+        args.spy_output,
+        args.pilot_output,
     )
     return 0
 
@@ -165,6 +198,27 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/prompts/location_prompts.json"),
     )
     prompts_parser.set_defaults(handler=_build_prompts)
+
+    review_parser = subparsers.add_parser(
+        "build-review-pages",
+        help="Build browser companion HTML pages for visual review checkpoints.",
+    )
+    review_parser.add_argument(
+        "--front-output",
+        type=Path,
+        default=Path("data/generated/review/front_options.html"),
+    )
+    review_parser.add_argument(
+        "--spy-output",
+        type=Path,
+        default=Path("data/generated/review/spy_back_options.html"),
+    )
+    review_parser.add_argument(
+        "--pilot-output",
+        type=Path,
+        default=Path("data/generated/review/pilot_locations.html"),
+    )
+    review_parser.set_defaults(handler=_build_review_pages)
 
     return parser
 
