@@ -1,4 +1,8 @@
-from spyfall_cards.print_export import paginate_cards
+from pathlib import Path
+
+from spyfall_cards.locale_snapshot import load_locale_fixture
+from spyfall_cards.manifest import build_card_manifest
+from spyfall_cards.print_export import build_export_sequence, paginate_cards, wrap_slot
 
 
 def test_paginate_cards_uses_nine_cards_per_page() -> None:
@@ -7,3 +11,29 @@ def test_paginate_cards_uses_nine_cards_per_page() -> None:
     assert pages[0] == list(range(9))
     assert pages[1] == list(range(9, 18))
     assert pages[2] == [18, 19]
+
+
+def test_export_sequence_inserts_two_spies_after_each_location() -> None:
+    locale = load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json"))
+    manifest = build_card_manifest(locale)
+    sequence = build_export_sequence(manifest)
+    first_location = sequence[:9]
+
+    assert [item["kind"] for item in first_location] == [
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "spy",
+        "spy",
+    ]
+    assert all(item["location_name"] == "Samolot" for item in first_location)
+
+
+def test_wrap_slot_keeps_crop_marks_for_empty_positions() -> None:
+    slot_html = wrap_slot("")
+    assert 'class="slot empty"' in slot_html
+    assert slot_html.count('class="mark') == 8

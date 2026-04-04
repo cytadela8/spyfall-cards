@@ -66,8 +66,8 @@ def build_print_html(title: str, cards_html: list[str]) -> str:
     """Render an A4 print-sheet document for a flat list of cards."""
     sheets = []
     for page_cards in paginate_cards(cards_html):
-        slots = page_cards + ['<div class="slot empty"></div>'] * (PAGE_SIZE - len(page_cards))
-        slot_html = "\n".join(f'<div class="slot">{card}</div>' for card in slots)
+        slots = page_cards + [""] * (PAGE_SIZE - len(page_cards))
+        slot_html = "\n".join(wrap_slot(card) for card in slots)
         sheets.append(f'<section class="sheet"><div class="sheet-grid">{slot_html}</div></section>')
     return f"""<!DOCTYPE html>
 <html lang="pl">
@@ -94,25 +94,62 @@ body {{ margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman",
 .slot.empty {{ visibility: hidden; }}
 .slot .block, .slot .block > .card, .slot .block > .mini {{ width: 100%; height: 100%; }}
 .slot h2 {{ display: none; }}
-.slot::before, .slot::after {{ content: ""; position: absolute; background: #1f1a14; }}
-.slot::before {{ width: .2mm; height: 3mm; top: -1.5mm; left: 50%; transform: translateX(-50%); }}
-.slot::after {{ width: 3mm; height: .2mm; left: -1.5mm; top: 50%; transform: translateY(-50%); }}
-.crop-r, .crop-b {{ position: absolute; background: #1f1a14; }}
-.crop-r {{ width: 3mm; height: .2mm; right: -1.5mm; top: 50%; transform: translateY(-50%); }}
-.crop-b {{ width: .2mm; height: 3mm; bottom: -1.5mm; left: 50%; transform: translateX(-50%); }}
+.sheet .overlay {{ padding: 0; }}
+.sheet .art-window {{
+  top: 5.8%;
+  left: 5.8%;
+  right: 5.8%;
+  height: 53.5%;
+  border-width: .25mm;
+  border-radius: 5.6mm;
+}}
+.sheet .stack {{
+  left: 7.6%;
+  right: 7.6%;
+  top: 55.2%;
+  bottom: 6.5%;
+  filter: none;
+}}
+.sheet .header {{
+  padding: 2.4mm 2.8mm 1.3mm;
+  border-radius: 5.4mm 5.4mm 0 0;
+}}
+.sheet .row + .row {{ margin-top: .8mm; }}
+.sheet .k {{ font-size: 2.15mm; letter-spacing: .08em; }}
+.sheet .vloc {{ font-size: 4.55mm; }}
+.sheet .vrole {{ font-size: 3.85mm; }}
+.sheet .subrule {{ margin: .9mm 0; }}
+.sheet .lower {{
+  padding: 2mm 2.8mm 2.4mm;
+  border-radius: 0 0 4.8mm 4.8mm;
+  font-size: 2.95mm;
+  line-height: 1.22;
+}}
+.sheet .lower .rule {{ margin-bottom: 1.4mm; }}
+.sheet .spy-card .subrule {{ margin: .7mm 0 .55mm; }}
+.sheet .spy-card .row + .row {{ margin-top: .55mm; }}
+.sheet .mini::after {{
+  background: linear-gradient(180deg, rgba(246,239,222,.04), rgba(246,239,222,.18) 100%);
+}}
+.mark {{
+  position: absolute;
+  background: #1f1a14;
+  pointer-events: none;
+}}
+.mark.h {{ width: 1.7mm; height: .2mm; }}
+.mark.v {{ width: .2mm; height: 1.7mm; }}
+.mark.tl.h {{ left: -1.7mm; top: 0; }}
+.mark.tl.v {{ left: 0; top: -1.7mm; }}
+.mark.tr.h {{ right: -1.7mm; top: 0; }}
+.mark.tr.v {{ right: 0; top: -1.7mm; }}
+.mark.bl.h {{ left: -1.7mm; bottom: 0; }}
+.mark.bl.v {{ left: 0; bottom: -1.7mm; }}
+.mark.br.h {{ right: -1.7mm; bottom: 0; }}
+.mark.br.v {{ right: 0; bottom: -1.7mm; }}
 </style>
 </head>
 <body>
 {''.join(sheets)}
-<script>
-document.querySelectorAll('.slot:not(.empty)').forEach((slot) => {{
-  const right = document.createElement('div');
-  right.className = 'crop-r';
-  const bottom = document.createElement('div');
-  bottom.className = 'crop-b';
-  slot.append(right, bottom);
-}});
-</script>
 </body>
 </html>
 """.strip()
@@ -123,30 +160,74 @@ def build_back_faces(manifest: CardManifest, output_dir: Path, repo_root: Path) 
     spy_bg = rel(DEFAULT_SPY_BG, output_dir)
     spy_art = rel(DEFAULT_SPY_ART, output_dir)
     faces = []
-    for card in manifest.normal_cards:
-        art_src = rel(resolve_location_art(repo_root, card.location_name), output_dir)
-        faces.append(
-            render_normal_card(
-                location=card.location_name,
-                role=card.role_name,
-                art_src=art_src,
-                bg_src=spy_bg,
+    for item in build_export_sequence(manifest):
+        if item["kind"] == "normal":
+            art_src = rel(resolve_location_art(repo_root, item["location_name"]), output_dir)
+            faces.append(
+                render_normal_card(
+                    location=item["location_name"],
+                    role=item["role_name"],
+                    art_src=art_src,
+                    bg_src=spy_bg,
+                )
             )
-        )
-    faces.extend(render_spy_card(bg_src=spy_bg, art_src=spy_art) for _ in manifest.spy_cards)
+        else:
+            faces.append(render_spy_card(bg_src=spy_bg, art_src=spy_art))
     return faces
 
 
 def build_front_faces(manifest: CardManifest, output_dir: Path) -> list[str]:
     """Build the ordered list of front-card HTML blocks."""
     front_src = rel(DEFAULT_FRONT, output_dir)
-    total = len(manifest.normal_cards) + len(manifest.spy_cards)
-    return [render_front_card(front_src=front_src) for _ in range(total)]
+    return [render_front_card(front_src=front_src) for _ in build_export_sequence(manifest)]
 
 
 def rel(path: Path, output_dir: Path) -> str:
     """Return a browser-friendly relative asset reference."""
     return os.path.relpath(path, output_dir).replace("\\", "/")
+
+
+def wrap_slot(card_html: str) -> str:
+    """Wrap one card with print crop marks."""
+    marks = "".join(
+        f'<span class="mark {corner} {axis}"></span>'
+        for corner in ("tl", "tr", "bl", "br")
+        for axis in ("h", "v")
+    )
+    if not card_html:
+        return f'<div class="slot empty">{marks}</div>'
+    return f'<div class="slot">{card_html}{marks}</div>'
+
+
+def build_export_sequence(manifest: CardManifest) -> list[dict[str, str]]:
+    """Build the deck order used by both front and back print exports."""
+    normal_by_location: dict[str, list[dict[str, str]]] = {}
+    for card in manifest.normal_cards:
+        normal_by_location.setdefault(card.location_key, []).append(
+            {
+                "kind": "normal",
+                "location_key": card.location_key,
+                "location_name": card.location_name,
+                "role_name": card.role_name,
+            }
+        )
+
+    spy_by_location: dict[str, list[dict[str, str]]] = {}
+    for card in manifest.spy_cards:
+        spy_by_location.setdefault(card.location_key, []).append(
+            {
+                "kind": "spy",
+                "location_key": card.location_key,
+                "location_name": card.location_name,
+                "role_name": "Szpieg",
+            }
+        )
+
+    sequence: list[dict[str, str]] = []
+    for location_key in normal_by_location:
+        sequence.extend(normal_by_location[location_key])
+        sequence.extend(spy_by_location[location_key])
+    return sequence
 
 
 def write_print_exports(
