@@ -281,10 +281,10 @@ body {{
 }}
 .crest {{
   position: absolute;
-  width: 108mm;
-  max-width: 84%;
-  opacity: .065;
-  filter: saturate(.82);
+  width: 142mm;
+  max-width: 100%;
+  opacity: .11;
+  filter: saturate(.88) contrast(.96);
   pointer-events: none;
 }}
 .title {{
@@ -311,15 +311,10 @@ h1 {{
   font-size: 3mm;
   line-height: 1.28;
 }}
-.divider {{
-  height: .3mm;
-  margin: 0 0 4.2mm;
-  background: linear-gradient(90deg, rgba(73,56,30,.28), rgba(73,56,30,.04));
-}}
 .location-panel {{
   border: .25mm solid var(--line);
   border-radius: 4mm;
-  background: linear-gradient(180deg, rgba(244,234,210,.92), rgba(246,239,222,.98));
+  background: linear-gradient(180deg, rgba(244,234,210,.78), rgba(246,239,222,.88));
   padding: 3.6mm 4mm 3.2mm;
 }}
 .section-k {{
@@ -360,8 +355,8 @@ h1 {{
   border: .28mm solid rgba(156,85,62,.22);
   border-radius: 4mm;
   background:
-    linear-gradient(180deg, rgba(246,239,222,.95), rgba(246,239,222,.99)),
-    linear-gradient(90deg, rgba(156,85,62,.03), rgba(184,150,71,.04));
+    linear-gradient(180deg, rgba(246,239,222,.8), rgba(246,239,222,.9)),
+    linear-gradient(90deg, rgba(156,85,62,.05), rgba(184,150,71,.06));
   padding: 3.6mm 4mm 4mm;
 }}
 .rules p {{
@@ -385,7 +380,6 @@ h1 {{
       <div class="eyebrow">Pomocnik do gry</div>
       <h1>Spyfall</h1>
     </header>
-    <div class="divider"></div>
     <section class="location-panel">
       <h2 class="section-k">Lokalizacje</h2>
       <ul class="locations">
