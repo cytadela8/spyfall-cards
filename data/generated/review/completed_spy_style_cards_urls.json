@@ -1,0 +1,314 @@
+[
+  {
+    "title": "Samolot",
+    "location": "Samolot",
+    "role": "Pasażer pierwszej klasy",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknhqv2cjqhqkvc3gxzw53k.png"
+  },
+  {
+    "title": "Park Rozrywki",
+    "location": "Park Rozrywki",
+    "role": "Operator karuzeli",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknj1e539r8hjhh5bm5frn3.png"
+  },
+  {
+    "title": "Muzeum sztuki",
+    "location": "Muzeum sztuki",
+    "role": "Sprzedawca biletów",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknhx8mtn51zbcg90mhfaep.png"
+  },
+  {
+    "title": "Bank",
+    "location": "Bank",
+    "role": "Kierowca samochodu opancerzonego",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvg89gm9vg0mnpyyajtvp.png"
+  },
+  {
+    "title": "Plaża",
+    "location": "Plaża",
+    "role": "Kelnerka",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkm6dhrk2ehhwxgd09kv31f.png"
+  },
+  {
+    "title": "Teatr na Broadway",
+    "location": "Teatr na Broadway",
+    "role": "Szatniarka",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknhfm8kzem2zxy77c2nzc9.png"
+  },
+  {
+    "title": "Fabryka cukierków",
+    "location": "Fabryka cukierków",
+    "role": "Szalony Kapelusznik",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknjtpb4ns31gkj27rqa5hk.png"
+  },
+  {
+    "title": "Kasyno",
+    "location": "Kasyno",
+    "role": "Barman",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmephfjzsj3mbyz5xvh2eg.png"
+  },
+  {
+    "title": "Pokaz Kotów",
+    "location": "Pokaz Kotów",
+    "role": "Jury",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknm9s5eptpn12vdknk73qm.png"
+  },
+  {
+    "title": "Katedra",
+    "location": "Katedra",
+    "role": "Ksiądz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknt4pxkysqp3j6jhh4a60n.png"
+  },
+  {
+    "title": "Cmentarz",
+    "location": "Cmentarz",
+    "role": "Ksiądz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv3pcraj94n30sfaxg23d.png"
+  },
+  {
+    "title": "Namiot cyrkowy",
+    "location": "Namiot cyrkowy",
+    "role": "Akrobata",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkntvrfgrtt8avb439pzh8q.png"
+  },
+  {
+    "title": "Kopalnia Węgla",
+    "location": "Kopalnia Węgla",
+    "role": "Inspektor BHP",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknx4f0d9m5jjsk5g6pc1b7.png"
+  },
+  {
+    "title": "Plac Budowlany",
+    "location": "Plac Budowlany",
+    "role": "Dziecko bez nadzoru",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknwct3ens0jynh3583gcax.png"
+  },
+  {
+    "title": "Impreza firmowa",
+    "location": "Impreza firmowa",
+    "role": "Artysta",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknwhwvy5dsft2zk5w6n6ra.png"
+  },
+  {
+    "title": "Armia krzyżowców",
+    "location": "Armia krzyżowców",
+    "role": "Mnich",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknwnxvygd1axvee44zkmcv.png"
+  },
+  {
+    "title": "Dzień w spa",
+    "location": "Dzień w spa",
+    "role": "Klient",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkny11e5bzqt1911jqsntqa.png"
+  },
+  {
+    "title": "Ambasada",
+    "location": "Ambasada",
+    "role": "Ochroniarz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkny85gymq094zk26b9vw11.png"
+  },
+  {
+    "title": "Konwent Gier",
+    "location": "Konwent Gier",
+    "role": "Blogger",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknyaa1hjvhd2ydt4vksxvk.png"
+  },
+  {
+    "title": "Stacja paliw",
+    "location": "Stacja paliw",
+    "role": "Maniak Samochodów",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmknytt2gphm6eby7n315d03.png"
+  },
+  {
+    "title": "Przystań",
+    "location": "Przystań",
+    "role": "Pracownik załadunku/rozładunku",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp0ec9fpsa457hvqs1eagy.png"
+  },
+  {
+    "title": "Szpital",
+    "location": "Szpital",
+    "role": "Pielęgniarka",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmf78htf35qv287dvygym0.png"
+  },
+  {
+    "title": "Hotel",
+    "location": "Hotel",
+    "role": "Portier",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv75xpeb3crc6bf6mzng5.png"
+  },
+  {
+    "title": "Stadion hokejowy",
+    "location": "Stadion hokejowy",
+    "role": "Fan hokeja",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp0kr62ac2tfxhms75jdth.png"
+  },
+  {
+    "title": "Więzienie",
+    "location": "Więzienie",
+    "role": "Niesłusznie oskarżona osoba",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp0jz9hm5ywhff4kx9tbkq.png"
+  },
+  {
+    "title": "Klub Jazzowy",
+    "location": "Klub Jazzowy",
+    "role": "Bramkarz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvm8zfmdxtmc61qbmgrwd.png"
+  },
+  {
+    "title": "Biblioteka",
+    "location": "Biblioteka",
+    "role": "Staruszek",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkm6jzvgcz9spgns3v2thpe.png"
+  },
+  {
+    "title": "Baza wojskowa",
+    "location": "Baza wojskowa",
+    "role": "Dezerter",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp08cm26rdnkjgr1hnbehf.png"
+  },
+  {
+    "title": "Studio filmowe",
+    "location": "Studio filmowe",
+    "role": "Kaskader",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp27f1zqt9298wyjxy03s9.png"
+  },
+  {
+    "title": "Klub nocny",
+    "location": "Klub nocny",
+    "role": "Bywalec",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp23xxt0s3nf5kztrv1fgw.png"
+  },
+  {
+    "title": "Statek rejsowy",
+    "location": "Statek rejsowy",
+    "role": "Bogaty pasażer",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp2bw5zv2ptft9savp5wr3.png"
+  },
+  {
+    "title": "Pociąg pasażerski",
+    "location": "Pociąg pasażerski",
+    "role": "Maszynista",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp272j2vf0d5yzky5h6evr.png"
+  },
+  {
+    "title": "Statek piracki",
+    "location": "Statek piracki",
+    "role": "Kuk",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv77rf8w1gr1kw9w432nr.png"
+  },
+  {
+    "title": "Stacja polarna",
+    "location": "Stacja polarna",
+    "role": "Medyk",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp496rt5deb35bske63thv.png"
+  },
+  {
+    "title": "Posterunek policji",
+    "location": "Posterunek policji",
+    "role": "Detektyw",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv5twhrmq05z22jj1vd5c.png"
+  },
+  {
+    "title": "Tor wyścigowy",
+    "location": "Tor wyścigowy",
+    "role": "Właściciel zespołu",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp3weqwwz8wt0nett5xydv.png"
+  },
+  {
+    "title": "Restauracja",
+    "location": "Restauracja",
+    "role": "Muzyk",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp40wwkpqcv6r2tsav0q1t.png"
+  },
+  {
+    "title": "Dom spokojnej starości",
+    "location": "Dom spokojnej starości",
+    "role": "Krewny",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp40qy38akrr7vtrkzxykf.png"
+  },
+  {
+    "title": "Koncert rockowy",
+    "location": "Koncert rockowy",
+    "role": "Tancerz",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkp67w08h0dengsx4scqjbe.png"
+  },
+  {
+    "title": "Szkoła",
+    "location": "Szkoła",
+    "role": "Nauczyciel WF-u",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/lrpvxgml.png"
+  },
+  {
+    "title": "Serwis samochodowy",
+    "location": "Serwis samochodowy",
+    "role": "Menadżer",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/q3n30caf.png"
+  },
+  {
+    "title": "Autobus krajoznawczy",
+    "location": "Autobus krajoznawczy",
+    "role": "Staruszek",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/4s8puzx1.png"
+  },
+  {
+    "title": "Stacja kosmiczna",
+    "location": "Stacja kosmiczna",
+    "role": "Inżynier",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmem4d671h087rh3v01kgp.png"
+  },
+  {
+    "title": "Stadion",
+    "location": "Stadion",
+    "role": "Sanitariusz",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/4oa4kr5j.png"
+  },
+  {
+    "title": "Łódź podwodna",
+    "location": "Łódź podwodna",
+    "role": "Kuk",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/z4krh2s7.png"
+  },
+  {
+    "title": "Metro",
+    "location": "Metro",
+    "role": "Turysta",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmvm9enfxhambb1h4hepzm.png"
+  },
+  {
+    "title": "Super market",
+    "location": "Super market",
+    "role": "Klient",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/yq3w1fj0.png"
+  },
+  {
+    "title": "O.N.Z.",
+    "location": "O.N.Z.",
+    "role": "Dyplomata",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/t1hdld11.png"
+  },
+  {
+    "title": "Uniwersytet",
+    "location": "Uniwersytet",
+    "role": "Absolwent",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/ehw3ojam.png"
+  },
+  {
+    "title": "Winnica",
+    "location": "Winnica",
+    "role": "Ogrodnik",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmv6nvv6fdw1s7xqftpwzf.png"
+  },
+  {
+    "title": "Wesele",
+    "location": "Wesele",
+    "role": "Powiernik pierścienia",
+    "url": "https://cloud.inference.sh/app/files/u/3mzwdtq93c8s6gjhtt3bsq2r5m/01kmkmew50mdnjy7dxd4ar960d.png"
+  },
+  {
+    "title": "Zoo",
+    "location": "Zoo",
+    "role": "Opiekun zwierząt",
+    "url": "https://cloud.inference.sh/app/files/t/25yf2w62/y7yfxo0a.png"
+  }
+]

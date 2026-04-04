@@ -10,8 +10,8 @@ def test_art_direction_counts_match_full_deck() -> None:
     deck = art_direction["deck"]
     assert deck["location_count"] == 52
     assert deck["normal_role_cards"] == 439
-    assert deck["spy_cards"] == 52
-    assert deck["total_cards"] == 491
+    assert deck["spy_cards"] == 104
+    assert deck["total_cards"] == 543
 
 
 def test_production_brief_includes_locked_choices() -> None:

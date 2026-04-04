@@ -71,7 +71,7 @@ def build_page(
     spy_uri = _data_uri(spy_bg)
     spy_art_uri = _data_uri(spy_art)
 
-    cards = "\n".join(
+    card_html = "\n".join(
         _normal_card(
             title=item["title"],
             art_uri=item["art_uri"],
@@ -337,7 +337,7 @@ h1 {{
     nowe ilustracje dobrze współpracują z zablokowanym układem rewersu.
   </p>
   <div class="grid">
-    {cards.replace("{spy_uri}", spy_uri)}
+    {card_html.replace("{spy_uri}", spy_uri)}
     <section class="block">
       <h2>Szpieg</h2>
       <div class="card normal-card spy-card">

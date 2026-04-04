@@ -9,6 +9,7 @@ The toolkit is responsible for:
 - generating normalized location and card manifests
 - generating Nano Banana 2 prompt files for illustrations
 - generating browser-review HTML so visual choices happen with real options, not text only
+- generating A4 browser-printable HTML sheets for final export
 
 ## Runtime
 
@@ -19,14 +20,67 @@ The toolkit is responsible for:
 
 ## Current Status
 
-The repository is in bootstrap phase. The initial CLI surface is:
+The repository now includes a working asset-production pipeline:
 
 ```bash
 uv run spyfall-cards --help
 ```
 
-Implementation will add commands for locale snapshots, manifests, prompts, and browser review
-pages.
+In addition to the package CLI, the repo contains focused production scripts for:
+
+- rendering browser-review pages for card-layout decisions
+- generating square Nano Banana 2 location art in the approved spy-style direction
+- resuming partially completed image batches without regenerating finished assets
+
+The current location-art workflow writes, per location:
+
+- the exact prompt text used for generation
+- the raw `infsh` output JSON
+- the downloaded square PNG asset
+
+The Nano Banana 2 workflow requires an authenticated `infsh` session with available account
+credits.
+
+## Deck Shape
+
+The current approved print deck contains:
+
+- `439` normal role cards
+- `104` spy cards
+- `543` total cards
+
+The deck uses `2` identical spy cards per location set.
+
+## Print Export
+
+Build the final printable HTML sheets with:
+
+```bash
+uv run spyfall-cards build-print-pages --output-dir data/generated/print
+```
+
+This generates:
+
+- `data/generated/print/fronts.html`
+- `data/generated/print/backs.html`
+
+These pages are designed for `A4` printing with:
+
+- `3 x 3` cards per sheet
+- exact `63 x 89 mm` card size
+- crop marks for cutting
+- one shared front page sequence and one back page sequence
+
+Serve the repository root locally and open the pages in a browser:
+
+```bash
+python3 -m http.server 63118 --directory /home/ubuntu/spyfall
+```
+
+Then open:
+
+- `http://localhost:63118/data/generated/print/fronts.html`
+- `http://localhost:63118/data/generated/print/backs.html`
 
 ## Visual Review Requirement
 

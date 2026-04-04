@@ -95,6 +95,14 @@ def build_card_manifest(locale: dict[str, str]) -> CardManifest:
                 front_filename="front.png",
             )
         )
+        spy_cards.append(
+            SpyCardEntry(
+                location_key=location.key,
+                location_name=location.location_name,
+                spy_back_filename="spy_back.png",
+                front_filename="front.png",
+            )
+        )
 
     return CardManifest(normal_cards=normal_cards, spy_cards=spy_cards)
 

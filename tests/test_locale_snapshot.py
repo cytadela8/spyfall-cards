@@ -8,8 +8,8 @@ def test_locale_fixture_has_expected_counts() -> None:
     summary = summarize_locale(data)
     assert summary.location_count == 52
     assert summary.total_role_cards == 439
-    assert summary.spy_cards == 52
-    assert summary.total_cards == 491
+    assert summary.spy_cards == 104
+    assert summary.total_cards == 543
 
 
 def test_locale_fixture_uses_polish_spy_term() -> None:

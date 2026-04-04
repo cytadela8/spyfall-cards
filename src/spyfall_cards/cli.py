@@ -20,6 +20,7 @@ from spyfall_cards.manifest import (
     build_location_manifest,
     write_manifest_json,
 )
+from spyfall_cards.print_export import write_print_exports
 from spyfall_cards.prompts import (
     build_front_prompt,
     build_location_prompts,
@@ -85,6 +86,20 @@ def _build_prompts(args: argparse.Namespace) -> int:
         args.template_output,
         args.location_output,
         f"locations={len(location_prompts)}",
+    )
+    return 0
+
+
+def _build_print_pages(args: argparse.Namespace) -> int:
+    locale = load_locale_fixture(args.input)
+    manifest = build_card_manifest(locale)
+    fronts_path, backs_path = write_print_exports(manifest, args.output_dir, Path("."))
+    print(
+        "Print pages saved:",
+        fronts_path,
+        backs_path,
+        f"normal={len(manifest.normal_cards)}",
+        f"spies={len(manifest.spy_cards)}",
     )
     return 0
 
@@ -198,6 +213,22 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/prompts/location_prompts.json"),
     )
     prompts_parser.set_defaults(handler=_build_prompts)
+
+    print_parser = subparsers.add_parser(
+        "build-print-pages",
+        help="Build A4 browser-printable front and back sheet HTML from the approved deck.",
+    )
+    print_parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.json"),
+    )
+    print_parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("data/generated/print"),
+    )
+    print_parser.set_defaults(handler=_build_print_pages)
 
     review_parser = subparsers.add_parser(
         "build-review-pages",

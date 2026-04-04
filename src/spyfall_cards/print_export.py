@@ -1,0 +1,169 @@
+"""Build print-ready HTML sheets for the Spyfall deck."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from spyfall_cards.card_render import (
+    card_css,
+    render_front_card,
+    render_normal_card,
+    render_spy_card,
+)
+from spyfall_cards.manifest import CardManifest
+
+CARD_WIDTH_MM = 63
+CARD_HEIGHT_MM = 89
+PAGE_SIZE = 9
+DEFAULT_FRONT = Path("docs/graphics/generated/front-a-iter2/a2.png")
+DEFAULT_SPY_BG = Path("docs/graphics/generated/spy-back-layout-iter2/r1.png")
+DEFAULT_SPY_ART = Path("docs/graphics/generated/spy-square/spy-square-edge.png")
+
+
+def paginate_cards[T](cards: list[T], page_size: int = PAGE_SIZE) -> list[list[T]]:
+    """Split cards into fixed-size pages."""
+    return [cards[index : index + page_size] for index in range(0, len(cards), page_size)]
+
+
+def slugify_location(location_name: str) -> str:
+    """Convert a Polish location name into the generated PNG stem."""
+    replacements = str.maketrans(
+        {
+            "ą": "a",
+            "ć": "c",
+            "ę": "e",
+            "ł": "l",
+            "ń": "n",
+            "ó": "o",
+            "ś": "s",
+            "ź": "z",
+            "ż": "z",
+            "Ą": "a",
+            "Ć": "c",
+            "Ę": "e",
+            "Ł": "l",
+            "Ń": "n",
+            "Ó": "o",
+            "Ś": "s",
+            "Ź": "z",
+            "Ż": "z",
+        }
+    )
+    return location_name.translate(replacements).lower().replace(" ", "-")
+
+
+def resolve_location_art(repo_root: Path, location_name: str) -> Path:
+    """Find the generated illustration path for one location."""
+    slug = slugify_location(location_name)
+    matches = sorted(repo_root.glob(f"docs/graphics/generated/test-batch-*-spy-style/{slug}.png"))
+    if not matches:
+        raise FileNotFoundError(f"Missing generated art for location: {location_name}")
+    return matches[-1]
+
+
+def build_print_html(title: str, cards_html: list[str]) -> str:
+    """Render an A4 print-sheet document for a flat list of cards."""
+    sheets = []
+    for page_cards in paginate_cards(cards_html):
+        slots = page_cards + ['<div class="slot empty"></div>'] * (PAGE_SIZE - len(page_cards))
+        slot_html = "\n".join(f'<div class="slot">{card}</div>' for card in slots)
+        sheets.append(f'<section class="sheet"><div class="sheet-grid">{slot_html}</div></section>')
+    return f"""<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+:root {{ --paper:#f6efde; --ink:#2d2922; --gold:#b89647; --rust:#9c553e; }}
+* {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+@page {{ size: A4 portrait; margin: 0; }}
+body {{ margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman", serif; }}
+{card_css(rounded=False, shadow=False)}
+.sheet {{
+  width: 210mm; height: 297mm; margin: 0 auto; page-break-after: always;
+  background: white; position: relative;
+}}
+.sheet:last-child {{ page-break-after: auto; }}
+.sheet-grid {{
+  display: grid; grid-template-columns: repeat(3, {CARD_WIDTH_MM}mm);
+  grid-auto-rows: {CARD_HEIGHT_MM}mm; gap: 4mm; margin: 11mm 6.5mm;
+}}
+.slot {{ position: relative; width: {CARD_WIDTH_MM}mm; height: {CARD_HEIGHT_MM}mm; }}
+.slot.empty {{ visibility: hidden; }}
+.slot .block, .slot .block > .card, .slot .block > .mini {{ width: 100%; height: 100%; }}
+.slot h2 {{ display: none; }}
+.slot::before, .slot::after {{ content: ""; position: absolute; background: #1f1a14; }}
+.slot::before {{ width: .2mm; height: 3mm; top: -1.5mm; left: 50%; transform: translateX(-50%); }}
+.slot::after {{ width: 3mm; height: .2mm; left: -1.5mm; top: 50%; transform: translateY(-50%); }}
+.crop-r, .crop-b {{ position: absolute; background: #1f1a14; }}
+.crop-r {{ width: 3mm; height: .2mm; right: -1.5mm; top: 50%; transform: translateY(-50%); }}
+.crop-b {{ width: .2mm; height: 3mm; bottom: -1.5mm; left: 50%; transform: translateX(-50%); }}
+</style>
+</head>
+<body>
+{''.join(sheets)}
+<script>
+document.querySelectorAll('.slot:not(.empty)').forEach((slot) => {{
+  const right = document.createElement('div');
+  right.className = 'crop-r';
+  const bottom = document.createElement('div');
+  bottom.className = 'crop-b';
+  slot.append(right, bottom);
+}});
+</script>
+</body>
+</html>
+""".strip()
+
+
+def build_back_faces(manifest: CardManifest, output_dir: Path, repo_root: Path) -> list[str]:
+    """Build the ordered list of back-card HTML blocks."""
+    spy_bg = rel(DEFAULT_SPY_BG, output_dir)
+    spy_art = rel(DEFAULT_SPY_ART, output_dir)
+    faces = []
+    for card in manifest.normal_cards:
+        art_src = rel(resolve_location_art(repo_root, card.location_name), output_dir)
+        faces.append(
+            render_normal_card(
+                location=card.location_name,
+                role=card.role_name,
+                art_src=art_src,
+                bg_src=spy_bg,
+            )
+        )
+    faces.extend(render_spy_card(bg_src=spy_bg, art_src=spy_art) for _ in manifest.spy_cards)
+    return faces
+
+
+def build_front_faces(manifest: CardManifest, output_dir: Path) -> list[str]:
+    """Build the ordered list of front-card HTML blocks."""
+    front_src = rel(DEFAULT_FRONT, output_dir)
+    total = len(manifest.normal_cards) + len(manifest.spy_cards)
+    return [render_front_card(front_src=front_src) for _ in range(total)]
+
+
+def rel(path: Path, output_dir: Path) -> str:
+    """Return a browser-friendly relative asset reference."""
+    return os.path.relpath(path, output_dir).replace("\\", "/")
+
+
+def write_print_exports(
+    manifest: CardManifest,
+    output_dir: Path,
+    repo_root: Path,
+) -> tuple[Path, Path]:
+    """Write paired front and back print sheets to disk."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    backs_path = output_dir / "backs.html"
+    fronts_path = output_dir / "fronts.html"
+    backs_path.write_text(
+        build_print_html("Spyfall backs", build_back_faces(manifest, output_dir, repo_root)),
+        encoding="utf-8",
+    )
+    fronts_path.write_text(
+        build_print_html("Spyfall fronts", build_front_faces(manifest, output_dir)),
+        encoding="utf-8",
+    )
+    return fronts_path, backs_path

@@ -3521,8 +3521,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "airplane",
+      "location_name": "Samolot",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "amusement_park",
       "location_name": "Park Rozrywki",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "amusement_park",
+      "location_name": "Park Rozrywki",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "art_museum",
+      "location_name": "Muzeum sztuki",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3539,8 +3557,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "bank",
+      "location_name": "Bank",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "beach",
       "location_name": "Plaża",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "beach",
+      "location_name": "Plaża",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "broadway_theater",
+      "location_name": "Teatr na Broadway",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3557,8 +3593,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "candy_factory",
+      "location_name": "Fabryka cukierków",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "casino",
       "location_name": "Kasyno",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "casino",
+      "location_name": "Kasyno",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cat_show",
+      "location_name": "Pokaz Kotów",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3575,8 +3629,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "cathedral",
+      "location_name": "Katedra",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "cemetery",
       "location_name": "Cmentarz",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "cemetery",
+      "location_name": "Cmentarz",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "circus_tent",
+      "location_name": "Namiot cyrkowy",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3593,8 +3665,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "coal_mine",
+      "location_name": "Kopalnia Węgla",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "construction_site",
       "location_name": "Plac Budowlany",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "construction_site",
+      "location_name": "Plac Budowlany",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "corporate_party",
+      "location_name": "Impreza firmowa",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3611,8 +3701,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "crusader_army",
+      "location_name": "Armia krzyżowców",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "day_spa",
       "location_name": "Dzień w spa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "day_spa",
+      "location_name": "Dzień w spa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "embassy",
+      "location_name": "Ambasada",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3629,8 +3737,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "gaming_convention",
+      "location_name": "Konwent Gier",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "gas_station",
       "location_name": "Stacja paliw",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "gas_station",
+      "location_name": "Stacja paliw",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "harbor_docks",
+      "location_name": "Przystań",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3647,8 +3773,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "hospital",
+      "location_name": "Szpital",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "hotel",
       "location_name": "Hotel",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "hotel",
+      "location_name": "Hotel",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "ice_hockey_stadium",
+      "location_name": "Stadion hokejowy",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3665,8 +3809,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "jail",
+      "location_name": "Więzienie",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "jazz_club",
       "location_name": "Klub Jazzowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "jazz_club",
+      "location_name": "Klub Jazzowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "library",
+      "location_name": "Biblioteka",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3683,8 +3845,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "military_base",
+      "location_name": "Baza wojskowa",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "movie_studio",
       "location_name": "Studio filmowe",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "movie_studio",
+      "location_name": "Studio filmowe",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "night_club",
+      "location_name": "Klub nocny",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3701,8 +3881,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "ocean_liner",
+      "location_name": "Statek rejsowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "passenger_train",
       "location_name": "Pociąg pasażerski",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "passenger_train",
+      "location_name": "Pociąg pasażerski",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "pirate_ship",
+      "location_name": "Statek piracki",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3719,8 +3917,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "polar_station",
+      "location_name": "Stacja polarna",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "police_station",
       "location_name": "Posterunek policji",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "police_station",
+      "location_name": "Posterunek policji",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "race_track",
+      "location_name": "Tor wyścigowy",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3737,8 +3953,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "restaurant",
+      "location_name": "Restauracja",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "retirement_home",
       "location_name": "Dom spokojnej starości",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "retirement_home",
+      "location_name": "Dom spokojnej starości",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "rock_concert",
+      "location_name": "Koncert rockowy",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3755,8 +3989,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "school",
+      "location_name": "Szkoła",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "service_station",
       "location_name": "Serwis samochodowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "service_station",
+      "location_name": "Serwis samochodowy",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "sightseeing_bus",
+      "location_name": "Autobus krajoznawczy",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3773,8 +4025,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "space_station",
+      "location_name": "Stacja kosmiczna",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "stadium",
       "location_name": "Stadion",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "stadium",
+      "location_name": "Stadion",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "submarine",
+      "location_name": "Łódź podwodna",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3791,8 +4061,26 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "subway",
+      "location_name": "Metro",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "supermarket",
       "location_name": "Super market",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "supermarket",
+      "location_name": "Super market",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "the_un",
+      "location_name": "O.N.Z.",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },
@@ -3809,6 +4097,18 @@
       "front_filename": "front.png"
     },
     {
+      "location_key": "university",
+      "location_name": "Uniwersytet",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "vineyard",
+      "location_name": "Winnica",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
       "location_key": "vineyard",
       "location_name": "Winnica",
       "spy_back_filename": "spy_back.png",
@@ -3817,6 +4117,18 @@
     {
       "location_key": "wedding",
       "location_name": "Wesele",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "wedding",
+      "location_name": "Wesele",
+      "spy_back_filename": "spy_back.png",
+      "front_filename": "front.png"
+    },
+    {
+      "location_key": "zoo",
+      "location_name": "Zoo",
       "spy_back_filename": "spy_back.png",
       "front_filename": "front.png"
     },

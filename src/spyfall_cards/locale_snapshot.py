@@ -53,7 +53,7 @@ def summarize_locale(data: dict[str, str]) -> LocaleSummary:
         elif _is_role_key(key):
             total_role_cards += 1
 
-    spy_cards = location_count
+    spy_cards = location_count * 2
     return LocaleSummary(
         location_count=location_count,
         total_role_cards=total_role_cards,
@@ -68,10 +68,10 @@ def validate_expected_summary(summary: LocaleSummary) -> None:
         raise ValueError(f"Expected 52 locations, found {summary.location_count}.")
     if summary.total_role_cards != 439:
         raise ValueError(f"Expected 439 role cards, found {summary.total_role_cards}.")
-    if summary.spy_cards != 52:
-        raise ValueError(f"Expected 52 spy cards, found {summary.spy_cards}.")
-    if summary.total_cards != 491:
-        raise ValueError(f"Expected 491 total cards, found {summary.total_cards}.")
+    if summary.spy_cards != 104:
+        raise ValueError(f"Expected 104 spy cards, found {summary.spy_cards}.")
+    if summary.total_cards != 543:
+        raise ValueError(f"Expected 543 total cards, found {summary.total_cards}.")
 
 
 def _is_location_key(key: str) -> bool:

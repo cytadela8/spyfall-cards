@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from spyfall_cards.manifest import build_location_manifest
 from spyfall_cards.prompts import (
@@ -23,7 +24,7 @@ SPY_INSTRUCTION = (
 )
 
 
-def build_art_direction(locale: dict[str, str]) -> dict[str, object]:
+def build_art_direction(locale: dict[str, str]) -> dict[str, Any]:
     """Build the approved art-direction summary for production."""
     locations = build_location_manifest(locale)
     role_cards = sum(location.role_count for location in locations)
@@ -32,8 +33,8 @@ def build_art_direction(locale: dict[str, str]) -> dict[str, object]:
             "card_size_mm": {"width": 63, "height": 89},
             "location_count": len(locations),
             "normal_role_cards": role_cards,
-            "spy_cards": len(locations),
-            "total_cards": role_cards + len(locations),
+            "spy_cards": len(locations) * 2,
+            "total_cards": role_cards + (len(locations) * 2),
         },
         "approved_references": {
             "front": {
@@ -83,7 +84,7 @@ def build_art_direction(locale: dict[str, str]) -> dict[str, object]:
                 "1 shared front layout",
                 "1 normal role-card back layout",
                 "1 shared spy-back text layout",
-                "1 print export layout for 491 final cards",
+                "1 print export layout for 543 final cards",
             ],
             "text_assets": [
                 "Official Polish location names from the frozen locale snapshot",
@@ -106,7 +107,7 @@ def build_art_direction(locale: dict[str, str]) -> dict[str, object]:
     }
 
 
-def build_production_brief(art_direction: dict[str, object]) -> str:
+def build_production_brief(art_direction: dict[str, Any]) -> str:
     """Render the approved art direction as a human-readable markdown brief."""
     deck = art_direction["deck"]
     refs = art_direction["approved_references"]
@@ -126,12 +127,20 @@ def build_production_brief(art_direction: dict[str, object]) -> str:
     layout_assets = "\n".join(f"- {item}" for item in assets["layout_assets"])
     text_assets = "\n".join(f"- {item}" for item in assets["text_assets"])
     style_notes = "\n".join(f"- {item}" for item in prompts["pilot_style_notes"])
+    front_ref = (
+        f'- Front: `{refs["front"]["label"]}` at `{refs["front"]["path"]}`. '
+        f'{refs["front"]["notes"]}'
+    )
+    spy_ref = (
+        f'- Spy back: `{refs["spy_back"]["label"]}` at `{refs["spy_back"]["path"]}`. '
+        f'{refs["spy_back"]["notes"]}'
+    )
     return f"""# Spyfall Card Production Brief
 
 ## Locked References
 
-- Front: `{refs["front"]["label"]}` at `{refs["front"]["path"]}`. {refs["front"]["notes"]}
-- Spy back: `{refs["spy_back"]["label"]}` at `{refs["spy_back"]["path"]}`. {refs["spy_back"]["notes"]}
+{front_ref}
+{spy_ref}
 
 ### Pilot winners
 

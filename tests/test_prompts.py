@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import cast
 
 from spyfall_cards.locale_snapshot import load_locale_fixture
 from spyfall_cards.prompts import (
@@ -30,9 +31,8 @@ def test_location_prompts_cover_all_locations() -> None:
 
 
 def test_location_prompt_matches_square_scene_pipeline() -> None:
-    prompt = build_location_prompts(load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json")))[0][
-        "prompt"
-    ]
+    prompts = build_location_prompts(load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json")))
+    prompt = cast(str, prompts[0]["prompt"])
     lower = prompt.lower()
     assert "standalone square" in lower
     assert "1:1 square composition" in lower
