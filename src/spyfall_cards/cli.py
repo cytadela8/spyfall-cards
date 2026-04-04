@@ -93,11 +93,16 @@ def _build_prompts(args: argparse.Namespace) -> int:
 def _build_print_pages(args: argparse.Namespace) -> int:
     locale = load_locale_fixture(args.input)
     manifest = build_card_manifest(locale)
-    fronts_path, backs_path = write_print_exports(manifest, args.output_dir, Path("."))
+    fronts_path, backs_path, reference_path = write_print_exports(
+        manifest,
+        args.output_dir,
+        Path("."),
+    )
     print(
         "Print pages saved:",
         fronts_path,
         backs_path,
+        reference_path,
         f"normal={len(manifest.normal_cards)}",
         f"spies={len(manifest.spy_cards)}",
     )

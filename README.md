@@ -63,6 +63,7 @@ This generates:
 
 - `data/generated/print/fronts.html`
 - `data/generated/print/backs.html`
+- `data/generated/print/reference-a5.html`
 
 These pages are designed for `A4` printing with:
 
@@ -81,6 +82,13 @@ Then open:
 
 - `http://localhost:63118/data/generated/print/fronts.html`
 - `http://localhost:63118/data/generated/print/backs.html`
+- `http://localhost:63118/data/generated/print/reference-a5.html`
+
+The A5 reference sheet contains:
+
+- the full Polish location list on a single printable page
+- a styled placeholder `Zasady` block filled with `lorem ipsum` text for later editing
+- the same warm paper palette and ornamental visual language as the deck
 
 ## Visual Review Requirement
 

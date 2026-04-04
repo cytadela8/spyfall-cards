@@ -5,6 +5,7 @@ from spyfall_cards.manifest import build_card_manifest
 from spyfall_cards.print_export import (
     build_export_sequence,
     build_print_html,
+    build_reference_a5_html,
     paginate_cards,
     wrap_slot,
 )
@@ -47,3 +48,21 @@ def test_wrap_slot_keeps_crop_marks_for_empty_positions() -> None:
 def test_build_print_html_includes_shared_autofit_script() -> None:
     html = build_print_html("Test", ['<div class="fit-line">Dom spokojnej starości</div>'])
     assert "querySelectorAll('.fit-line')" in html
+
+
+def test_build_print_html_uses_break_after_without_fixed_sheet_height() -> None:
+    html = build_print_html("Test", ["<div>card</div>"])
+    assert "break-after: page;" in html
+    assert "height: 297mm; margin: 0 auto; page-break-after: always;" not in html
+
+
+def test_build_reference_a5_html_uses_a5_and_placeholder_rules() -> None:
+    html = build_reference_a5_html(
+        ["Dom spokojnej starości", "Autobus krajoznawczy"],
+        Path("data/generated/print"),
+    )
+    assert "@page { size: A5 portrait; margin: 0; }" in html
+    assert "<h1>Spyfall</h1>" in html
+    assert 'class="page-watermark"' in html
+    assert "Lorem ipsum dolor sit amet" in html
+    assert "<li>Autobus krajoznawczy</li>" in html

@@ -8,7 +8,24 @@
 :root { --paper:#f6efde; --ink:#2d2922; --gold:#b89647; --rust:#9c553e; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @page { size: A4 portrait; margin: 0; }
-body { margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman", serif; }
+body {
+  margin: 0;
+  background: #d8d3c9;
+  font-family: Georgia, "Times New Roman", serif;
+}
+@media screen {
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media print {
+  body {
+    display: block;
+    background: white;
+  }
+}
 .card {
   position: relative;
   aspect-ratio: 63 / 89;
@@ -105,10 +122,12 @@ body { margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman", 
   pointer-events: none;
 }
 .sheet {
-  width: 210mm; height: 297mm; margin: 0 auto; page-break-after: always;
+  width: 210mm;
+  margin: 0 auto;
+  break-after: page;
   background: white; position: relative;
 }
-.sheet:last-child { page-break-after: auto; }
+.sheet:last-child { break-after: auto; }
 .sheet-grid {
   display: grid; grid-template-columns: repeat(3, 63mm);
   grid-auto-rows: 89mm; gap: 4mm; margin: 11mm 6.5mm;
