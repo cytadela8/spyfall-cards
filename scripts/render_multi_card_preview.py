@@ -8,6 +8,7 @@ from base64 import b64encode
 from pathlib import Path
 
 from spyfall_cards.card_render import (
+    card_autofit_script,
     card_css,
     render_front_card,
     render_normal_card,
@@ -120,6 +121,7 @@ h1 {{
     {render_front_card(front_src=front_src, title="Wspólny awers")}
   </div>
 </div>
+{card_autofit_script()}
 </body>
 </html>
 """

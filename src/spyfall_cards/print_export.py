@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from spyfall_cards.card_render import (
+    card_autofit_script,
     card_css,
     render_front_card,
     render_normal_card,
@@ -89,9 +90,22 @@ body {{ margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman",
 .sheet-grid {{
   display: grid; grid-template-columns: repeat(3, {CARD_WIDTH_MM}mm);
   grid-auto-rows: {CARD_HEIGHT_MM}mm; gap: 4mm; margin: 11mm 6.5mm;
+  overflow: visible;
 }}
-.slot {{ position: relative; width: {CARD_WIDTH_MM}mm; height: {CARD_HEIGHT_MM}mm; }}
-.slot.empty {{ visibility: hidden; }}
+.slot {{
+  position: relative;
+  width: {CARD_WIDTH_MM}mm;
+  height: {CARD_HEIGHT_MM}mm;
+  overflow: visible;
+  isolation: isolate;
+}}
+.slot .content {{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}}
+.slot.empty .content {{ visibility: hidden; }}
 .slot .block, .slot .block > .card, .slot .block > .mini {{ width: 100%; height: 100%; }}
 .slot h2 {{ display: none; }}
 .sheet .overlay {{ padding: 0; }}
@@ -135,21 +149,23 @@ body {{ margin: 0; background: #d8d3c9; font-family: Georgia, "Times New Roman",
   position: absolute;
   background: #1f1a14;
   pointer-events: none;
+  z-index: 3;
 }}
-.mark.h {{ width: 1.7mm; height: .2mm; }}
-.mark.v {{ width: .2mm; height: 1.7mm; }}
-.mark.tl.h {{ left: -1.7mm; top: 0; }}
-.mark.tl.v {{ left: 0; top: -1.7mm; }}
-.mark.tr.h {{ right: -1.7mm; top: 0; }}
-.mark.tr.v {{ right: 0; top: -1.7mm; }}
-.mark.bl.h {{ left: -1.7mm; bottom: 0; }}
-.mark.bl.v {{ left: 0; bottom: -1.7mm; }}
-.mark.br.h {{ right: -1.7mm; bottom: 0; }}
-.mark.br.v {{ right: 0; bottom: -1.7mm; }}
+.mark.h {{ width: 1.7mm; height: .25mm; }}
+.mark.v {{ width: .25mm; height: 1.7mm; }}
+.mark.tl.h {{ left: -1.7mm; top: -.25mm; }}
+.mark.tl.v {{ left: -.25mm; top: -1.7mm; }}
+.mark.tr.h {{ right: -1.7mm; top: -.25mm; }}
+.mark.tr.v {{ right: -.25mm; top: -1.7mm; }}
+.mark.bl.h {{ left: -1.7mm; bottom: -.25mm; }}
+.mark.bl.v {{ left: -.25mm; bottom: -1.7mm; }}
+.mark.br.h {{ right: -1.7mm; bottom: -.25mm; }}
+.mark.br.v {{ right: -.25mm; bottom: -1.7mm; }}
 </style>
 </head>
 <body>
 {''.join(sheets)}
+{card_autofit_script()}
 </body>
 </html>
 """.strip()
@@ -194,9 +210,8 @@ def wrap_slot(card_html: str) -> str:
         for corner in ("tl", "tr", "bl", "br")
         for axis in ("h", "v")
     )
-    if not card_html:
-        return f'<div class="slot empty">{marks}</div>'
-    return f'<div class="slot">{card_html}{marks}</div>'
+    empty_class = " empty" if not card_html else ""
+    return f'<div class="slot{empty_class}"><div class="content">{card_html}</div>{marks}</div>'
 
 
 def build_export_sequence(manifest: CardManifest) -> list[dict[str, str]]:

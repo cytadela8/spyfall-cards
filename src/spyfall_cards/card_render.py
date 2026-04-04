@@ -13,6 +13,79 @@ SPY_TEXT = (
 )
 
 
+def card_autofit_script() -> str:
+    """Return the shared label auto-fit script for one-line card headings."""
+    return """
+<script>
+(() => {
+  const EPSILON_PX = 0.5;
+  const SAFETY_RATIO = 0.985;
+
+  function fitLine(element) {
+    const computed = window.getComputedStyle(element);
+    const baseSize = Number.parseFloat(element.dataset.baseSize || computed.fontSize);
+    const minScale = Number.parseFloat(element.dataset.minScale || '0.78');
+    const minSize = baseSize * minScale;
+    element.style.fontSize = `${baseSize}px`;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const availableWidth = element.clientWidth;
+      const contentWidth = element.scrollWidth;
+      if (contentWidth <= availableWidth + EPSILON_PX) {
+        break;
+      }
+      const currentSize = Number.parseFloat(element.style.fontSize);
+      const fittedSize = currentSize * (availableWidth / contentWidth) * SAFETY_RATIO;
+      const nextSize = Math.max(minSize, fittedSize);
+      if (Math.abs(nextSize - currentSize) < 0.1) {
+        element.style.fontSize = `${nextSize}px`;
+        break;
+      }
+      element.style.fontSize = `${nextSize}px`;
+      if (nextSize <= minSize + 0.1) {
+        break;
+      }
+    }
+    element.dataset.overflow = String(
+      element.scrollWidth > element.clientWidth + EPSILON_PX
+    );
+  }
+
+  function fitAll() {
+    document.querySelectorAll('.fit-line').forEach((element) => {
+      if (!element.dataset.baseSize) {
+        element.dataset.baseSize = window.getComputedStyle(element).fontSize;
+      }
+      fitLine(element);
+    });
+  }
+
+  let pending = false;
+  function scheduleFit() {
+    if (pending) {
+      return;
+    }
+    pending = true;
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        pending = false;
+        fitAll();
+      }, 0);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleFit, { once: true });
+  } else {
+    scheduleFit();
+  }
+  window.addEventListener('load', scheduleFit, { once: true });
+  window.addEventListener('resize', scheduleFit);
+})();
+</script>
+""".strip()
+
+
 def card_css(*, rounded: bool, shadow: bool) -> str:
     """Return the shared CSS used by browser review and print layouts."""
     radius = "18px" if rounded else "0"
@@ -78,6 +151,13 @@ def card_css(*, rounded: bool, shadow: bool) -> str:
 .row {{ display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; }}
 .row + .row {{ margin-top: 5px; }}
 .k {{ color: var(--gold); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }}
+.fit-wrap {{ min-width: 0; }}
+.fit-line {{
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}}
 .vloc {{ font-size: 21px; line-height: 1.03; }}
 .vrole {{ color: var(--rust); font-size: 17px; }}
 .subrule, .lower .rule {{
@@ -129,9 +209,19 @@ def render_normal_card(
     <div class="overlay">
       <div class="stack">
         <div class="header">
-          <div class="row"><div class="k">Lokalizacja</div><div class="vloc">{location}</div></div>
+          <div class="row">
+            <div class="k">Lokalizacja</div>
+            <div class="fit-wrap">
+              <div class="vloc fit-line" data-min-scale="0.58">{location}</div>
+            </div>
+          </div>
           <div class="subrule"></div>
-          <div class="row"><div class="k">Rola</div><div class="vrole">{role}</div></div>
+          <div class="row">
+            <div class="k">Rola</div>
+            <div class="fit-wrap">
+              <div class="vrole fit-line" data-min-scale="0.5">{role}</div>
+            </div>
+          </div>
         </div>
         <div class="lower"><div class="rule"></div>{NORMAL_TEXT}</div>
       </div>
@@ -153,9 +243,19 @@ def render_spy_card(*, bg_src: str, art_src: str, title: str | None = None) -> s
     <div class="overlay">
       <div class="stack">
         <div class="header">
-          <div class="row"><div class="k">Lokalizacja</div><div class="vloc">???</div></div>
+          <div class="row">
+            <div class="k">Lokalizacja</div>
+            <div class="fit-wrap">
+              <div class="vloc fit-line" data-min-scale="0.58">???</div>
+            </div>
+          </div>
           <div class="subrule"></div>
-          <div class="row"><div class="k">Rola</div><div class="vrole">Szpieg</div></div>
+          <div class="row">
+            <div class="k">Rola</div>
+            <div class="fit-wrap">
+              <div class="vrole fit-line" data-min-scale="0.5">Szpieg</div>
+            </div>
+          </div>
         </div>
         <div class="lower"><div class="rule"></div>{SPY_TEXT}</div>
       </div>

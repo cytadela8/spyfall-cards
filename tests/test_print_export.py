@@ -2,7 +2,12 @@ from pathlib import Path
 
 from spyfall_cards.locale_snapshot import load_locale_fixture
 from spyfall_cards.manifest import build_card_manifest
-from spyfall_cards.print_export import build_export_sequence, paginate_cards, wrap_slot
+from spyfall_cards.print_export import (
+    build_export_sequence,
+    build_print_html,
+    paginate_cards,
+    wrap_slot,
+)
 
 
 def test_paginate_cards_uses_nine_cards_per_page() -> None:
@@ -37,3 +42,8 @@ def test_wrap_slot_keeps_crop_marks_for_empty_positions() -> None:
     slot_html = wrap_slot("")
     assert 'class="slot empty"' in slot_html
     assert slot_html.count('class="mark') == 8
+
+
+def test_build_print_html_includes_shared_autofit_script() -> None:
+    html = build_print_html("Test", ['<div class="fit-line">Dom spokojnej starości</div>'])
+    assert "querySelectorAll('.fit-line')" in html
