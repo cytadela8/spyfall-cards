@@ -15,6 +15,7 @@ The toolkit is responsible for:
 ## Runtime
 
 - Python `3.13` managed with `uv`
+- image preparation with `Pillow`
 - linting with `ruff`
 - type checking with `ty`
 - tests with `pytest`
@@ -98,6 +99,23 @@ Page characteristics:
 - crop marks for cutting
 - `Referencja A5` is a single-page `A5` insert with the full location list and a placeholder
   `Zasady` block
+
+## Disk Print Exports
+
+Write disk-backed print artifacts with:
+
+```bash
+uv run spyfall-cards build-print-pages --output-dir data/generated/print
+```
+
+This command now writes:
+
+- `fronts.html`
+- `backs.html`
+- `reference-a5.html`
+- `assets/*.jpg` print-ready raster variants used by those HTML files
+
+The original source PNG artwork under `docs/graphics/generated/` is not modified.
 
 ## Visual Review Requirement
 

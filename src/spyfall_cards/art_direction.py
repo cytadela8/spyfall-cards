@@ -128,12 +128,12 @@ def build_production_brief(art_direction: dict[str, Any]) -> str:
     text_assets = "\n".join(f"- {item}" for item in assets["text_assets"])
     style_notes = "\n".join(f"- {item}" for item in prompts["pilot_style_notes"])
     front_ref = (
-        f'- Front: `{refs["front"]["label"]}` at `{refs["front"]["path"]}`. '
-        f'{refs["front"]["notes"]}'
+        f"- Front: `{refs['front']['label']}` at `{refs['front']['path']}`. "
+        f"{refs['front']['notes']}"
     )
     spy_ref = (
-        f'- Spy back: `{refs["spy_back"]["label"]}` at `{refs["spy_back"]["path"]}`. '
-        f'{refs["spy_back"]["notes"]}'
+        f"- Spy back: `{refs['spy_back']['label']}` at `{refs['spy_back']['path']}`. "
+        f"{refs['spy_back']['notes']}"
     )
     return f"""# Spyfall Card Production Brief
 

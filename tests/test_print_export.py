@@ -8,6 +8,7 @@ from spyfall_cards.print_export import (
     build_reference_a5_html,
     paginate_cards,
     wrap_slot,
+    write_print_exports,
 )
 
 
@@ -66,3 +67,23 @@ def test_build_reference_a5_html_uses_a5_and_placeholder_rules() -> None:
     assert 'class="page-watermark"' in html
     assert "Lorem ipsum dolor sit amet" in html
     assert "<li>Autobus krajoznawczy</li>" in html
+
+
+def test_write_print_exports_uses_generated_print_assets(tmp_path: Path) -> None:
+    locale = load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json"))
+    manifest = build_card_manifest(locale)
+
+    fronts_path, backs_path, _ = write_print_exports(manifest, tmp_path, Path("."))
+
+    fronts_html = fronts_path.read_text(encoding="utf-8")
+    backs_html = backs_path.read_text(encoding="utf-8")
+
+    assert 'src="assets/front.jpg"' in fronts_html
+    assert 'src="assets/shared-back.jpg"' in backs_html
+    assert 'src="assets/locations/samolot.jpg"' in backs_html
+    assert ".png" not in fronts_html
+    assert ".png" not in backs_html
+    assert (tmp_path / "assets" / "front.jpg").is_file()
+    assert (tmp_path / "assets" / "shared-back.jpg").is_file()
+    assert (tmp_path / "assets" / "spy-art.jpg").is_file()
+    assert (tmp_path / "assets" / "locations" / "samolot.jpg").is_file()

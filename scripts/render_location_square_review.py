@@ -161,10 +161,10 @@ def main() -> int:
     """Write the review page to disk."""
     args = parse_args()
     items = [
-      ("Samolot", args.airplane_before, args.airplane_after),
-      ("Kasyno", args.casino_before, args.casino_after),
-      ("Szpital", args.hospital_before, args.hospital_after),
-      ("Zoo", args.zoo_before, args.zoo_after),
+        ("Samolot", args.airplane_before, args.airplane_after),
+        ("Kasyno", args.casino_before, args.casino_after),
+        ("Szpital", args.hospital_before, args.hospital_after),
+        ("Zoo", args.zoo_before, args.zoo_after),
     ]
     args.output.write_text(build_page(items), encoding="utf-8")
     return 0

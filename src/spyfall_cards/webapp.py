@@ -218,7 +218,7 @@ def _build_form(route: str, title: str, available_sets: list[str]) -> str:
     options = "\n".join(
         (
             f'<label class="check"><input type="checkbox" name="set" value="{escape(item)}" '
-            f'checked> {escape(SET_LABELS[item])}</label>'
+            f"checked> {escape(SET_LABELS[item])}</label>"
         )
         for item in available_sets
     )

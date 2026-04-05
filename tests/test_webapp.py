@@ -13,9 +13,9 @@ def test_index_page_exposes_set_checkboxes_and_links() -> None:
     html = response.get_data(as_text=True)
     assert 'value="spyfall1"' in html
     assert 'value="spyfall2"' in html
-    assert '/print/fronts' in html
-    assert '/print/backs' in html
-    assert '/print/reference-a5' in html
+    assert "/print/fronts" in html
+    assert "/print/backs" in html
+    assert "/print/reference-a5" in html
 
 
 def test_print_route_filters_to_requested_set() -> None:

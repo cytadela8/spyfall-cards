@@ -11,6 +11,8 @@ illustration generation separate from typography and print layout.
 - `src/spyfall_cards/locale_snapshot.py`: fetch, validate, and filter the structured locale source
 - `src/spyfall_cards/manifest.py`: derive location and card manifests
 - `src/spyfall_cards/card_render.py`: shared HTML/CSS fragments for card faces
+- `src/spyfall_cards/print_assets.py`: prepare print-sized JPEG variants from the approved source
+  PNG artwork
 - `src/spyfall_cards/print_export.py`: build in-memory print HTML for A4 sheets and the A5
   reference sheet
 - `src/spyfall_cards/webapp.py`: Flask routes, index page, set filtering, and asset serving
@@ -47,8 +49,10 @@ illustration generation separate from typography and print layout.
 3. Filter the locale map in memory while leaving card builders unchanged.
 4. Build the card manifest from the filtered locale.
 5. Resolve each location card to the approved generated square illustration on disk.
-6. Render card faces through the shared `card_render.py` helpers.
-7. Return HTML directly from Flask routes for:
+6. Derive print-sized JPEG variants under the requested export directory while leaving the
+   original PNG files untouched.
+7. Render card faces through the shared `card_render.py` helpers.
+8. Return HTML directly from Flask routes for:
    - A4 fronts
    - A4 backs
    - A5 reference insert
@@ -66,8 +70,10 @@ illustration generation separate from typography and print layout.
 - The shared normal-card frame and spy-card frame are composed separately from the raw scene art.
 - The deck uses `2` identical spy cards per location, for `104` spy cards total.
 - Print export reuses the same card-face renderer as browser review to avoid diverging layouts.
-- The Flask server is the primary navigation and print surface; generated HTML artifacts are no
-  longer kept on disk.
+- Disk-backed print exports now prepare smaller JPEG variants inside the export directory and keep
+  the original PNG sources unchanged.
+- The Flask server is the primary preview surface, while `build-print-pages` writes disk-backed
+  HTML and prepared print assets for export workflows.
 - The `serve` CLI command runs the app through `waitress` and binds to `0.0.0.0` by default.
 - The A5 reference page is a sibling print artifact with matching palette and ornament, but it
   does not reuse the card-face renderer because it is not a card layout.

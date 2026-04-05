@@ -14,13 +14,18 @@ from spyfall_cards.card_render import (
     render_spy_card,
 )
 from spyfall_cards.manifest import CardManifest
+from spyfall_cards.print_assets import (
+    DEFAULT_FRONT,
+    DEFAULT_SPY_ART,
+    DEFAULT_SPY_BG,
+    PrintAssetBundle,
+    prepare_print_assets,
+    resolve_location_art,
+)
 
 CARD_WIDTH_MM = 63
 CARD_HEIGHT_MM = 89
 PAGE_SIZE = 9
-DEFAULT_FRONT = Path("docs/graphics/generated/front-a-iter2/a2.png")
-DEFAULT_SPY_BG = Path("docs/graphics/generated/spy-back-layout-iter2/r1.png")
-DEFAULT_SPY_ART = Path("docs/graphics/generated/spy-square/spy-square-edge.png")
 RULES_PLACEHOLDER = (
     (
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse "
@@ -37,42 +42,6 @@ RULES_PLACEHOLDER = (
 def paginate_cards[T](cards: list[T], page_size: int = PAGE_SIZE) -> list[list[T]]:
     """Split cards into fixed-size pages."""
     return [cards[index : index + page_size] for index in range(0, len(cards), page_size)]
-
-
-def slugify_location(location_name: str) -> str:
-    """Convert a Polish location name into the generated PNG stem."""
-    replacements = str.maketrans(
-        {
-            "ą": "a",
-            "ć": "c",
-            "ę": "e",
-            "ł": "l",
-            "ń": "n",
-            "ó": "o",
-            "ś": "s",
-            "ź": "z",
-            "ż": "z",
-            "Ą": "a",
-            "Ć": "c",
-            "Ę": "e",
-            "Ł": "l",
-            "Ń": "n",
-            "Ó": "o",
-            "Ś": "s",
-            "Ź": "z",
-            "Ż": "z",
-        }
-    )
-    return location_name.translate(replacements).lower().replace(" ", "-")
-
-
-def resolve_location_art(repo_root: Path, location_name: str) -> Path:
-    """Find the generated illustration path for one location."""
-    slug = slugify_location(location_name)
-    matches = sorted(repo_root.glob(f"docs/graphics/generated/test-batch-*-spy-style/{slug}.png"))
-    if not matches:
-        raise FileNotFoundError(f"Missing generated art for location: {location_name}")
-    return matches[-1]
 
 
 def build_print_html(title: str, cards_html: list[str]) -> str:
@@ -195,7 +164,7 @@ body {{
 </style>
 </head>
 <body>
-{''.join(sheets)}
+{"".join(sheets)}
 {card_autofit_script()}
 </body>
 </html>
@@ -402,14 +371,21 @@ def build_back_faces(
     manifest: CardManifest,
     repo_root: Path,
     asset_ref: Callable[[Path], str],
+    assets: PrintAssetBundle | None = None,
 ) -> list[str]:
     """Build the ordered list of back-card HTML blocks."""
-    spy_bg = asset_ref(DEFAULT_SPY_BG)
-    spy_art = asset_ref(DEFAULT_SPY_ART)
+    spy_bg_path = assets.shared_back_path if assets else DEFAULT_SPY_BG
+    spy_art_path = assets.spy_art_path if assets else DEFAULT_SPY_ART
+    spy_bg = asset_ref(spy_bg_path)
+    spy_art = asset_ref(spy_art_path)
     faces = []
     for item in build_export_sequence(manifest):
         if item["kind"] == "normal":
-            art_src = asset_ref(resolve_location_art(repo_root, item["location_name"]))
+            if assets:
+                art_path = assets.location_paths[item["location_name"]]
+            else:
+                art_path = resolve_location_art(repo_root, item["location_name"])
+            art_src = asset_ref(art_path)
             faces.append(
                 render_normal_card(
                     location=item["location_name"],
@@ -423,9 +399,14 @@ def build_back_faces(
     return faces
 
 
-def build_front_faces(manifest: CardManifest, asset_ref: Callable[[Path], str]) -> list[str]:
+def build_front_faces(
+    manifest: CardManifest,
+    asset_ref: Callable[[Path], str],
+    assets: PrintAssetBundle | None = None,
+) -> list[str]:
     """Build the ordered list of front-card HTML blocks."""
-    front_src = asset_ref(DEFAULT_FRONT)
+    front_path = assets.front_path if assets else DEFAULT_FRONT
+    front_src = asset_ref(front_path)
     return [render_front_card(front_src=front_src) for _ in build_export_sequence(manifest)]
 
 
@@ -483,23 +464,25 @@ def write_print_exports(
 ) -> tuple[Path, Path, Path]:
     """Write paired front and back print sheets to disk."""
     output_dir.mkdir(parents=True, exist_ok=True)
+    assets = prepare_print_assets(manifest, repo_root=repo_root, output_dir=output_dir)
     backs_path = output_dir / "backs.html"
     fronts_path = output_dir / "fronts.html"
     reference_path = output_dir / "reference-a5.html"
+
     def asset_ref(path: Path) -> str:
         return rel(path, output_dir)
 
     backs_path.write_text(
-        build_print_html("Spyfall backs", build_back_faces(manifest, repo_root, asset_ref)),
+        build_print_html("Spyfall backs", build_back_faces(manifest, repo_root, asset_ref, assets)),
         encoding="utf-8",
     )
     fronts_path.write_text(
-        build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref)),
+        build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref, assets)),
         encoding="utf-8",
     )
     location_names = sorted({card.location_name for card in manifest.normal_cards})
     reference_path.write_text(
-        build_reference_a5_html(location_names, asset_ref(DEFAULT_FRONT)),
+        build_reference_a5_html(location_names, asset_ref(assets.front_path)),
         encoding="utf-8",
     )
     return fronts_path, backs_path, reference_path

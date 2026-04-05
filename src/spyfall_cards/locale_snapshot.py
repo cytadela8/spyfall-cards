@@ -185,8 +185,10 @@ def _validate_location_sets(
     location_sets: dict[str, list[str]] = {}
     for key in location_keys:
         raw_sets = raw_sets_map.get(key)
-        if not isinstance(raw_sets, list) or not raw_sets or not all(
-            isinstance(item, str) for item in raw_sets
+        if (
+            not isinstance(raw_sets, list)
+            or not raw_sets
+            or not all(isinstance(item, str) for item in raw_sets)
         ):
             raise TypeError(f"Expected non-empty string list for location set {key!r} in {source}.")
         location_sets[key] = sorted(set(cast(list[str], raw_sets)))
