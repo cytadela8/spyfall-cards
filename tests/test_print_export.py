@@ -59,7 +59,7 @@ def test_build_print_html_uses_break_after_without_fixed_sheet_height() -> None:
 def test_build_reference_a5_html_uses_a5_and_placeholder_rules() -> None:
     html = build_reference_a5_html(
         ["Dom spokojnej starości", "Autobus krajoznawczy"],
-        Path("data/generated/print"),
+        "/assets/docs/graphics/generated/front-a-iter2/a2.png",
     )
     assert "@page { size: A5 portrait; margin: 0; }" in html
     assert "<h1>Spyfall</h1>" in html

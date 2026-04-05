@@ -6,10 +6,11 @@ from `https://spyfall.adrianocola.com/`.
 The toolkit is responsible for:
 
 - freezing the official Polish locale used by the live app
+- storing explicit location-set membership such as `Spyfall 1` and `Spyfall 2`
 - generating normalized location and card manifests
 - generating Nano Banana 2 prompt files for illustrations
 - generating browser-review HTML so visual choices happen with real options, not text only
-- generating A4 browser-printable HTML sheets for final export
+- serving print pages directly from an in-memory Flask app
 
 ## Runtime
 
@@ -51,44 +52,52 @@ The current approved print deck contains:
 
 The deck uses `2` identical spy cards per location set.
 
-## Print Export
+The source locale file also tags every location with its set membership:
 
-Build the final printable HTML sheets with:
+- `Spyfall 1`: locations with `7` roles
+- `Spyfall 2`: locations with `10` roles
+
+## Web Server
+
+Run the in-memory generator server with:
 
 ```bash
-uv run spyfall-cards build-print-pages --output-dir data/generated/print
+uv run spyfall-cards serve --port 63118
 ```
 
-This generates:
+Open:
 
-- `data/generated/print/fronts.html`
-- `data/generated/print/backs.html`
-- `data/generated/print/reference-a5.html`
+- `http://localhost:63118/`
 
-These pages are designed for `A4` printing with:
+By default the server binds to `0.0.0.0` and runs through `waitress`, not Flask's development
+server.
 
-- `3 x 3` cards per sheet
+The index page links to:
+
+- `Awersy`
+- `Rewersy`
+- `Referencja A5`
+
+Each page accepts set filters through `set` query parameters. The index exposes these as
+checkboxes:
+
+- `Spyfall 1`
+- `Spyfall 2`
+
+Examples:
+
+- `http://localhost:63118/print/fronts?set=spyfall1&set=spyfall2`
+- `http://localhost:63118/print/backs?set=spyfall1`
+- `http://localhost:63118/print/reference-a5?set=spyfall2`
+
+Page characteristics:
+
+- `Awersy` and `Rewersy` are designed for `A4` printing
 - exact `63 x 89 mm` card size
+- `3 x 3` cards per sheet
 - crop marks for cutting
-- one shared front page sequence and one back page sequence
-
-Serve the repository root locally and open the pages in a browser:
-
-```bash
-python3 -m http.server 63118 --directory /home/ubuntu/spyfall
-```
-
-Then open:
-
-- `http://localhost:63118/data/generated/print/fronts.html`
-- `http://localhost:63118/data/generated/print/backs.html`
-- `http://localhost:63118/data/generated/print/reference-a5.html`
-
-The A5 reference sheet contains:
-
-- the full Polish location list on a single printable page
-- a styled placeholder `Zasady` block filled with `lorem ipsum` text for later editing
-- the same warm paper palette and ornamental visual language as the deck
+- `Referencja A5` is a single-page `A5` insert with the full location list and a placeholder
+  `Zasady` block
 
 ## Visual Review Requirement
 

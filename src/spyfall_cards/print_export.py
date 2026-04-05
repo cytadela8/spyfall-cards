@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from pathlib import Path
 
 from spyfall_cards.card_render import (
@@ -201,10 +202,9 @@ body {{
 """.strip()
 
 
-def build_reference_a5_html(location_names: list[str], output_dir: Path) -> str:
+def build_reference_a5_html(location_names: list[str], crest_src: str) -> str:
     """Render a single A5 reference sheet with locations and rule notes."""
     locations = "\n".join(f"<li>{name}</li>" for name in sorted(location_names))
-    crest_src = rel(DEFAULT_FRONT, output_dir)
     return f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -398,14 +398,18 @@ h1 {{
 """.strip()
 
 
-def build_back_faces(manifest: CardManifest, output_dir: Path, repo_root: Path) -> list[str]:
+def build_back_faces(
+    manifest: CardManifest,
+    repo_root: Path,
+    asset_ref: Callable[[Path], str],
+) -> list[str]:
     """Build the ordered list of back-card HTML blocks."""
-    spy_bg = rel(DEFAULT_SPY_BG, output_dir)
-    spy_art = rel(DEFAULT_SPY_ART, output_dir)
+    spy_bg = asset_ref(DEFAULT_SPY_BG)
+    spy_art = asset_ref(DEFAULT_SPY_ART)
     faces = []
     for item in build_export_sequence(manifest):
         if item["kind"] == "normal":
-            art_src = rel(resolve_location_art(repo_root, item["location_name"]), output_dir)
+            art_src = asset_ref(resolve_location_art(repo_root, item["location_name"]))
             faces.append(
                 render_normal_card(
                     location=item["location_name"],
@@ -419,9 +423,9 @@ def build_back_faces(manifest: CardManifest, output_dir: Path, repo_root: Path) 
     return faces
 
 
-def build_front_faces(manifest: CardManifest, output_dir: Path) -> list[str]:
+def build_front_faces(manifest: CardManifest, asset_ref: Callable[[Path], str]) -> list[str]:
     """Build the ordered list of front-card HTML blocks."""
-    front_src = rel(DEFAULT_FRONT, output_dir)
+    front_src = asset_ref(DEFAULT_FRONT)
     return [render_front_card(front_src=front_src) for _ in build_export_sequence(manifest)]
 
 
@@ -482,17 +486,20 @@ def write_print_exports(
     backs_path = output_dir / "backs.html"
     fronts_path = output_dir / "fronts.html"
     reference_path = output_dir / "reference-a5.html"
+    def asset_ref(path: Path) -> str:
+        return rel(path, output_dir)
+
     backs_path.write_text(
-        build_print_html("Spyfall backs", build_back_faces(manifest, output_dir, repo_root)),
+        build_print_html("Spyfall backs", build_back_faces(manifest, repo_root, asset_ref)),
         encoding="utf-8",
     )
     fronts_path.write_text(
-        build_print_html("Spyfall fronts", build_front_faces(manifest, output_dir)),
+        build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref)),
         encoding="utf-8",
     )
     location_names = sorted({card.location_name for card in manifest.normal_cards})
     reference_path.write_text(
-        build_reference_a5_html(location_names, output_dir),
+        build_reference_a5_html(location_names, asset_ref(DEFAULT_FRONT)),
         encoding="utf-8",
     )
     return fronts_path, backs_path, reference_path

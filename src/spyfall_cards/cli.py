@@ -7,6 +7,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from waitress import serve
+
 from spyfall_cards.locale_snapshot import (
     LOCALE_URL,
     fetch_live_locale,
@@ -35,6 +37,7 @@ from spyfall_cards.review_pages import (
     build_spy_back_review_html,
     write_review_page,
 )
+from spyfall_cards.webapp import create_app
 
 
 def _snapshot_locale(args: argparse.Namespace) -> int:
@@ -133,6 +136,12 @@ def _build_review_pages(args: argparse.Namespace) -> int:
         args.spy_output,
         args.pilot_output,
     )
+    return 0
+
+
+def _serve(args: argparse.Namespace) -> int:
+    app = create_app(args.input, Path("."))
+    serve(app, host=args.host, port=args.port)
     return 0
 
 
@@ -255,6 +264,19 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/generated/review/pilot_locations.html"),
     )
     review_parser.set_defaults(handler=_build_review_pages)
+
+    serve_parser = subparsers.add_parser(
+        "serve",
+        help="Run the in-memory Flask server for print pages and navigation.",
+    )
+    serve_parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.json"),
+    )
+    serve_parser.add_argument("--host", default="0.0.0.0")
+    serve_parser.add_argument("--port", type=int, default=63118)
+    serve_parser.set_defaults(handler=_serve)
 
     return parser
 

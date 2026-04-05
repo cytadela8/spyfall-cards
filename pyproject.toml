@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "Asset preparation toolkit for a Polish Spyfall print deck."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "flask==3.1.3",
+    "waitress==3.0.2",
+]
 
 [project.scripts]
 spyfall-cards = "spyfall_cards.cli:run"
