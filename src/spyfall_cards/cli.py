@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -13,6 +14,7 @@ from spyfall_cards.locale_snapshot import (
     LOCALE_URL,
     export_editable_set,
     fetch_live_locale,
+    group_location_names_by_set,
     load_locale_fixture,
     load_locale_source,
     merge_editable_set,
@@ -100,12 +102,24 @@ def _build_prompts(args: argparse.Namespace) -> int:
 
 
 def _build_print_pages(args: argparse.Namespace) -> int:
-    locale = load_locale_fixture(args.input)
-    manifest = build_card_manifest(locale)
+    locale_source = load_locale_source(args.input)
+    manifest = build_card_manifest(locale_source.locale)
+    selected_sets = {
+        set_name
+        for location_sets in locale_source.location_sets.values()
+        for set_name in location_sets
+    }
     fronts_path, backs_path, reference_path = write_print_exports(
         manifest,
         args.output_dir,
         Path("."),
+        [
+            (_set_label(set_name), location_names)
+            for set_name, location_names in group_location_names_by_set(
+                locale_source,
+                selected_sets,
+            )
+        ],
     )
     print(
         "Print pages saved:",
@@ -116,6 +130,17 @@ def _build_print_pages(args: argparse.Namespace) -> int:
         f"spies={len(manifest.spy_cards)}",
     )
     return 0
+
+
+def _set_label(set_name: str) -> str:
+    labels = {
+        "spyfall1": "Spyfall 1",
+        "spyfall2": "Spyfall 2",
+    }
+    if set_name in labels:
+        return labels[set_name]
+    spaced_name = re.sub(r"([A-Za-z])([0-9])", r"\1 \2", set_name)
+    return spaced_name.replace("_", " ").replace("-", " ").title()
 
 
 def _build_review_pages(args: argparse.Namespace) -> int:

@@ -134,6 +134,28 @@ def filter_locale_by_sets(source: LocaleSource, selected_sets: set[str]) -> dict
     return filtered
 
 
+def group_location_names_by_set(
+    source: LocaleSource,
+    selected_sets: set[str],
+) -> list[tuple[str, list[str]]]:
+    """Return translated location names grouped by set for the selected filter."""
+    set_order = (
+        sorted(selected_sets) if selected_sets else _available_set_names(source.location_sets)
+    )
+    grouped_names = {set_name: [] for set_name in set_order}
+
+    for location_key, set_names in source.location_sets.items():
+        location_name = source.locale[f"location.{location_key}"]
+        for set_name in set_names:
+            if set_name in grouped_names:
+                grouped_names[set_name].append(location_name)
+
+    return [
+        (set_name, sorted(location_names))
+        for set_name, location_names in grouped_names.items()
+        if location_names
+    ]
+
 
 def export_editable_set(source: LocaleSource, set_name: str) -> str:
     """Export one location set to a deterministic plain-text editing format."""
@@ -279,6 +301,9 @@ def _location_keys(locale: dict[str, str]) -> list[str]:
             keys.append(key.removeprefix("location."))
     return sorted(keys)
 
+
+def _available_set_names(location_sets: dict[str, list[str]]) -> list[str]:
+    return sorted({set_name for values in location_sets.values() for set_name in values})
 
 
 def _location_keys_for_set(source: LocaleSource, set_name: str) -> list[str]:
