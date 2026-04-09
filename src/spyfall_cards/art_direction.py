@@ -13,10 +13,7 @@ from spyfall_cards.prompts import (
     build_spy_back_prompt,
 )
 
-NORMAL_INSTRUCTION = (
-    "Przekonaj innych, że nie jesteś szpiegiem i że wiesz, gdzie jesteście, ale "
-    "uważaj, by nie zdradzić zbyt wiele. Szpieg próbuje odkryć lokalizację!"
-)
+NORMAL_INSTRUCTION = "Pokaż, że znasz lokalizację, ale nie zdradź jej szpiegowi."
 
 SPY_INSTRUCTION = (
     "Musisz odkryć, jaka to lokalizacja, nie zdradzając, że jej nie znasz. "

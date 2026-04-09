@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-NORMAL_TEXT = (
-    "Przekonaj innych, że nie jesteś szpiegiem i że wiesz, gdzie jesteście, ale "
-    "uważaj, by nie zdradzić zbyt wiele. Szpieg próbuje odkryć lokalizację!"
-)
+NORMAL_TEXT = "Pokaż, że znasz lokalizację, ale nie zdradź jej szpiegowi."
 
 SPY_TEXT = (
     "Musisz odkryć, jaka to lokalizacja, nie zdradzając, że jej nie znasz. "
@@ -144,7 +141,7 @@ def card_css(*, rounded: bool, shadow: bool) -> str:
   flex-direction: column; filter: {stack_shadow};
 }}
 .header {{
-  padding: 14px 14px 7px; border: 1px solid rgba(73,56,30,.18); border-bottom: none;
+  padding: 14px 14px 4px; border: 1px solid rgba(73,56,30,.18); border-bottom: none;
   border-radius: 22px 22px 0 0;
   background: linear-gradient(180deg, rgba(244,234,210,.94), rgba(246,239,222,.985));
 }}
@@ -165,12 +162,12 @@ def card_css(*, rounded: bool, shadow: bool) -> str:
 }}
 .subrule {{ margin: 5px 0; }}
 .lower {{
-  flex: 1; padding: 10px 16px 14px; transform: translateY(-1px);
+  flex: 1; padding: 1px 16px 14px; transform: translateY(-1px);
   border: 1px solid rgba(73,56,30,.18); border-top: none; border-radius: 0 0 18px 18px;
   background: linear-gradient(180deg, rgba(246,239,222,.92), rgba(246,239,222,.99));
   color: #342d23; font-size: 14px; line-height: 1.34;
 }}
-.lower .rule {{ margin-bottom: 8px; }}
+.lower .rule {{ margin-bottom: 12px; }}
 .spy-card > img.bg {{ opacity: .44; }}
 .spy-card .header {{
   background:
