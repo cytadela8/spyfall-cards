@@ -16,6 +16,7 @@ def test_index_page_exposes_set_checkboxes_and_links() -> None:
     assert 'value="spyfall2"' in html
     assert "/print/fronts" in html
     assert "/print/backs" in html
+    assert "/print/fronts-and-backs-interleaved" in html
     assert "/print/reference-a4" in html
 
 
@@ -65,6 +66,21 @@ def test_print_routes_use_prepared_jpeg_assets() -> None:
 
     assert asset_response.status_code == 200
     assert asset_response.mimetype == "image/jpeg"
+
+
+def test_interleaved_print_route_alternates_front_and_back_pages() -> None:
+    app = create_app(Path("tests/fixtures/spyfall_pl_PL.json"))
+    client = app.test_client()
+
+    response = client.get("/print/fronts-and-backs-interleaved?set=spyfall1")
+
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert ".jpg" in html
+    assert ".png" not in html
+    assert html.index("assets/front.jpg") < html.index("assets/shared-back.jpg")
+    assert "Samolot" in html
+    assert html.count('<section class="sheet">') % 2 == 0
 
 
 def test_invalid_set_is_rejected() -> None:

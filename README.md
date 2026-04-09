@@ -110,6 +110,7 @@ The index page links to:
 
 - `Awersy`
 - `Rewersy`
+- `Awersy i rewersy`
 - `Referencja A4`
 
 The print preview routes now use prepared JPEG print assets, matching the disk export path more
@@ -125,14 +126,16 @@ Examples:
 
 - `http://localhost:63118/print/fronts?set=spyfall1&set=spyfall2`
 - `http://localhost:63118/print/backs?set=spyfall1`
+- `http://localhost:63118/print/fronts-and-backs-interleaved?set=spyfall1&set=spyfall2`
 - `http://localhost:63118/print/reference-a4?set=spyfall2`
 
 Page characteristics:
 
-- `Awersy`, `Rewersy`, and `Referencja A4` are designed for `A4` printing
+- `Awersy`, `Rewersy`, `Awersy i rewersy`, and `Referencja A4` are designed for `A4` printing
 - exact `63 x 89 mm` card size
 - `3 x 3` cards per sheet
 - crop marks for cutting
+- `Awersy i rewersy` alternates `9` fronts on one page, then the matching `9` backs on the next
 - `Referencja A4` is a single-page `A4` insert with one location column per included set section
   and a short Polish `Zasady` summary based on the official Hobby World Spyfall overview
 
@@ -148,6 +151,7 @@ This command now writes:
 
 - `fronts.html`
 - `backs.html`
+- `fronts-and-backs-interleaved.html`
 - `reference-a4.html`
 - `assets/*.jpg` print-ready raster variants used by those HTML files
 

@@ -109,7 +109,7 @@ def _build_print_pages(args: argparse.Namespace) -> int:
         for location_sets in locale_source.location_sets.values()
         for set_name in location_sets
     }
-    fronts_path, backs_path, reference_path = write_print_exports(
+    fronts_path, backs_path, interleaved_path, reference_path = write_print_exports(
         manifest,
         args.output_dir,
         Path("."),
@@ -125,6 +125,7 @@ def _build_print_pages(args: argparse.Namespace) -> int:
         "Print pages saved:",
         fronts_path,
         backs_path,
+        interleaved_path,
         reference_path,
         f"normal={len(manifest.normal_cards)}",
         f"spies={len(manifest.spy_cards)}",

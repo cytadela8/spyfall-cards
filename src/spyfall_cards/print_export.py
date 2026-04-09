@@ -203,11 +203,42 @@ def paginate_cards[T](cards: list[T], page_size: int = PAGE_SIZE) -> list[list[T
 
 def build_print_html(title: str, cards_html: list[str]) -> str:
     """Render an A4 print-sheet document for a flat list of cards."""
-    sheets = []
+    return _build_print_document(title, _build_sheet_sections(cards_html))
+
+
+def build_interleaved_print_html(
+    title: str,
+    front_cards_html: list[str],
+    back_cards_html: list[str],
+) -> str:
+    """Render one A4 document that alternates front and back card pages."""
+    front_sheets = _build_sheet_sections(front_cards_html)
+    back_sheets = _build_sheet_sections(back_cards_html)
+    if len(front_sheets) != len(back_sheets):
+        raise ValueError(
+            "Interleaved print export requires matching front and back sheet counts: "
+            f"fronts={len(front_sheets)} backs={len(back_sheets)}"
+        )
+
+    sheets: list[str] = []
+    for front_sheet, back_sheet in zip(front_sheets, back_sheets, strict=True):
+        sheets.append(front_sheet)
+        sheets.append(back_sheet)
+    return _build_print_document(title, sheets)
+
+
+def _build_sheet_sections(cards_html: list[str]) -> list[str]:
+    """Render paginated 3x3 sheet sections for a flat list of cards."""
+    sheets: list[str] = []
     for page_cards in paginate_cards(cards_html):
         slots = page_cards + [""] * (PAGE_SIZE - len(page_cards))
         slot_html = "\n".join(wrap_slot(card) for card in slots)
         sheets.append(f'<section class="sheet"><div class="sheet-grid">{slot_html}</div></section>')
+    return sheets
+
+
+def _build_print_document(title: str, sheets: list[str]) -> str:
+    """Wrap rendered sheet sections in the shared A4 print document shell."""
     return f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -482,27 +513,39 @@ def write_print_exports(
     output_dir: Path,
     repo_root: Path,
     reference_sections: list[tuple[str, list[str]]],
-) -> tuple[Path, Path, Path]:
-    """Write paired front and back print sheets to disk."""
+) -> tuple[Path, Path, Path, Path]:
+    """Write front, back, interleaved, and reference print sheets to disk."""
     output_dir.mkdir(parents=True, exist_ok=True)
     assets = prepare_print_assets(manifest, repo_root=repo_root, output_dir=output_dir)
     backs_path = output_dir / "backs.html"
     fronts_path = output_dir / "fronts.html"
+    interleaved_path = output_dir / "fronts-and-backs-interleaved.html"
     reference_path = output_dir / "reference-a4.html"
 
     def asset_ref(path: Path) -> str:
         return rel(path, output_dir)
 
+    front_faces = build_front_faces(manifest, asset_ref, assets)
+    back_faces = build_back_faces(manifest, repo_root, asset_ref, assets)
+
     backs_path.write_text(
-        build_print_html("Spyfall backs", build_back_faces(manifest, repo_root, asset_ref, assets)),
+        build_print_html("Spyfall backs", back_faces),
         encoding="utf-8",
     )
     fronts_path.write_text(
-        build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref, assets)),
+        build_print_html("Spyfall fronts", front_faces),
+        encoding="utf-8",
+    )
+    interleaved_path.write_text(
+        build_interleaved_print_html(
+            "Spyfall fronts and backs interleaved",
+            front_faces,
+            back_faces,
+        ),
         encoding="utf-8",
     )
     reference_path.write_text(
         build_reference_a4_html(reference_sections, asset_ref(assets.front_path)),
         encoding="utf-8",
     )
-    return fronts_path, backs_path, reference_path
+    return fronts_path, backs_path, interleaved_path, reference_path

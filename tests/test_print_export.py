@@ -8,6 +8,7 @@ from spyfall_cards.locale_snapshot import (
 from spyfall_cards.manifest import build_card_manifest
 from spyfall_cards.print_export import (
     build_export_sequence,
+    build_interleaved_print_html,
     build_print_html,
     build_reference_a4_html,
     paginate_cards,
@@ -67,6 +68,20 @@ def test_build_print_html_uses_card_paper_tone_for_page_background() -> None:
     assert "background: white;" not in html
 
 
+def test_build_interleaved_print_html_alternates_front_and_back_pages() -> None:
+    fronts = [f"<div>front-{index}</div>" for index in range(10)]
+    backs = [f"<div>back-{index}</div>" for index in range(10)]
+
+    html = build_interleaved_print_html("Test", fronts, backs)
+
+    assert (
+        html.index("front-0") < html.index("back-0") < html.index("front-9") < html.index("back-9")
+    )
+    assert html.count('<section class="sheet">') == 4
+    assert "front-9" in html
+    assert "back-9" in html
+
+
 def test_build_print_html_uses_compact_role_gap_spacing() -> None:
     html = build_print_html("Test", ["<div>card</div>"])
 
@@ -113,7 +128,7 @@ def test_write_print_exports_uses_generated_print_assets(tmp_path: Path) -> None
         for set_name in location_sets
     }
 
-    fronts_path, backs_path, reference_path = write_print_exports(
+    fronts_path, backs_path, interleaved_path, reference_path = write_print_exports(
         manifest,
         tmp_path,
         Path("."),
@@ -128,16 +143,22 @@ def test_write_print_exports_uses_generated_print_assets(tmp_path: Path) -> None
 
     fronts_html = fronts_path.read_text(encoding="utf-8")
     backs_html = backs_path.read_text(encoding="utf-8")
+    interleaved_html = interleaved_path.read_text(encoding="utf-8")
     reference_html = reference_path.read_text(encoding="utf-8")
 
     assert 'src="assets/front.jpg"' in fronts_html
     assert 'src="assets/shared-back.jpg"' in backs_html
     assert 'src="assets/locations/samolot.jpg"' in backs_html
+    assert 'src="assets/front.jpg"' in interleaved_html
+    assert 'src="assets/shared-back.jpg"' in interleaved_html
+    assert 'src="assets/locations/samolot.jpg"' in interleaved_html
+    assert interleaved_path.name == "fronts-and-backs-interleaved.html"
     assert reference_path.name == "reference-a4.html"
     assert "Spyfall 1" in reference_html
     assert "Spyfall 2" in reference_html
     assert ".png" not in fronts_html
     assert ".png" not in backs_html
+    assert ".png" not in interleaved_html
     assert (tmp_path / "assets" / "front.jpg").is_file()
     assert (tmp_path / "assets" / "shared-back.jpg").is_file()
     assert (tmp_path / "assets" / "spy-art.jpg").is_file()

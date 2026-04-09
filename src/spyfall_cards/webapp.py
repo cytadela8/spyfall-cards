@@ -21,6 +21,7 @@ from spyfall_cards.print_assets import PrintAssetBundle, prepare_print_assets
 from spyfall_cards.print_export import (
     build_back_faces,
     build_front_faces,
+    build_interleaved_print_html,
     build_print_html,
     build_reference_a4_html,
 )
@@ -102,6 +103,28 @@ def create_app(
         )
         return Response(html, mimetype="text/html")
 
+    @app.get("/print/fronts-and-backs-interleaved")
+    def print_fronts_and_backs_interleaved() -> Response:
+        _, manifest, selected_sets = get_filtered_manifest()
+        assets, _ = get_prepared_assets(manifest, selected_sets)
+        front_faces = build_front_faces(
+            manifest,
+            prepared_asset_ref,
+            assets,
+        )
+        back_faces = build_back_faces(
+            manifest,
+            root,
+            prepared_asset_ref,
+            assets,
+        )
+        html = build_interleaved_print_html(
+            "Spyfall fronts and backs interleaved",
+            front_faces,
+            back_faces,
+        )
+        return Response(html, mimetype="text/html")
+
     @app.get("/print/reference-a4")
     def print_reference() -> Response:
         locale_source, manifest, selected_sets = get_filtered_manifest()
@@ -133,6 +156,7 @@ def _build_index_html(available_sets: list[str]) -> str:
         for route, label in (
             ("/print/fronts", "Awersy"),
             ("/print/backs", "Rewersy"),
+            ("/print/fronts-and-backs-interleaved", "Awersy i rewersy"),
             ("/print/reference-a4", "Referencja A4"),
         )
     )
@@ -141,6 +165,7 @@ def _build_index_html(available_sets: list[str]) -> str:
         for route, label in (
             ("/print/fronts", "Awersy"),
             ("/print/backs", "Rewersy"),
+            ("/print/fronts-and-backs-interleaved", "Awersy i rewersy"),
             ("/print/reference-a4", "Referencja A4"),
         )
     )

@@ -15,7 +15,7 @@ illustration generation separate from typography and print layout.
 - `src/spyfall_cards/print_assets.py`: prepare print-sized JPEG variants from the approved source
   PNG artwork
 - `src/spyfall_cards/print_export.py`: build in-memory print HTML for A4 sheets and the A4
-  reference sheet
+  reference sheet, including an interleaved fronts-then-backs variant
 - `src/spyfall_cards/webapp.py`: Flask routes, index page, set filtering, and asset serving
 - `src/spyfall_cards/prompts.py`: generate Nano Banana 2 prompt artifacts
 - `src/spyfall_cards/review_pages.py`: generate browser-review HTML
@@ -60,6 +60,7 @@ illustration generation separate from typography and print layout.
 9. Return HTML directly from Flask routes for:
    - A4 fronts
    - A4 backs
+   - A4 fronts and backs interleaved page-by-page
    - A4 reference insert
 
 ## Architectural Decisions
@@ -85,6 +86,8 @@ illustration generation separate from typography and print layout.
   from a generated cache directory instead of the original PNG paths.
 - The Flask server is the primary preview surface, while `build-print-pages` writes disk-backed
   HTML and prepared print assets for export workflows.
+- The print export layer now supports a combined `fronts-and-backs-interleaved.html` artifact and
+  matching web route that alternate each 9-up front sheet with its corresponding 9-up back sheet.
 - The `serve` CLI command runs the app through `waitress` and binds to `0.0.0.0` by default.
 - The A4 reference page is a sibling print artifact with matching palette and ornament, but it
   does not reuse the card-face renderer because it is not a card layout.
