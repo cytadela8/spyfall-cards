@@ -57,6 +57,12 @@ def test_build_print_html_uses_break_after_without_fixed_sheet_height() -> None:
     assert "height: 297mm; margin: 0 auto; page-break-after: always;" not in html
 
 
+def test_build_print_html_uses_card_paper_tone_for_page_background() -> None:
+    html = build_print_html("Test", ["<div>card</div>"])
+    assert "background: var(--paper);" in html
+    assert "background: white;" not in html
+
+
 def test_build_reference_a5_html_uses_a5_and_placeholder_rules() -> None:
     html = build_reference_a5_html(
         ["Dom spokojnej starości", "Autobus krajoznawczy"],

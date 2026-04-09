@@ -63,7 +63,7 @@ def build_print_html(title: str, cards_html: list[str]) -> str:
 @page {{ size: A4 portrait; margin: 0; }}
 body {{
   margin: 0;
-  background: #d8d3c9;
+  background: var(--paper);
   font-family: Georgia, "Times New Roman", serif;
 }}
 @media screen {{
@@ -76,7 +76,7 @@ body {{
 @media print {{
   body {{
     display: block;
-    background: white;
+    background: var(--paper);
   }}
 }}
 {card_css(rounded=False, shadow=False)}
@@ -84,7 +84,7 @@ body {{
   width: 210mm;
   margin: 0 auto;
   break-after: page;
-  background: white; position: relative;
+  background: var(--paper); position: relative;
 }}
 .sheet:last-child {{ break-after: auto; }}
 .sheet-grid {{
