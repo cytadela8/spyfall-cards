@@ -30,13 +30,13 @@ PAGE_SIZE = 9
 REFERENCE_RULES = (
     (
         "W każdej rundzie wszyscy poza jednym graczem otrzymują kartę z tą samą lokalizacją. "
-        "Jeden gracz dostaje kartę Szpiega, więc nie zna miejsca akcji. Gracze zadają sobie "
+        "Jeden gracz dostaje kartę Szpiega, więc nie zna lokalizacji. Gracze zadają sobie "
         "krótkie pytania i ostrożnie odpowiadają, próbując ustalić, kto blefuje."
     ),
     (
         "Po serii pytań gracze głosują, kto jest szpiegiem. Jeśli wskażą właściwą osobę, "
-        "wygrywają pozostali; jeśli się pomylą, zwycięża szpieg. Szpieg może też w dowolnym "
-        "momencie odkryć swoją kartę i podać lokalizację. Jeśli zgadnie poprawnie, również wygrywa."
+        "wygrywają; jeśli się pomylą, zwycięża szpieg. Szpieg może też w dowolnym "
+        "momencie odkryć swoją kartę i podać lokalizację. Jeśli zgadnie poprawnie, wygrywa."
     ),
 )
 REFERENCE_A4_CSS = """
