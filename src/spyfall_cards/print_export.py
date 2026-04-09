@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable
+from html import escape
 from pathlib import Path
 
 from spyfall_cards.card_render import (
@@ -26,17 +27,173 @@ from spyfall_cards.print_assets import (
 CARD_WIDTH_MM = 63
 CARD_HEIGHT_MM = 89
 PAGE_SIZE = 9
-RULES_PLACEHOLDER = (
+REFERENCE_RULES = (
     (
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse "
-        "lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor."
+        "W każdej rundzie wszyscy poza jednym graczem otrzymują kartę z tą samą lokalizacją. "
+        "Jeden gracz dostaje kartę Szpiega, więc nie zna miejsca akcji. Gracze zadają sobie "
+        "krótkie pytania i ostrożnie odpowiadają, próbując ustalić, kto blefuje."
     ),
     (
-        "Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod "
-        "non, mi. Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non "
-        "fermentum diam nisl sit amet erat."
+        "Po serii pytań gracze głosują, kto jest szpiegiem. Jeśli wskażą właściwą osobę, "
+        "wygrywają pozostali; jeśli się pomylą, zwycięża szpieg. Szpieg może też w dowolnym "
+        "momencie odkryć swoją kartę i podać lokalizację. Jeśli zgadnie poprawnie, również wygrywa."
     ),
 )
+REFERENCE_A4_CSS = """
+:root {
+  --paper: #f6efde;
+  --paper-deep: #efe3c8;
+  --ink: #2d2922;
+  --gold: #b89647;
+  --gold-soft: rgba(184, 150, 71, .34);
+  --rust: #9c553e;
+  --line: rgba(73, 56, 30, .22);
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@page { size: A4 portrait; margin: 0; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: #d8d3c9;
+}
+@media screen {
+  body {
+    display: flex;
+    justify-content: center;
+    padding: 18px 0;
+  }
+}
+@media print {
+  body { background: white; }
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,.28), rgba(255,255,255,0) 28%),
+    linear-gradient(180deg, rgba(246,239,222,.99), rgba(239,227,200,.98));
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 5.5mm;
+  border: .4mm solid var(--gold-soft);
+  border-radius: 5mm;
+  pointer-events: none;
+}
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 9mm;
+  border: .24mm solid rgba(73, 56, 30, .12);
+  border-radius: 4mm;
+  pointer-events: none;
+}
+.page-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.frame {
+  position: relative;
+  height: 100%;
+  padding: 14mm 14mm 12mm;
+  z-index: 1;
+}
+.crest {
+  position: absolute;
+  width: 190mm;
+  max-width: 100%;
+  opacity: .11;
+  filter: saturate(.88) contrast(.96);
+  pointer-events: none;
+}
+.title {
+  position: relative;
+  margin-bottom: 8mm;
+  padding-right: 44mm;
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 3mm;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 1.6mm 0 2mm;
+  font-size: 10.5mm;
+  line-height: 1;
+  font-weight: 600;
+}
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--section-count), minmax(0, 1fr));
+  gap: 4.5mm;
+}
+.location-section {
+  min-width: 0;
+  border: .28mm solid var(--line);
+  border-radius: 5mm;
+  background: linear-gradient(180deg, rgba(244,234,210,.78), rgba(246,239,222,.88));
+  padding: 4.4mm 4.8mm 4mm;
+}
+.section-k {
+  margin: 0 0 2.8mm;
+  color: var(--gold);
+  font-size: 2.9mm;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.locations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.locations li {
+  break-inside: avoid;
+  position: relative;
+  padding-left: 3.7mm;
+  margin: 0 0 1.8mm;
+  font-size: 3.35mm;
+  line-height: 1.2;
+}
+.locations li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.5mm;
+  width: 1.7mm;
+  height: 1.7mm;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), #d7bd7b);
+  box-shadow: 0 0 0 .18mm rgba(73,56,30,.12);
+}
+.rules {
+  margin-top: 5.5mm;
+  border: .3mm solid rgba(156,85,62,.22);
+  border-radius: 5mm;
+  background:
+    linear-gradient(180deg, rgba(246,239,222,.8), rgba(246,239,222,.9)),
+    linear-gradient(90deg, rgba(156,85,62,.05), rgba(184,150,71,.06));
+  padding: 4.6mm 5mm 5mm;
+}
+.rules p {
+  margin: 0;
+  font-size: 3.45mm;
+  line-height: 1.36;
+  color: #443b30;
+}
+.rules p + p {
+  margin-top: 3mm;
+}
+"""
 
 
 def paginate_cards[T](cards: list[T], page_size: int = PAGE_SIZE) -> list[list[T]]:
@@ -125,7 +282,7 @@ body {{
   filter: none;
 }}
 .sheet .header {{
-  padding: 2.4mm 2.8mm 1.3mm;
+  padding: 2.4mm 2.8mm .75mm;
   border-radius: 5.4mm 5.4mm 0 0;
 }}
 .sheet .row + .row {{ margin-top: .8mm; }}
@@ -134,12 +291,12 @@ body {{
 .sheet .vrole {{ font-size: 3.85mm; }}
 .sheet .subrule {{ margin: .9mm 0; }}
 .sheet .lower {{
-  padding: 2mm 2.8mm 2.4mm;
+  padding: .4mm 2.8mm 2.4mm;
   border-radius: 0 0 4.8mm 4.8mm;
   font-size: 2.95mm;
   line-height: 1.22;
 }}
-.sheet .lower .rule {{ margin-bottom: 1.4mm; }}
+.sheet .lower .rule {{ margin-bottom: 2.2mm; }}
 .sheet .spy-card .subrule {{ margin: .7mm 0 .55mm; }}
 .sheet .spy-card .row + .row {{ margin-top: .55mm; }}
 .sheet .mini::after {{
@@ -171,172 +328,21 @@ body {{
 """.strip()
 
 
-def build_reference_a5_html(location_names: list[str], crest_src: str) -> str:
-    """Render a single A5 reference sheet with locations and rule notes."""
-    locations = "\n".join(f"<li>{name}</li>" for name in sorted(location_names))
+def build_reference_a4_html(
+    reference_sections: list[tuple[str, list[str]]],
+    crest_src: str,
+) -> str:
+    """Render a single A4 reference sheet with per-set location columns."""
+    sections_html = _render_reference_sections(reference_sections)
+    section_count = max(len(reference_sections), 1)
     return f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spyfall reference A5</title>
+<title>Spyfall reference A4</title>
 <style>
-:root {{
-  --paper: #f6efde;
-  --paper-deep: #efe3c8;
-  --ink: #2d2922;
-  --gold: #b89647;
-  --gold-soft: rgba(184, 150, 71, .34);
-  --rust: #9c553e;
-  --line: rgba(73, 56, 30, .22);
-}}
-* {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-@page {{ size: A5 portrait; margin: 0; }}
-body {{
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--ink);
-  background: #d8d3c9;
-}}
-@media screen {{
-  body {{
-    display: flex;
-    justify-content: center;
-    padding: 18px 0;
-  }}
-}}
-@media print {{
-  body {{ background: white; }}
-}}
-.page {{
-  position: relative;
-  width: 148mm;
-  height: 210mm;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at top, rgba(255,255,255,.28), rgba(255,255,255,0) 28%),
-    linear-gradient(180deg, rgba(246,239,222,.99), rgba(239,227,200,.98));
-}}
-.page::before {{
-  content: "";
-  position: absolute;
-  inset: 4.2mm;
-  border: .35mm solid var(--gold-soft);
-  border-radius: 4.2mm;
-  pointer-events: none;
-}}
-.page::after {{
-  content: "";
-  position: absolute;
-  inset: 7mm;
-  border: .22mm solid rgba(73, 56, 30, .12);
-  border-radius: 3mm;
-  pointer-events: none;
-}}
-.page-watermark {{
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 0;
-}}
-.frame {{
-  position: relative;
-  height: 100%;
-  padding: 10mm 10mm 9mm;
-  z-index: 1;
-}}
-.crest {{
-  position: absolute;
-  width: 142mm;
-  max-width: 100%;
-  opacity: .11;
-  filter: saturate(.88) contrast(.96);
-  pointer-events: none;
-}}
-.title {{
-  position: relative;
-  margin-bottom: 5mm;
-  padding-right: 32mm;
-}}
-.eyebrow {{
-  color: var(--gold);
-  font-size: 2.6mm;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-}}
-h1 {{
-  margin: 1.2mm 0 1.6mm;
-  font-size: 8.2mm;
-  line-height: 1;
-  font-weight: 600;
-}}
-.lede {{
-  max-width: 88mm;
-  margin: 0;
-  color: #5d513f;
-  font-size: 3mm;
-  line-height: 1.28;
-}}
-.location-panel {{
-  border: .25mm solid var(--line);
-  border-radius: 4mm;
-  background: linear-gradient(180deg, rgba(244,234,210,.78), rgba(246,239,222,.88));
-  padding: 3.6mm 4mm 3.2mm;
-}}
-.section-k {{
-  margin: 0 0 2mm;
-  color: var(--gold);
-  font-size: 2.5mm;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}}
-.locations {{
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  columns: 2;
-  column-gap: 7mm;
-}}
-.locations li {{
-  break-inside: avoid;
-  position: relative;
-  padding-left: 3.2mm;
-  margin: 0 0 1.4mm;
-  font-size: 2.95mm;
-  line-height: 1.18;
-}}
-.locations li::before {{
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.35mm;
-  width: 1.5mm;
-  height: 1.5mm;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--gold), #d7bd7b);
-  box-shadow: 0 0 0 .18mm rgba(73,56,30,.12);
-}}
-.rules {{
-  margin-top: 4mm;
-  border: .28mm solid rgba(156,85,62,.22);
-  border-radius: 4mm;
-  background:
-    linear-gradient(180deg, rgba(246,239,222,.8), rgba(246,239,222,.9)),
-    linear-gradient(90deg, rgba(156,85,62,.05), rgba(184,150,71,.06));
-  padding: 3.6mm 4mm 4mm;
-}}
-.rules p {{
-  margin: 0;
-  font-size: 2.8mm;
-  line-height: 1.32;
-  color: #443b30;
-}}
-.rules p + p {{
-  margin-top: 2.4mm;
-}}
+{REFERENCE_A4_CSS}
 </style>
 </head>
 <body>
@@ -349,22 +355,36 @@ h1 {{
       <div class="eyebrow">Pomocnik do gry</div>
       <h1>Spyfall</h1>
     </header>
-    <section class="location-panel">
-      <h2 class="section-k">Lokalizacje</h2>
-      <ul class="locations">
-        {locations}
-      </ul>
+    <section class="location-grid" style="--section-count: {section_count};">
+      {sections_html}
     </section>
     <section class="rules">
       <h2 class="section-k">Zasady</h2>
-      <p>{RULES_PLACEHOLDER[0]}</p>
-      <p>{RULES_PLACEHOLDER[1]}</p>
+      <p>{REFERENCE_RULES[0]}</p>
+      <p>{REFERENCE_RULES[1]}</p>
     </section>
   </div>
 </section>
 </body>
 </html>
 """.strip()
+
+
+def _render_reference_sections(reference_sections: list[tuple[str, list[str]]]) -> str:
+    sections_html: list[str] = []
+    for label, location_names in reference_sections:
+        locations = "\n".join(f"<li>{escape(name)}</li>" for name in location_names)
+        sections_html.append(
+            f"""
+<section class="location-section">
+  <h2 class="section-k">{escape(label)}</h2>
+  <ul class="locations">
+    {locations}
+  </ul>
+</section>
+""".strip()
+        )
+    return "\n".join(sections_html)
 
 
 def build_back_faces(
@@ -461,13 +481,14 @@ def write_print_exports(
     manifest: CardManifest,
     output_dir: Path,
     repo_root: Path,
+    reference_sections: list[tuple[str, list[str]]],
 ) -> tuple[Path, Path, Path]:
     """Write paired front and back print sheets to disk."""
     output_dir.mkdir(parents=True, exist_ok=True)
     assets = prepare_print_assets(manifest, repo_root=repo_root, output_dir=output_dir)
     backs_path = output_dir / "backs.html"
     fronts_path = output_dir / "fronts.html"
-    reference_path = output_dir / "reference-a5.html"
+    reference_path = output_dir / "reference-a4.html"
 
     def asset_ref(path: Path) -> str:
         return rel(path, output_dir)
@@ -480,9 +501,8 @@ def write_print_exports(
         build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref, assets)),
         encoding="utf-8",
     )
-    location_names = sorted({card.location_name for card in manifest.normal_cards})
     reference_path.write_text(
-        build_reference_a5_html(location_names, asset_ref(assets.front_path)),
+        build_reference_a4_html(reference_sections, asset_ref(assets.front_path)),
         encoding="utf-8",
     )
     return fronts_path, backs_path, reference_path

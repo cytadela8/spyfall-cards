@@ -2,20 +2,27 @@
 
 from __future__ import annotations
 
+import re
+import tempfile
 from html import escape
 from pathlib import Path
 
 from flask import Flask, Response, request, send_from_directory
 from werkzeug.exceptions import BadRequest
 
-from spyfall_cards.locale_snapshot import filter_locale_by_sets, load_locale_source
+from spyfall_cards.locale_snapshot import (
+    LocaleSource,
+    filter_locale_by_sets,
+    group_location_names_by_set,
+    load_locale_source,
+)
 from spyfall_cards.manifest import CardManifest, build_card_manifest
+from spyfall_cards.print_assets import PrintAssetBundle, prepare_print_assets
 from spyfall_cards.print_export import (
-    DEFAULT_FRONT,
     build_back_faces,
     build_front_faces,
     build_print_html,
-    build_reference_a5_html,
+    build_reference_a4_html,
 )
 
 SET_LABELS = {
@@ -32,19 +39,32 @@ def create_app(
     root = (repo_root or Path.cwd()).resolve()
     source = _resolve_path(root, source_path)
     app = Flask(__name__)
+    cache_root = Path(tempfile.gettempdir()) / "spyfall-cards-webapp-assets"
 
     def asset_ref(path: Path) -> str:
         relative = path if not path.is_absolute() else path.resolve().relative_to(root)
         return f"/assets/{relative.as_posix()}"
 
-    def get_filtered_manifest() -> tuple[CardManifest, set[str]]:
+    def get_filtered_manifest() -> tuple[LocaleSource, CardManifest, set[str]]:
         locale_source = load_locale_source(source)
         selected_sets = _parse_selected_sets(
             raw_values=request.args.getlist("set"),
             available_sets=_available_sets(locale_source.location_sets),
         )
         locale = filter_locale_by_sets(locale_source, selected_sets)
-        return build_card_manifest(locale), selected_sets
+        return locale_source, build_card_manifest(locale), selected_sets
+
+    def get_prepared_assets(
+        manifest: CardManifest,
+        selected_sets: set[str],
+    ) -> tuple[PrintAssetBundle, Path]:
+        cache_dir = cache_root / _asset_cache_key(selected_sets)
+        assets = prepare_print_assets(manifest, repo_root=root, output_dir=cache_dir)
+        return assets, cache_dir
+
+    def prepared_asset_ref(path: Path) -> str:
+        relative = path.resolve().relative_to(cache_root.resolve())
+        return f"/prepared-assets/{relative.as_posix()}"
 
     @app.get("/")
     def index() -> Response:
@@ -55,26 +75,50 @@ def create_app(
 
     @app.get("/print/fronts")
     def print_fronts() -> Response:
-        manifest, _ = get_filtered_manifest()
-        html = build_print_html("Spyfall fronts", build_front_faces(manifest, asset_ref))
+        _, manifest, selected_sets = get_filtered_manifest()
+        assets, _ = get_prepared_assets(manifest, selected_sets)
+        html = build_print_html(
+            "Spyfall fronts",
+            build_front_faces(
+                manifest,
+                prepared_asset_ref,
+                assets,
+            ),
+        )
         return Response(html, mimetype="text/html")
 
     @app.get("/print/backs")
     def print_backs() -> Response:
-        manifest, _ = get_filtered_manifest()
-        html = build_print_html("Spyfall backs", build_back_faces(manifest, root, asset_ref))
+        _, manifest, selected_sets = get_filtered_manifest()
+        assets, _ = get_prepared_assets(manifest, selected_sets)
+        html = build_print_html(
+            "Spyfall backs",
+            build_back_faces(
+                manifest,
+                root,
+                prepared_asset_ref,
+                assets,
+            ),
+        )
         return Response(html, mimetype="text/html")
 
-    @app.get("/print/reference-a5")
+    @app.get("/print/reference-a4")
     def print_reference() -> Response:
-        manifest, _ = get_filtered_manifest()
-        location_names = sorted({card.location_name for card in manifest.normal_cards})
-        html = build_reference_a5_html(location_names, asset_ref(DEFAULT_FRONT))
+        locale_source, manifest, selected_sets = get_filtered_manifest()
+        assets, _ = get_prepared_assets(manifest, selected_sets)
+        html = build_reference_a4_html(
+            _build_reference_sections(locale_source, selected_sets),
+            prepared_asset_ref(assets.front_path),
+        )
         return Response(html, mimetype="text/html")
 
     @app.get("/assets/<path:asset_path>")
     def assets(asset_path: str) -> Response:
         return send_from_directory(str(root), asset_path)
+
+    @app.get("/prepared-assets/<path:asset_path>")
+    def prepared_assets(asset_path: str) -> Response:
+        return send_from_directory(str(cache_root), asset_path)
 
     @app.get("/favicon.ico")
     def favicon() -> Response:
@@ -89,7 +133,7 @@ def _build_index_html(available_sets: list[str]) -> str:
         for route, label in (
             ("/print/fronts", "Awersy"),
             ("/print/backs", "Rewersy"),
-            ("/print/reference-a5", "Referencja A5"),
+            ("/print/reference-a4", "Referencja A4"),
         )
     )
     quick_links = " | ".join(
@@ -97,7 +141,7 @@ def _build_index_html(available_sets: list[str]) -> str:
         for route, label in (
             ("/print/fronts", "Awersy"),
             ("/print/backs", "Rewersy"),
-            ("/print/reference-a5", "Referencja A5"),
+            ("/print/reference-a4", "Referencja A4"),
         )
     )
     return f"""<!DOCTYPE html>
@@ -218,7 +262,7 @@ def _build_form(route: str, title: str, available_sets: list[str]) -> str:
     options = "\n".join(
         (
             f'<label class="check"><input type="checkbox" name="set" value="{escape(item)}" '
-            f"checked> {escape(SET_LABELS[item])}</label>"
+            f"checked> {escape(_set_label(item))}</label>"
         )
         for item in available_sets
     )
@@ -238,6 +282,16 @@ def _available_sets(location_sets: dict[str, list[str]]) -> list[str]:
     return sorted(items)
 
 
+def _build_reference_sections(
+    locale_source: LocaleSource,
+    selected_sets: set[str],
+) -> list[tuple[str, list[str]]]:
+    grouped_locations = group_location_names_by_set(locale_source, selected_sets)
+    return [
+        (_set_label(set_name), location_names) for set_name, location_names in grouped_locations
+    ]
+
+
 def _parse_selected_sets(*, raw_values: list[str], available_sets: list[str]) -> set[str]:
     if not raw_values:
         return set(available_sets)
@@ -254,3 +308,16 @@ def _resolve_path(root: Path, path: Path) -> Path:
     if path.is_absolute():
         return path
     return (root / path).resolve()
+
+
+def _asset_cache_key(selected_sets: set[str]) -> str:
+    if not selected_sets:
+        return "all"
+    return "__".join(sorted(selected_sets))
+
+
+def _set_label(set_name: str) -> str:
+    if set_name in SET_LABELS:
+        return SET_LABELS[set_name]
+    spaced_name = re.sub(r"([A-Za-z])([0-9])", r"\1 \2", set_name)
+    return spaced_name.replace("_", " ").replace("-", " ").title()

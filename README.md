@@ -58,6 +58,39 @@ The source locale file also tags every location with its set membership:
 - `Spyfall 1`: locations with `7` roles
 - `Spyfall 2`: locations with `10` roles
 
+## Spyfall 1 Edit Round-Trip
+
+Export the `Spyfall 1` locations and roles to a plain-text file with:
+
+```bash
+uv run spyfall-cards export-spyfall1-edit \
+  --input data/source/spyfall_pl_PL.json \
+  --output data/generated/spyfall1-edit.txt
+```
+
+Share `data/generated/spyfall1-edit.txt` with your collaborator. The file is meant to be edited in
+plain text:
+
+- keep each `[location_key]` header unchanged
+- edit only the `location:` line and `- role` lines
+- keep all `27` `Spyfall 1` sections in the file
+
+Import the edited file back into a structured locale source with:
+
+```bash
+uv run spyfall-cards import-spyfall1-edit \
+  --source data/source/spyfall_pl_PL.json \
+  --input data/generated/spyfall1-edit.txt \
+  --output data/source/spyfall_pl_PL.updated.json
+```
+
+This import flow updates only `Spyfall 1` translated text and preserves:
+
+- stable location keys
+- `location_sets`
+- all `Spyfall 2` entries
+- interface strings and the spy label
+
 ## Web Server
 
 Run the in-memory generator server with:
@@ -77,7 +110,10 @@ The index page links to:
 
 - `Awersy`
 - `Rewersy`
-- `Referencja A5`
+- `Referencja A4`
+
+The print preview routes now use prepared JPEG print assets, matching the disk export path more
+closely than the original source-PNG preview path.
 
 Each page accepts set filters through `set` query parameters. The index exposes these as
 checkboxes:
@@ -89,16 +125,16 @@ Examples:
 
 - `http://localhost:63118/print/fronts?set=spyfall1&set=spyfall2`
 - `http://localhost:63118/print/backs?set=spyfall1`
-- `http://localhost:63118/print/reference-a5?set=spyfall2`
+- `http://localhost:63118/print/reference-a4?set=spyfall2`
 
 Page characteristics:
 
-- `Awersy` and `Rewersy` are designed for `A4` printing
+- `Awersy`, `Rewersy`, and `Referencja A4` are designed for `A4` printing
 - exact `63 x 89 mm` card size
 - `3 x 3` cards per sheet
 - crop marks for cutting
-- `Referencja A5` is a single-page `A5` insert with the full location list and a placeholder
-  `Zasady` block
+- `Referencja A4` is a single-page `A4` insert with one location column per included set section
+  and a short Polish `Zasady` summary based on the official Hobby World Spyfall overview
 
 ## Disk Print Exports
 
@@ -112,7 +148,7 @@ This command now writes:
 
 - `fronts.html`
 - `backs.html`
-- `reference-a5.html`
+- `reference-a4.html`
 - `assets/*.jpg` print-ready raster variants used by those HTML files
 
 The original source PNG artwork under `docs/graphics/generated/` is not modified.

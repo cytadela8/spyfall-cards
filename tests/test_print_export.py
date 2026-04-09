@@ -1,11 +1,15 @@
 from pathlib import Path
 
-from spyfall_cards.locale_snapshot import load_locale_fixture
+from spyfall_cards.locale_snapshot import (
+    group_location_names_by_set,
+    load_locale_fixture,
+    load_locale_source,
+)
 from spyfall_cards.manifest import build_card_manifest
 from spyfall_cards.print_export import (
     build_export_sequence,
     build_print_html,
-    build_reference_a5_html,
+    build_reference_a4_html,
     paginate_cards,
     wrap_slot,
     write_print_exports,
@@ -63,30 +67,75 @@ def test_build_print_html_uses_card_paper_tone_for_page_background() -> None:
     assert "background: white;" not in html
 
 
-def test_build_reference_a5_html_uses_a5_and_placeholder_rules() -> None:
-    html = build_reference_a5_html(
-        ["Dom spokojnej starości", "Autobus krajoznawczy"],
+def test_build_print_html_uses_compact_role_gap_spacing() -> None:
+    html = build_print_html("Test", ["<div>card</div>"])
+
+    assert "padding: 14px 14px 4px;" in html
+    assert "padding: 1px 16px 14px;" in html
+    assert ".lower .rule { margin-bottom: 12px; }" in html
+    assert "padding: 2.4mm 2.8mm .75mm;" in html
+    assert "padding: .4mm 2.8mm 2.4mm;" in html
+    assert ".sheet .lower .rule { margin-bottom: 2.2mm; }" in html
+
+
+def test_build_reference_a4_html_uses_a4_and_polish_rules_summary() -> None:
+    html = build_reference_a4_html(
+        [
+            ("Spyfall 1", ["Autobus krajoznawczy"]),
+            ("Spyfall 2", ["Dom spokojnej starości"]),
+        ],
         "/assets/docs/graphics/generated/front-a-iter2/a2.png",
     )
-    assert "@page { size: A5 portrait; margin: 0; }" in html
+    assert "@page { size: A4 portrait; margin: 0; }" in html
     assert "<h1>Spyfall</h1>" in html
     assert 'class="page-watermark"' in html
-    assert "Lorem ipsum dolor sit amet" in html
+    assert 'class="location-grid"' in html
+    assert "Spyfall 1" in html
+    assert "Spyfall 2" in html
+    assert "width: 210mm;" in html
+    assert "height: 297mm;" in html
+    assert "font-size: 10.5mm;" in html
+    assert "font-size: 3.35mm;" in html
+    assert "font-size: 3.45mm;" in html
+    assert "W każdej rundzie wszyscy poza jednym graczem" in html
+    assert "Po serii pytań gracze głosują, kto jest szpiegiem" in html
+    assert "Szpieg może też w dowolnym momencie odkryć swoją kartę" in html
     assert "<li>Autobus krajoznawczy</li>" in html
 
 
 def test_write_print_exports_uses_generated_print_assets(tmp_path: Path) -> None:
-    locale = load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json"))
-    manifest = build_card_manifest(locale)
+    source_path = Path("tests/fixtures/spyfall_pl_PL.json")
+    locale_source = load_locale_source(source_path)
+    manifest = build_card_manifest(locale_source.locale)
+    selected_sets = {
+        set_name
+        for location_sets in locale_source.location_sets.values()
+        for set_name in location_sets
+    }
 
-    fronts_path, backs_path, _ = write_print_exports(manifest, tmp_path, Path("."))
+    fronts_path, backs_path, reference_path = write_print_exports(
+        manifest,
+        tmp_path,
+        Path("."),
+        [
+            (f"Spyfall {set_name[-1]}", location_names)
+            for set_name, location_names in group_location_names_by_set(
+                locale_source,
+                selected_sets,
+            )
+        ],
+    )
 
     fronts_html = fronts_path.read_text(encoding="utf-8")
     backs_html = backs_path.read_text(encoding="utf-8")
+    reference_html = reference_path.read_text(encoding="utf-8")
 
     assert 'src="assets/front.jpg"' in fronts_html
     assert 'src="assets/shared-back.jpg"' in backs_html
     assert 'src="assets/locations/samolot.jpg"' in backs_html
+    assert reference_path.name == "reference-a4.html"
+    assert "Spyfall 1" in reference_html
+    assert "Spyfall 2" in reference_html
     assert ".png" not in fronts_html
     assert ".png" not in backs_html
     assert (tmp_path / "assets" / "front.jpg").is_file()

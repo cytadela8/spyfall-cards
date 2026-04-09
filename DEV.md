@@ -8,12 +8,13 @@ illustration generation separate from typography and print layout.
 ## Module Layout
 
 - `src/spyfall_cards/cli.py`: top-level command surface
-- `src/spyfall_cards/locale_snapshot.py`: fetch, validate, and filter the structured locale source
+- `src/spyfall_cards/locale_snapshot.py`: fetch, validate, and filter the structured locale
+  source, then format and merge the plain-text `Spyfall 1` edit round-trip
 - `src/spyfall_cards/manifest.py`: derive location and card manifests
 - `src/spyfall_cards/card_render.py`: shared HTML/CSS fragments for card faces
 - `src/spyfall_cards/print_assets.py`: prepare print-sized JPEG variants from the approved source
   PNG artwork
-- `src/spyfall_cards/print_export.py`: build in-memory print HTML for A4 sheets and the A5
+- `src/spyfall_cards/print_export.py`: build in-memory print HTML for A4 sheets and the A4
   reference sheet
 - `src/spyfall_cards/webapp.py`: Flask routes, index page, set filtering, and asset serving
 - `src/spyfall_cards/prompts.py`: generate Nano Banana 2 prompt artifacts
@@ -29,11 +30,14 @@ illustration generation separate from typography and print layout.
 1. Snapshot the live `pl-PL` locale from the Spyfall site.
 2. Enrich the stored source file with explicit `location_sets` metadata.
 3. Filter the locale in memory by selected set membership when serving pages.
-4. Normalize locations and roles into deterministic manifests.
-5. Generate prompt files for shared front art, shared spy-back art, and per-location art.
-6. Generate browser review pages for visual approvals when needed.
-7. Serve browser-printable A4 sheet HTML and the styled A5 reference sheet directly from Flask.
-8. Run the WSGI app through `waitress` for production-like local serving.
+4. Optionally export the `Spyfall 1` slice to a human-editable plain-text file for collaborator
+   edits.
+5. Optionally import an edited `Spyfall 1` text file back into a new structured locale source.
+6. Normalize locations and roles into deterministic manifests.
+7. Generate prompt files for shared front art, shared spy-back art, and per-location art.
+8. Generate browser review pages for visual approvals when needed.
+9. Serve browser-printable A4 sheet HTML and the styled A4 reference sheet directly from Flask.
+10. Run the WSGI app through `waitress` for production-like local serving.
 
 ## Current Image Workflow
 
@@ -52,16 +56,21 @@ illustration generation separate from typography and print layout.
 6. Derive print-sized JPEG variants under the requested export directory while leaving the
    original PNG files untouched.
 7. Render card faces through the shared `card_render.py` helpers.
-8. Return HTML directly from Flask routes for:
+8. Use the prepared print assets for both disk exports and the Flask print-preview routes.
+9. Return HTML directly from Flask routes for:
    - A4 fronts
    - A4 backs
-   - A5 reference insert
+   - A4 reference insert
 
 ## Architectural Decisions
 
 - AI images contain no text.
 - Polish labels come from the official locale snapshot.
 - The stored source file is structured as `{ "locale": ..., "location_sets": ... }`.
+- The collaborator edit workflow uses a deterministic plain-text block format keyed by stable
+  `[location_key]` headers.
+- The `Spyfall 1` import path updates translated names and roles only; it does not add, remove, or
+  rename locations.
 - `Spyfall 1` and `Spyfall 2` are currently derived from role count:
   - `7 roles` => `spyfall1`
   - `10 roles` => `spyfall2`
@@ -72,8 +81,14 @@ illustration generation separate from typography and print layout.
 - Print export reuses the same card-face renderer as browser review to avoid diverging layouts.
 - Disk-backed print exports now prepare smaller JPEG variants inside the export directory and keep
   the original PNG sources unchanged.
+- The web print-preview routes now use the same prepared-asset approach as disk exports, served
+  from a generated cache directory instead of the original PNG paths.
 - The Flask server is the primary preview surface, while `build-print-pages` writes disk-backed
   HTML and prepared print assets for export workflows.
 - The `serve` CLI command runs the app through `waitress` and binds to `0.0.0.0` by default.
-- The A5 reference page is a sibling print artifact with matching palette and ornament, but it
+- The A4 reference page is a sibling print artifact with matching palette and ornament, but it
   does not reuse the card-face renderer because it is not a card layout.
+- The A4 reference page groups locations by set and renders only the selected set sections, with
+  one column per included section.
+- The A4 `Zasady` block now uses a concise Polish rules summary adapted from the official Hobby
+  World Spyfall overview instead of placeholder copy.
