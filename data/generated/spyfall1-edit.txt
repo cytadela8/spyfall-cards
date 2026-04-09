@@ -1,0 +1,273 @@
+# Spyfall 1 editable export
+# Edit only the location name and role lines.
+# Do not change the [location_key] headers.
+
+[airplane]
+location: Samolot
+- Pasażer pierwszej klasy
+- Agent ochrony
+- Mechanik
+- Pasażer klasy ekonomicznej
+- Stewardessa
+- Pierwszy oficer
+- Kapitan
+
+[bank]
+location: Bank
+- Kierowca samochodu opancerzonego
+- Menadżer
+- Konsultant
+- Klient
+- Rabuś
+- Ochroniarz
+- Kasjer
+
+[beach]
+location: Plaża
+- Kelnerka
+- Kite Surfer
+- Ratownik
+- Złodziej
+- Plażowicz
+- Fotograf
+- Kierowca furgonetki z lodami
+
+[broadway_theater]
+location: Teatr na Broadway
+- Szatniarka
+- Sufler
+- Kasjer
+- Gość
+- Dyrektor
+- Aktor
+- Członek ekipy
+
+[casino]
+location: Kasyno
+- Barman
+- Szef ochrony
+- Bramkarz
+- Menadżer
+- Kanciarz
+- Krupier
+- Hazardzista
+
+[cathedral]
+location: Katedra
+- Ksiądz
+- Żebrak
+- Grzesznik
+- Parafianin
+- Turysta
+- Sponsor
+- Chórzysta
+
+[circus_tent]
+location: Namiot cyrkowy
+- Akrobata
+- Treser zwierząt
+- Magik
+- Gość
+- Połykacz ogni
+- Klaun
+- Żongler
+
+[corporate_party]
+location: Impreza firmowa
+- Artysta
+- Menadżer
+- Niechciany gość
+- Właściciel
+- Sekretarka
+- Księgowy
+- Kurier
+
+[crusader_army]
+location: Armia krzyżowców
+- Mnich
+- Pojmany Arab
+- Służący
+- Biskup
+- Giermek
+- Łucznik
+- Rycerz
+
+[day_spa]
+location: Dzień w spa
+- Klient
+- Stylista
+- Masażysta
+- Manicurzysta
+- Makijażysta
+- Dermatolog
+- Kosmetyczna
+
+[embassy]
+location: Ambasada
+- Ochroniarz
+- Sekretarka
+- Ambasador
+- Oficjel rządowy
+- Turysta
+- Uchodźca
+- Dyplomata
+
+[hospital]
+location: Szpital
+- Pielęgniarka
+- Doktor
+- Anestezjolog
+- Stażysta
+- Pacjent
+- Terapeuta
+- Chirurg
+
+[hotel]
+location: Hotel
+- Portier
+- Ochroniarz
+- Menadżer
+- Sprzątaczka
+- Klient
+- Barman
+- Goniec hotelowy
+
+[military_base]
+location: Baza wojskowa
+- Dezerter
+- Pułkownik
+- Medyk
+- Żołnierz
+- Snajper
+- Oficer
+- Inżynier czołgowy
+
+[movie_studio]
+location: Studio filmowe
+- Kaskader
+- Dźwiękowiec
+- Kamerzysta
+- Reżyser
+- Kostriumograf
+- Aktor
+- Producent
+
+[ocean_liner]
+location: Statek rejsowy
+- Bogaty pasażer
+- Kuk
+- Kapitan
+- Barman
+- Muzyk
+- Kelner
+- Mechanik
+
+[passenger_train]
+location: Pociąg pasażerski
+- Maszynista
+- Straż Graniczna
+- Konduktor
+- Pasażer
+- Szef kuchni
+- Inżynier
+- Palacz
+
+[pirate_ship]
+location: Statek piracki
+- Kuk
+- Marynarz
+- Niewolnik
+- Kanonier
+- Związany jeniec
+- Chłopiec kabinowy
+- Odważny kapitan
+
+[polar_station]
+location: Stacja polarna
+- Medyk
+- Geolog
+- Dowódca wyprawy
+- Biolog
+- Radiooperator
+- Hydrolog
+- Meteorolog
+
+[police_station]
+location: Posterunek policji
+- Detektyw
+- Prawnik
+- Dziennikarz
+- Kryminalista
+- Archiwista
+- Funkcjonariusz patrolu
+- Przestępca
+
+[restaurant]
+location: Restauracja
+- Muzyk
+- Klient
+- Bramkarz
+- Hostessa
+- Szef kuchni
+- Krytyk kulinarny
+- Kelner
+
+[school]
+location: Szkoła
+- Nauczyciel WF-u
+- Uczeń
+- Dyrektor
+- Ochroniarz
+- Woźny
+- Kucharka
+- Pomoc techniczna
+
+[service_station]
+location: Serwis samochodowy
+- Menadżer
+- Wulkanizator
+- Motocyklista
+- Właściciel samochodu
+- Operator myjni
+- Elektryk
+- Mechanik
+
+[space_station]
+location: Stacja kosmiczna
+- Inżynier
+- Obcy
+- Kosmiczny turysta
+- Pilot
+- Dowódca
+- Naukowiec
+- Doktor
+
+[submarine]
+location: Łódź podwodna
+- Kuk
+- Dowódca
+- Technik sonarowy
+- Technik elektroniki
+- Marynarz
+- Radiooperator
+- Nawigator
+
+[supermarket]
+location: Super market
+- Klient
+- Kasjer
+- Rzeźnik
+- Woźny
+- Ochroniarz
+- Demonstator próbek jedzenia
+- Układający na półkach
+
+[university]
+location: Uniwersytet
+- Absolwent
+- Profesor
+- Dziekan
+- Psycholog
+- Obsługa techniczna
+- Uczeń
+- Woźny

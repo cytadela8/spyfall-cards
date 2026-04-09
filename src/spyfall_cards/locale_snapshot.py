@@ -29,6 +29,14 @@ class LocaleSource:
     location_sets: dict[str, list[str]]
 
 
+@dataclass(frozen=True)
+class EditableLocationEntry:
+    """Editable translated text for a single exported location."""
+
+    location_name: str
+    roles: list[str]
+
+
 def load_locale_fixture(path: Path) -> dict[str, str]:
     """Load a locale JSON file from disk."""
     return load_locale_source(path).locale
@@ -50,13 +58,21 @@ def fetch_live_locale(url: str = LOCALE_URL) -> dict[str, str]:
 
 def write_locale_snapshot(data: dict[str, str], path: Path) -> None:
     """Write a normalized locale snapshot to disk."""
+    write_locale_source(
+        LocaleSource(locale=data, location_sets=_derive_location_sets(data)),
+        path,
+    )
+
+
+def write_locale_source(source: LocaleSource, path: Path) -> None:
+    """Write the structured locale source to disk."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    source = {
-        "locale": data,
-        "location_sets": _derive_location_sets(data),
+    payload = {
+        "locale": source.locale,
+        "location_sets": source.location_sets,
     }
     with path.open("w", encoding="utf-8") as handle:
-        json.dump(source, handle, ensure_ascii=False, indent=2, sort_keys=True)
+        json.dump(payload, handle, ensure_ascii=False, indent=2, sort_keys=True)
         handle.write("\n")
 
 
@@ -118,6 +134,125 @@ def filter_locale_by_sets(source: LocaleSource, selected_sets: set[str]) -> dict
     return filtered
 
 
+
+def export_editable_set(source: LocaleSource, set_name: str) -> str:
+    """Export one location set to a deterministic plain-text editing format."""
+    location_keys = _location_keys_for_set(source, set_name)
+    display_name = _display_name_for_set(set_name)
+    lines = [
+        f"# {display_name} editable export",
+        "# Edit only the location name and role lines.",
+        "# Do not change the [location_key] headers.",
+        "",
+    ]
+    for index, location_key in enumerate(location_keys):
+        lines.append(f"[{location_key}]")
+        lines.append(f"location: {source.locale[f'location.{location_key}']}")
+        for role_name in _roles_for_location(source.locale, location_key):
+            lines.append(f"- {role_name}")
+        if index != len(location_keys) - 1:
+            lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def parse_editable_set_text(
+    text: str,
+    *,
+    expected_role_count: int = 7,
+) -> dict[str, EditableLocationEntry]:
+    """Parse a plain-text editable export file."""
+    parsed: dict[str, EditableLocationEntry] = {}
+    current_key: str | None = None
+    current_location_name: str | None = None
+    current_roles: list[str] = []
+
+    for line_number, raw_line in enumerate(text.splitlines(), start=1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            if current_key is not None:
+                _store_editable_entry(
+                    parsed,
+                    current_key,
+                    current_location_name,
+                    current_roles,
+                    expected_role_count,
+                )
+            current_key = line[1:-1].strip()
+            if not current_key:
+                raise ValueError(f"Line {line_number}: location header cannot be empty.")
+            current_location_name = None
+            current_roles = []
+            continue
+        if current_key is None:
+            raise ValueError(f"Line {line_number}: expected [location_key] header before content.")
+        if line.startswith("location:"):
+            current_location_name = _parse_location_line(
+                line,
+                line_number=line_number,
+                location_key=current_key,
+                current_location_name=current_location_name,
+            )
+            continue
+        if line.startswith("- "):
+            role_name = line[2:].strip()
+            if not role_name:
+                raise ValueError(
+                    f"Line {line_number}: role line for {current_key} cannot be empty."
+                )
+            current_roles.append(role_name)
+            continue
+        raise ValueError(
+            f"Line {line_number}: unsupported line format for {current_key}: {line!r}."
+        )
+
+    if current_key is not None:
+        _store_editable_entry(
+            parsed,
+            current_key,
+            current_location_name,
+            current_roles,
+            expected_role_count,
+        )
+
+    return parsed
+
+
+def merge_editable_set(
+    source: LocaleSource,
+    set_name: str,
+    edits: dict[str, EditableLocationEntry],
+) -> LocaleSource:
+    """Merge editable text back into the structured locale source."""
+    expected_keys = set(_location_keys_for_set(source, set_name))
+    unknown_keys = set(edits) - expected_keys
+    if unknown_keys:
+        unknown_list = ", ".join(sorted(unknown_keys))
+        raise ValueError(f"Unknown {set_name} location keys in edited file: {unknown_list}.")
+
+    locale = dict(source.locale)
+    for location_key, edit in edits.items():
+        locale[f"location.{location_key}"] = edit.location_name
+        for index, role_name in enumerate(edit.roles, start=1):
+            locale[f"location.{location_key}.role{index}"] = role_name
+
+    return LocaleSource(locale=locale, location_sets=dict(source.location_sets))
+
+
+def validate_complete_editable_set(
+    source: LocaleSource,
+    set_name: str,
+    edits: dict[str, EditableLocationEntry],
+) -> None:
+    """Ensure an edited file covers every location in the selected set exactly once."""
+    expected_keys = set(_location_keys_for_set(source, set_name))
+    missing_keys = expected_keys - set(edits)
+    if missing_keys:
+        missing_list = ", ".join(sorted(missing_keys))
+        raise ValueError(f"Edited file is missing {set_name} locations: {missing_list}.")
+
+
 def _is_location_key(key: str) -> bool:
     return key.startswith("location.") and key.count(".") == 1
 
@@ -129,12 +264,78 @@ def _is_role_key(key: str) -> bool:
     return len(parts) == 3 and parts[2].startswith("role")
 
 
+def _display_name_for_set(set_name: str) -> str:
+    if set_name == "spyfall1":
+        return "Spyfall 1"
+    if set_name == "spyfall2":
+        return "Spyfall 2"
+    return set_name
+
+
 def _location_keys(locale: dict[str, str]) -> list[str]:
     keys: list[str] = []
     for key in locale:
         if _is_location_key(key):
             keys.append(key.removeprefix("location."))
     return sorted(keys)
+
+
+
+def _location_keys_for_set(source: LocaleSource, set_name: str) -> list[str]:
+    keys = [
+        location_key
+        for location_key, set_names in source.location_sets.items()
+        if set_name in set_names
+    ]
+    if not keys:
+        raise ValueError(f"No locations found for set {set_name!r}.")
+    return sorted(keys)
+
+
+def _parse_location_line(
+    line: str,
+    *,
+    line_number: int,
+    location_key: str,
+    current_location_name: str | None,
+) -> str:
+    if current_location_name is not None:
+        raise ValueError(f"Line {line_number}: duplicate location line for {location_key}.")
+    location_name = line.removeprefix("location:").strip()
+    if not location_name:
+        raise ValueError(f"Line {line_number}: location name for {location_key} cannot be empty.")
+    return location_name
+
+
+def _store_editable_entry(
+    parsed: dict[str, EditableLocationEntry],
+    location_key: str,
+    location_name: str | None,
+    roles: list[str],
+    expected_role_count: int,
+) -> None:
+    if location_key in parsed:
+        raise ValueError(f"Duplicate location section for {location_key}.")
+    if location_name is None:
+        raise ValueError(f"Location {location_key} is missing a location: line.")
+    if len(roles) != expected_role_count:
+        raise ValueError(
+            f"Location {location_key} must contain exactly {expected_role_count} roles; found "
+            f"{len(roles)}."
+        )
+    parsed[location_key] = EditableLocationEntry(
+        location_name=location_name,
+        roles=list(roles),
+    )
+
+
+def _roles_for_location(locale: dict[str, str], location_key: str) -> list[str]:
+    roles: list[str] = []
+    for index in range(1, 11):
+        key = f"location.{location_key}.role{index}"
+        if key in locale:
+            roles.append(locale[key])
+    return roles
 
 
 def _validate_locale_map(data: object, *, source: str) -> dict[str, str]:

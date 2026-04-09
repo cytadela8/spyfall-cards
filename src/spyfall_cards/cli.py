@@ -11,11 +11,17 @@ from waitress import serve
 
 from spyfall_cards.locale_snapshot import (
     LOCALE_URL,
+    export_editable_set,
     fetch_live_locale,
     load_locale_fixture,
+    load_locale_source,
+    merge_editable_set,
+    parse_editable_set_text,
     summarize_locale,
+    validate_complete_editable_set,
     validate_expected_summary,
     write_locale_snapshot,
+    write_locale_source,
 )
 from spyfall_cards.manifest import (
     build_card_manifest,
@@ -136,6 +142,25 @@ def _build_review_pages(args: argparse.Namespace) -> int:
         args.spy_output,
         args.pilot_output,
     )
+    return 0
+
+
+def _export_spyfall1_edit(args: argparse.Namespace) -> int:
+    source = load_locale_source(args.input)
+    exported = export_editable_set(source, "spyfall1")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(exported, encoding="utf-8")
+    print(f"Spyfall 1 editable export saved: {args.output}")
+    return 0
+
+
+def _import_spyfall1_edit(args: argparse.Namespace) -> int:
+    source = load_locale_source(args.source)
+    edits = parse_editable_set_text(args.input.read_text(encoding="utf-8"))
+    validate_complete_editable_set(source, "spyfall1", edits)
+    merged = merge_editable_set(source, "spyfall1", edits)
+    write_locale_source(merged, args.output)
+    print(f"Spyfall 1 editable export imported: {args.output}")
     return 0
 
 
@@ -264,6 +289,43 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path("data/generated/review/pilot_locations.html"),
     )
     review_parser.set_defaults(handler=_build_review_pages)
+
+    export_spyfall1_parser = subparsers.add_parser(
+        "export-spyfall1-edit",
+        help="Export Spyfall 1 locations and roles to a plain-text edit file.",
+    )
+    export_spyfall1_parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.json"),
+    )
+    export_spyfall1_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/generated/spyfall1-edit.txt"),
+    )
+    export_spyfall1_parser.set_defaults(handler=_export_spyfall1_edit)
+
+    import_spyfall1_parser = subparsers.add_parser(
+        "import-spyfall1-edit",
+        help="Import a plain-text Spyfall 1 edit file back into the structured locale source.",
+    )
+    import_spyfall1_parser.add_argument(
+        "--source",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.json"),
+    )
+    import_spyfall1_parser.add_argument(
+        "--input",
+        type=Path,
+        required=True,
+    )
+    import_spyfall1_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/source/spyfall_pl_PL.updated.json"),
+    )
+    import_spyfall1_parser.set_defaults(handler=_import_spyfall1_edit)
 
     serve_parser = subparsers.add_parser(
         "serve",
