@@ -26,6 +26,14 @@ from spyfall_cards.print_assets import (
 
 CARD_WIDTH_MM = 63
 CARD_HEIGHT_MM = 89
+SHEET_COLUMNS = 3
+SHEET_ROWS = 3
+PAGE_WIDTH_MM = 210
+PAGE_HEIGHT_MM = 297
+SHEET_GRID_WIDTH_MM = CARD_WIDTH_MM * SHEET_COLUMNS
+SHEET_GRID_HEIGHT_MM = CARD_HEIGHT_MM * SHEET_ROWS
+SHEET_GRID_MARGIN_X_MM = (PAGE_WIDTH_MM - SHEET_GRID_WIDTH_MM) / 2
+SHEET_GRID_MARGIN_Y_MM = (PAGE_HEIGHT_MM - SHEET_GRID_HEIGHT_MM) / 2
 PAGE_SIZE = 9
 EXTRA_SPY_CARDS = 12
 REFERENCE_RULES = (
@@ -233,7 +241,7 @@ def _build_sheet_sections(cards_html: list[str]) -> list[str]:
     sheets: list[str] = []
     for page_cards in paginate_cards(cards_html):
         slots = page_cards + [""] * (PAGE_SIZE - len(page_cards))
-        slot_html = "\n".join(wrap_slot(card) for card in slots)
+        slot_html = "\n".join(wrap_slot(card, index=index) for index, card in enumerate(slots))
         sheets.append(f'<section class="sheet"><div class="sheet-grid">{slot_html}</div></section>')
     return sheets
 
@@ -277,8 +285,10 @@ body {{
 }}
 .sheet:last-child {{ break-after: auto; }}
 .sheet-grid {{
-  display: grid; grid-template-columns: repeat(3, {CARD_WIDTH_MM}mm);
-  grid-auto-rows: {CARD_HEIGHT_MM}mm; gap: 4mm; margin: 11mm 6.5mm;
+  display: grid; grid-template-columns: repeat({SHEET_COLUMNS}, {CARD_WIDTH_MM}mm);
+  grid-auto-rows: {CARD_HEIGHT_MM}mm;
+  gap: 0;
+  margin: {SHEET_GRID_MARGIN_Y_MM}mm {SHEET_GRID_MARGIN_X_MM}mm;
   overflow: visible;
 }}
 .slot {{
@@ -467,15 +477,38 @@ def rel(path: Path, output_dir: Path) -> str:
     return os.path.relpath(path, output_dir).replace("\\", "/")
 
 
-def wrap_slot(card_html: str) -> str:
-    """Wrap one card with print crop marks."""
+def wrap_slot(card_html: str, *, index: int) -> str:
+    """Wrap one card and keep crop marks only on the outer sheet border."""
     marks = "".join(
-        f'<span class="mark {corner} {axis}"></span>'
-        for corner in ("tl", "tr", "bl", "br")
-        for axis in ("h", "v")
+        f'<span class="mark {corner} {axis}"></span>' for corner, axis in _sheet_mark_specs(index)
     )
     empty_class = " empty" if not card_html else ""
     return f'<div class="slot{empty_class}"><div class="content">{card_html}</div>{marks}</div>'
+
+
+def _sheet_mark_specs(index: int) -> tuple[tuple[str, str], ...]:
+    """Return the border-only crop marks owned by a slot index."""
+    row, col = divmod(index, SHEET_COLUMNS)
+    marks: list[tuple[str, str]] = []
+
+    if row == 0:
+        marks.append(("tl", "v"))
+        if col == SHEET_COLUMNS - 1:
+            marks.append(("tr", "v"))
+    if row == SHEET_ROWS - 1:
+        marks.append(("bl", "v"))
+        if col == SHEET_COLUMNS - 1:
+            marks.append(("br", "v"))
+    if col == 0:
+        marks.append(("tl", "h"))
+        if row == SHEET_ROWS - 1:
+            marks.append(("bl", "h"))
+    if col == SHEET_COLUMNS - 1:
+        marks.append(("tr", "h"))
+        if row == SHEET_ROWS - 1:
+            marks.append(("br", "h"))
+
+    return tuple(marks)
 
 
 def build_export_sequence(manifest: CardManifest) -> list[dict[str, str]]:

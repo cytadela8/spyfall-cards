@@ -45,10 +45,22 @@ def test_export_sequence_inserts_two_spies_after_each_location() -> None:
     assert all(item["location_name"] == "Samolot" for item in first_location)
 
 
-def test_wrap_slot_keeps_crop_marks_for_empty_positions() -> None:
-    slot_html = wrap_slot("")
+def test_wrap_slot_keeps_border_crop_marks_for_empty_positions() -> None:
+    slot_html = wrap_slot("", index=0)
     assert 'class="slot empty"' in slot_html
-    assert slot_html.count('class="mark') == 8
+    assert slot_html.count('class="mark') == 2
+
+
+def test_wrap_slot_keeps_top_edge_cut_mark_for_internal_column() -> None:
+    slot_html = wrap_slot("<div>card</div>", index=1)
+
+    assert slot_html.count('class="mark') == 1
+
+
+def test_wrap_slot_skips_crop_marks_for_interior_positions() -> None:
+    slot_html = wrap_slot("<div>card</div>", index=4)
+
+    assert 'class="mark' not in slot_html
 
 
 def test_build_print_html_includes_shared_autofit_script() -> None:
@@ -60,6 +72,21 @@ def test_build_print_html_uses_break_after_without_fixed_sheet_height() -> None:
     html = build_print_html("Test", ["<div>card</div>"])
     assert "break-after: page;" in html
     assert "height: 297mm; margin: 0 auto; page-break-after: always;" not in html
+
+
+def test_build_print_html_removes_sheet_grid_gaps() -> None:
+    html = build_print_html("Test", ["<div>card</div>"])
+
+    assert "grid-auto-rows: 89mm;" in html
+    assert "gap: 0;" in html
+    assert "margin: 15.0mm 10.5mm;" in html
+
+
+def test_build_print_html_keeps_cut_marks_only_on_sheet_border() -> None:
+    html = build_print_html("Test", [f"<div>card-{index}</div>" for index in range(9)])
+    first_sheet = html.split("</section>", maxsplit=1)[0]
+
+    assert first_sheet.count('class="mark') == 16
 
 
 def test_build_print_html_uses_card_paper_tone_for_page_background() -> None:
