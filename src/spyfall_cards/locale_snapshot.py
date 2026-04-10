@@ -180,7 +180,7 @@ def export_editable_set(source: LocaleSource, set_name: str) -> str:
 def parse_editable_set_text(
     text: str,
     *,
-    expected_role_count: int = 7,
+    expected_role_count: int | None = None,
 ) -> dict[str, EditableLocationEntry]:
     """Parse a plain-text editable export file."""
     parsed: dict[str, EditableLocationEntry] = {}
@@ -255,6 +255,9 @@ def merge_editable_set(
 
     locale = dict(source.locale)
     for location_key, edit in edits.items():
+        for key in list(locale):
+            if _is_role_key(key) and key.startswith(f"location.{location_key}."):
+                del locale[key]
         locale[f"location.{location_key}"] = edit.location_name
         for index, role_name in enumerate(edit.roles, start=1):
             locale[f"location.{location_key}.role{index}"] = role_name
@@ -337,13 +340,15 @@ def _store_editable_entry(
     location_key: str,
     location_name: str | None,
     roles: list[str],
-    expected_role_count: int,
+    expected_role_count: int | None,
 ) -> None:
     if location_key in parsed:
         raise ValueError(f"Duplicate location section for {location_key}.")
     if location_name is None:
         raise ValueError(f"Location {location_key} is missing a location: line.")
-    if len(roles) != expected_role_count:
+    if not roles:
+        raise ValueError(f"Location {location_key} must contain at least 1 role.")
+    if expected_role_count is not None and len(roles) != expected_role_count:
         raise ValueError(
             f"Location {location_key} must contain exactly {expected_role_count} roles; found "
             f"{len(roles)}."

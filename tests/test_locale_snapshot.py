@@ -89,21 +89,41 @@ def test_parse_editable_set_text_reads_location_and_roles() -> None:
     }
 
 
-def test_parse_editable_set_text_rejects_wrong_role_count() -> None:
+def test_parse_editable_set_text_allows_expanded_role_count() -> None:
+    parsed = parse_editable_set_text(
+        """
+        [airplane]
+        location: Samolot
+        - Rola 1
+        - Rola 2
+        - Rola 3
+        - Rola 4
+        - Rola 5
+        - Rola 6
+        - Rola 7
+        - Rola 8
+        - Rola 9
+        - Rola 10
+        """
+    )
+
+    assert len(parsed["airplane"].roles) == 10
+    assert parsed["airplane"].roles[-1] == "Rola 10"
+
+
+def test_parse_editable_set_text_rejects_missing_roles() -> None:
     try:
         parse_editable_set_text(
             """
             [airplane]
             location: Samolot
-            - Jeden
-            - Dwa
             """
         )
     except ValueError as exc:
         assert "airplane" in str(exc)
-        assert "7 roles" in str(exc)
+        assert "at least 1 role" in str(exc)
     else:
-        raise AssertionError("Expected parse_editable_set_text to reject malformed role count.")
+        raise AssertionError("Expected parse_editable_set_text to reject missing roles.")
 
 
 def test_merge_editable_set_updates_only_selected_locale_entries() -> None:
@@ -130,3 +150,26 @@ def test_merge_editable_set_updates_only_selected_locale_entries() -> None:
     assert merged.locale["location.bank"] == source.locale["location.bank"]
     assert merged.locale["location.amusement_park"] == source.locale["location.amusement_park"]
     assert merged.location_sets == source.location_sets
+
+
+def test_merge_editable_set_removes_stale_role_keys_when_role_count_shrinks() -> None:
+    source = load_locale_source(Path("tests/fixtures/spyfall_pl_PL.json"))
+    source.locale["location.airplane.role8"] = "Stara rola 8"
+    edits = {
+        "airplane": EditableLocationEntry(
+            location_name="Samolot",
+            roles=[
+                "Rola 1",
+                "Rola 2",
+                "Rola 3",
+                "Rola 4",
+                "Rola 5",
+                "Rola 6",
+                "Rola 7",
+            ],
+        )
+    }
+
+    merged = merge_editable_set(source, "spyfall1", edits)
+
+    assert "location.airplane.role8" not in merged.locale

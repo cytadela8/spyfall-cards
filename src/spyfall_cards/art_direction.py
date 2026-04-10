@@ -81,7 +81,7 @@ def build_art_direction(locale: dict[str, str]) -> dict[str, Any]:
                 "1 shared front layout",
                 "1 normal role-card back layout",
                 "1 shared spy-back text layout",
-                "1 print export layout for 543 final cards",
+                "1 print export layout for 543 base cards plus 12 extra spy cards",
             ],
             "text_assets": [
                 "Official Polish location names from the frozen locale snapshot",

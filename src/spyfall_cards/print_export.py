@@ -27,6 +27,7 @@ from spyfall_cards.print_assets import (
 CARD_WIDTH_MM = 63
 CARD_HEIGHT_MM = 89
 PAGE_SIZE = 9
+EXTRA_SPY_CARDS = 12
 REFERENCE_RULES = (
     (
         "W każdej rundzie wszyscy poza jednym graczem otrzymują kartę z tą samą lokalizacją. "
@@ -505,6 +506,15 @@ def build_export_sequence(manifest: CardManifest) -> list[dict[str, str]]:
     for location_key in normal_by_location:
         sequence.extend(normal_by_location[location_key])
         sequence.extend(spy_by_location[location_key])
+    sequence.extend(
+        {
+            "kind": "spy",
+            "location_key": "",
+            "location_name": "",
+            "role_name": "Szpieg",
+        }
+        for _ in range(EXTRA_SPY_CARDS)
+    )
     return sequence
 
 

@@ -52,6 +52,7 @@ The current approved print deck contains:
 - `543` total cards
 
 The deck uses `2` identical spy cards per location set.
+Print export appends `12` extra generic spy cards at the end, for `555` generated cards.
 
 The source locale file also tags every location with its set membership:
 
@@ -73,6 +74,7 @@ plain text:
 
 - keep each `[location_key]` header unchanged
 - edit only the `location:` line and `- role` lines
+- you can add or remove role lines for each existing Spyfall 1 location
 - keep all `27` `Spyfall 1` sections in the file
 
 Import the edited file back into a structured locale source with:

@@ -70,8 +70,8 @@ illustration generation separate from typography and print layout.
 - The stored source file is structured as `{ "locale": ..., "location_sets": ... }`.
 - The collaborator edit workflow uses a deterministic plain-text block format keyed by stable
   `[location_key]` headers.
-- The `Spyfall 1` import path updates translated names and roles only; it does not add, remove, or
-  rename locations.
+- The `Spyfall 1` import path updates translated names and roles only; it can change the number of
+  roles per existing location, but it does not add, remove, or rename locations.
 - `Spyfall 1` and `Spyfall 2` are currently derived from role count:
   - `7 roles` => `spyfall1`
   - `10 roles` => `spyfall2`
@@ -79,6 +79,7 @@ illustration generation separate from typography and print layout.
 - Location scenes are generated as standalone square assets with no frame or typography.
 - The shared normal-card frame and spy-card frame are composed separately from the raw scene art.
 - The deck uses `2` identical spy cards per location, for `104` spy cards total.
+- Print export appends `12` extra generic spy cards after the base deck order.
 - Print export reuses the same card-face renderer as browser review to avoid diverging layouts.
 - Disk-backed print exports now prepare smaller JPEG variants inside the export directory and keep
   the original PNG sources unchanged.
