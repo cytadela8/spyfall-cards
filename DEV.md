@@ -16,7 +16,8 @@ illustration generation separate from typography and print layout.
   PNG artwork
 - `src/spyfall_cards/print_export.py`: build in-memory print HTML for A4 sheets and the A4
   reference sheet, including an interleaved fronts-then-backs variant
-- `src/spyfall_cards/webapp.py`: Flask routes, index page, set filtering, and asset serving
+- `src/spyfall_cards/webapp.py`: Flask routes, index page, set filtering, explicit-location
+  reference selection, and asset serving
 - `src/spyfall_cards/prompts.py`: generate Nano Banana 2 prompt artifacts
 - `src/spyfall_cards/review_pages.py`: generate browser-review HTML
 - `scripts/render_spyfall_preview.py`: render the current locked card layout in the browser
@@ -62,6 +63,7 @@ illustration generation separate from typography and print layout.
    - A4 backs
    - A4 fronts and backs interleaved page-by-page
    - A4 reference insert
+   - A4 reference insert built from explicitly selected locations
 
 ## Architectural Decisions
 
@@ -79,7 +81,8 @@ illustration generation separate from typography and print layout.
 - Location scenes are generated as standalone square assets with no frame or typography.
 - The shared normal-card frame and spy-card frame are composed separately from the raw scene art.
 - The deck uses `2` identical spy cards per location, for `104` spy cards total.
-- Print export appends `12` extra generic spy cards after the base deck order.
+- Print export appends `12` extra generic spy cards after the base deck order, then a special
+  `12`-card tail built from the first role card of the first `10` locations plus `2` spies.
 - Print export reuses the same card-face renderer as browser review to avoid diverging layouts.
 - Disk-backed print exports now prepare smaller JPEG variants inside the export directory and keep
   the original PNG sources unchanged.
@@ -94,5 +97,7 @@ illustration generation separate from typography and print layout.
   does not reuse the card-face renderer because it is not a card layout.
 - The A4 reference page groups locations by set and renders only the selected set sections, with
   one column per included section.
+- The web UI now also supports a separate explicit-location reference route; that variant omits
+  set headings on the printout and balances the chosen locations across unlabeled columns.
 - The A4 `Zasady` block now uses a concise Polish rules summary adapted from the official Hobby
   World Spyfall overview instead of placeholder copy.

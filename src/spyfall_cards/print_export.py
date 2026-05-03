@@ -36,6 +36,8 @@ SHEET_GRID_MARGIN_X_MM = (PAGE_WIDTH_MM - SHEET_GRID_WIDTH_MM) / 2
 SHEET_GRID_MARGIN_Y_MM = (PAGE_HEIGHT_MM - SHEET_GRID_HEIGHT_MM) / 2
 PAGE_SIZE = 9
 EXTRA_SPY_CARDS = 12
+SPECIAL_SET_LOCATION_COUNT = 10
+SPECIAL_SET_SPY_CARDS = 2
 REFERENCE_RULES = (
     (
         "W każdej rundzie wszyscy poza jednym graczem otrzymują kartę z tą samą lokalizacją. "
@@ -371,10 +373,10 @@ body {{
 
 
 def build_reference_a4_html(
-    reference_sections: list[tuple[str, list[str]]],
+    reference_sections: list[tuple[str | None, list[str]]],
     crest_src: str,
 ) -> str:
-    """Render a single A4 reference sheet with per-set location columns."""
+    """Render a single A4 reference sheet with labeled or unlabeled location columns."""
     sections_html = _render_reference_sections(reference_sections)
     section_count = max(len(reference_sections), 1)
     return f"""<!DOCTYPE html>
@@ -412,14 +414,17 @@ def build_reference_a4_html(
 """.strip()
 
 
-def _render_reference_sections(reference_sections: list[tuple[str, list[str]]]) -> str:
+def _render_reference_sections(
+    reference_sections: list[tuple[str | None, list[str]]],
+) -> str:
     sections_html: list[str] = []
     for label, location_names in reference_sections:
         locations = "\n".join(f"<li>{escape(name)}</li>" for name in location_names)
+        heading = f'\n  <h2 class="section-k">{escape(label)}</h2>' if label else ""
         sections_html.append(
             f"""
 <section class="location-section">
-  <h2 class="section-k">{escape(label)}</h2>
+  {heading}
   <ul class="locations">
     {locations}
   </ul>
@@ -548,6 +553,25 @@ def build_export_sequence(manifest: CardManifest) -> list[dict[str, str]]:
         }
         for _ in range(EXTRA_SPY_CARDS)
     )
+    sequence.extend(_build_special_set(normal_by_location))
+    return sequence
+
+
+def _build_special_set(
+    normal_by_location: dict[str, list[dict[str, str]]],
+) -> list[dict[str, str]]:
+    """Build the extra print-only tail: first role from 10 locations, then 2 spies."""
+    location_keys = list(normal_by_location)[:SPECIAL_SET_LOCATION_COUNT]
+    sequence = [normal_by_location[location_key][0] for location_key in location_keys]
+    sequence.extend(
+        {
+            "kind": "spy",
+            "location_key": "",
+            "location_name": "",
+            "role_name": "Szpieg",
+        }
+        for _ in range(SPECIAL_SET_SPY_CARDS)
+    )
     return sequence
 
 
@@ -555,7 +579,7 @@ def write_print_exports(
     manifest: CardManifest,
     output_dir: Path,
     repo_root: Path,
-    reference_sections: list[tuple[str, list[str]]],
+    reference_sections: list[tuple[str | None, list[str]]],
 ) -> tuple[Path, Path, Path, Path]:
     """Write front, back, interleaved, and reference print sheets to disk."""
     output_dir.mkdir(parents=True, exist_ok=True)

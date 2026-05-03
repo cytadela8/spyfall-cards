@@ -45,6 +45,45 @@ def test_export_sequence_inserts_two_spies_after_each_location() -> None:
     assert all(item["location_name"] == "Samolot" for item in first_location)
 
 
+def test_export_sequence_appends_special_set_after_generic_spy_tail() -> None:
+    locale = load_locale_fixture(Path("tests/fixtures/spyfall_pl_PL.json"))
+    manifest = build_card_manifest(locale)
+    sequence = build_export_sequence(manifest)
+    trailer = sequence[-24:]
+
+    assert [item["kind"] for item in trailer[:12]] == ["spy"] * 12
+    assert [item["location_name"] for item in trailer[:12]] == [""] * 12
+
+    assert [item["kind"] for item in trailer[12:22]] == ["normal"] * 10
+    assert [item["location_key"] for item in trailer[12:22]] == [
+        "airplane",
+        "amusement_park",
+        "art_museum",
+        "bank",
+        "beach",
+        "broadway_theater",
+        "candy_factory",
+        "casino",
+        "cat_show",
+        "cathedral",
+    ]
+    assert [item["role_name"] for item in trailer[12:22]] == [
+        "Pasażer pierwszej klasy",
+        "Operator karuzeli",
+        "Sprzedawca biletów",
+        "Kierowca samochodu opancerzonego",
+        "Kelnerka",
+        "Szatniarka",
+        "Szalony Kapelusznik",
+        "Barman",
+        "Jury",
+        "Ksiądz",
+    ]
+
+    assert [item["kind"] for item in trailer[22:]] == ["spy", "spy"]
+    assert [item["location_name"] for item in trailer[22:]] == ["", ""]
+
+
 def test_wrap_slot_keeps_border_crop_marks_for_empty_positions() -> None:
     slot_html = wrap_slot("", index=0)
     assert 'class="slot empty"' in slot_html
@@ -143,6 +182,22 @@ def test_build_reference_a4_html_uses_a4_and_polish_rules_summary() -> None:
     assert "Po serii pytań gracze głosują, kto jest szpiegiem" in html
     assert "Szpieg może też w dowolnym momencie odkryć swoją kartę" in html
     assert "<li>Autobus krajoznawczy</li>" in html
+
+
+def test_build_reference_a4_html_can_render_unlabeled_location_columns() -> None:
+    html = build_reference_a4_html(
+        [
+            (None, ["Autobus krajoznawczy"]),
+            (None, ["Dom spokojnej starości"]),
+        ],
+        "/assets/docs/graphics/generated/front-a-iter2/a2.png",
+    )
+
+    assert "Autobus krajoznawczy" in html
+    assert "Dom spokojnej starości" in html
+    assert html.count('<h2 class="section-k">') == 1
+    assert "Spyfall 1" not in html
+    assert "Spyfall 2" not in html
 
 
 def test_write_print_exports_uses_generated_print_assets(tmp_path: Path) -> None:

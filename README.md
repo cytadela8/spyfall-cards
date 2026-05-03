@@ -1,5 +1,7 @@
 # Spyfall Cards
 
+Note: this is a very messy AI project.
+
 This repository prepares printable assets for a Polish Spyfall card deck based on the live data
 from `https://spyfall.adrianocola.com/`.
 
@@ -52,7 +54,8 @@ The current approved print deck contains:
 - `543` total cards
 
 The deck uses `2` identical spy cards per location set.
-Print export appends `12` extra generic spy cards at the end, for `555` generated cards.
+Print export appends `12` extra generic spy cards, then a special 12-card tail made from the
+first role card of the first `10` locations plus `2` spies, for `567` generated cards.
 
 The source locale file also tags every location with its set membership:
 
@@ -115,6 +118,10 @@ The index page links to:
 - `Awersy i rewersy`
 - `Referencja A4`
 
+The same page also exposes a dedicated `Referencja A4: wybrane lokacje` form with location
+checkboxes grouped by set. Use it when you want a reference insert that lists only specific
+locations instead of whole `Spyfall 1` or `Spyfall 2` sections.
+
 The print preview routes now use prepared JPEG print assets, matching the disk export path more
 closely than the original source-PNG preview path.
 
@@ -130,6 +137,7 @@ Examples:
 - `http://localhost:63118/print/backs?set=spyfall1`
 - `http://localhost:63118/print/fronts-and-backs-interleaved?set=spyfall1&set=spyfall2`
 - `http://localhost:63118/print/reference-a4?set=spyfall2`
+- `http://localhost:63118/print/reference-a4-selected-locations?location=airplane&location=amusement_park`
 
 Page characteristics:
 
@@ -140,6 +148,8 @@ Page characteristics:
 - `Awersy i rewersy` alternates `9` fronts on one page, then the matching `9` backs on the next
 - `Referencja A4` is a single-page `A4` insert with one location column per included set section
   and a short Polish `Zasady` summary based on the official Hobby World Spyfall overview
+- `Referencja A4: wybrane lokacje` renders only the requested locations and omits `Spyfall 1` /
+  `Spyfall 2` labels on the printed insert
 
 ## Disk Print Exports
 
