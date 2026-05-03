@@ -19,7 +19,7 @@ spyfall-cards = "spyfall_cards.cli:run"
 
 [dependency-groups]
 dev = [
-  "pytest==9.0.2",
+  "pytest==9.0.3",
   "ruff==0.15.7",
   "ty==0.0.25",
 ]
